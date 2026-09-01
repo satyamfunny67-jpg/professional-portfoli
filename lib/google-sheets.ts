@@ -148,3 +148,87 @@ export async function addVisitorToSheet(visitor: VisitorData) {
     throw error;
   }
 }
+
+export interface BookingRecord {
+  name: string;
+  email: string;
+  topic?: string;
+  notes?: string;
+  startIso: string;
+  endIso: string;
+  meetLink: string;
+  timeZone: string;
+}
+
+/** Mirrors a confirmed Google Meet booking into the "Bookings" tab of the sheet. */
+export async function addBookingToSheet(booking: BookingRecord) {
+  try {
+    const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbyuvPXocx-pwFGpwpNRw3EIWNDewhb1XC8pV5opWYqEHLM0zP1ViG6G8OBdmhwgGxsc/exec';
+
+    const readable = new Intl.DateTimeFormat('en-GB', {
+      timeZone: booking.timeZone,
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    }).format(new Date(booking.startIso));
+
+    const payload = {
+      sheetName: 'Bookings',
+      source: 'portfolio-booking-google-meet',
+      bookedAt: new Date().toISOString(),
+      name: booking.name,
+      email: booking.email,
+      topic: booking.topic || '',
+      notes: booking.notes || '',
+      start: booking.startIso,
+      end: booking.endIso,
+      localTime: `${readable} (${booking.timeZone})`,
+      meetLink: booking.meetLink,
+    };
+
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Google Sheets webhook failed: ${response.status}`);
+    }
+
+    return await response.text();
+  } catch (error) {
+    console.error('Error logging booking to Google Sheet:', error);
+    throw error;
+  }
+}
+
+export async function getBookingsFromSheet() {
+  try {
+    const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbyuvPXocx-pwFGpwpNRw3EIWNDewhb1XC8pV5opWYqEHLM0zP1ViG6G8OBdmhwgGxsc/exec';
+
+    const readUrl = new URL(webhookUrl);
+    readUrl.searchParams.set('sheetName', 'Bookings');
+
+    const response = await fetch(readUrl.toString(), { cache: 'no-store' });
+    if (!response.ok) {
+      throw new Error(`Google Sheets webhook failed: ${response.status}`);
+    }
+
+    const rows = await response.json();
+    if (Array.isArray(rows)) {
+      return rows.map((row: any) => ({
+        bookedAt: row.bookedAt || '',
+        name: row.name || '',
+        email: row.email || '',
+        topic: row.topic || '',
+        notes: row.notes || '',
+        localTime: row.localTime || row.start || '',
+        meetLink: row.meetLink || '',
+      }));
+    }
+    return [];
+  } catch (error) {
+    console.error('Error fetching bookings from Google Sheet:', error);
+    return [];
+  }
+}
