@@ -204,7 +204,7 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
   <div class="scene-orbit" id="scene-orbit" aria-hidden="true"></div>
   <nav class="nav" id="nav">
     <a class="brand" href="#home" aria-label="Uttam Kumar Bhartiya home"><span class="brand-mark">U</span>Uttam</a>
-    <div class="nav-links"><a href="#about">About</a><a href="#work">Projects</a><a href="#expertise">Expertise</a><a href="#process">Process</a><a href="#book">Book a Call</a><a class="nav-cta" href="#contact">Let’s build <span>→</span></a></div>
+    <div class="nav-links"><a href="#about">About</a><a href="#work">Projects</a><a href="#expertise">Expertise</a><a href="#process">Process</a><a class="nav-cta" href="#contact">Let’s build <span>→</span></a></div>
     <button class="menu" aria-label="Open navigation" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
   </nav>
 
@@ -307,7 +307,7 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
     const nav = document.getElementById('nav');
     addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30));
     // The fixed pulse changes colour while each animated scene enters view, tying the scroll journey together.
-    const sceneColours={home:'#8960f7',about:'#ff8c72',work:'#4d78ff',expertise:'#53c493',process:'#ff9c6c',proof:'#f3bd42',book:'#6f5bff',contact:'#8c71ff'};
+    const sceneColours={home:'#8960f7',about:'#ff8c72',work:'#4d78ff',expertise:'#53c493',process:'#ff9c6c',proof:'#f3bd42',contact:'#8c71ff'};
     const orbit=document.getElementById('scene-orbit');
     new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting) orbit.style.setProperty('--scene',sceneColours[entry.target.id]||'#ff6d61')}),{threshold:.45}).observe(document.querySelector('#home'));
     document.querySelectorAll('main section:not(#home)').forEach(section=>new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting) orbit.style.setProperty('--scene',sceneColours[entry.target.id]||'#ff6d61')}),{threshold:.45}).observe(section));
@@ -347,7 +347,7 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
 
 <script>
 /* Cinematic scroll controller: animation is additive; the original UI markup remains untouched. */
-(()=>{const sections=[...document.querySelectorAll('.section')];const colors={home:'#8960f7',about:'#ff8c72',work:'#4d78ff',expertise:'#3bc98d',process:'#ff9c6c',proof:'#f3bd42',book:'#6f5bff',contact:'#8c71ff'};const badge=document.querySelector('.cinematic-badge');const ribbon=document.querySelector('.energy-ribbon path');
+(()=>{const sections=[...document.querySelectorAll('.section')];const colors={home:'#8960f7',about:'#ff8c72',work:'#4d78ff',expertise:'#3bc98d',process:'#ff9c6c',proof:'#f3bd42',contact:'#8c71ff'};const badge=document.querySelector('.cinematic-badge');const ribbon=document.querySelector('.energy-ribbon path');
 sections.forEach((section,index)=>{const motion=document.createElement('div');motion.className='scene-motion';motion.setAttribute('aria-hidden','true');motion.innerHTML='<span class="motion-orb"></span><span class="motion-stars"></span><span class="motion-streak"></span><span class="motion-streak"></span>';section.prepend(motion);section.style.setProperty('--scene-index',index)});
 requestAnimationFrame(()=>document.body.classList.add('motion-init'));
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('scene-active');const c=colors[entry.target.id]||'#8960f7';document.documentElement.style.setProperty('--scene-color',c);badge?.style.setProperty('--scene-color',c)}}),{threshold:.28,rootMargin:'0px 0px -12% 0px'});sections.forEach(s=>observer.observe(s));
