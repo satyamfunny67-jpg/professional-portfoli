@@ -1,17 +1,5 @@
 [
   {
-    "id": "cpn_seed_1_uttam100",
-    "code": "UTTAM100",
-    "type": "percent",
-    "value": 100,
-    "description": "100% OFF (Free 1:1 Consultation)",
-    "isActive": true,
-    "expiresAt": null,
-    "maxUses": null,
-    "usedCount": 0,
-    "createdAt": "2026-10-04T07:14:17.368Z"
-  },
-  {
     "id": "cpn_seed_2_free100",
     "code": "FREE100",
     "type": "percent",

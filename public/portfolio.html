@@ -2712,14 +2712,6 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
             <label>Your name<input required name="name" placeholder="Your name" autocomplete="name" /></label>
             <label>Email address<input required type="email" name="email" placeholder="you@email.com" autocomplete="email" /></label>
           </div>
-          <div class="book-email-verify">
-            <button class="book-otp-button" id="book-otp-send" type="button">Send verification code</button>
-            <div class="book-otp-panel" id="book-otp-panel" hidden>
-              <label for="book-otp-code">6-digit verification code<input id="book-otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" /></label>
-              <button class="book-otp-button" id="book-otp-verify" type="button">Verify email</button>
-            </div>
-            <p class="book-otp-status" id="book-otp-status" role="status" aria-live="polite"></p>
-          </div>
           <div class="book-row">
             <label>Business category<select required name="businessCategory"><option value="" disabled selected>Select a category</option><option>Education</option><option>Retail &amp; e-commerce</option><option>Healthcare</option><option>Professional services</option><option>NGO / nonprofit</option><option>Technology / startup</option><option>Other</option></select></label>
             <label>Business name<input required name="businessName" placeholder="Name of your business" autocomplete="organization" /></label>
@@ -2789,8 +2781,8 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
             </label>
           </div>
 
-          <button class="btn primary" type="submit" disabled>Pay ₹999 &amp; Confirm Booking <span class="arrow">→</span></button>
-          <div class="book-note">You’ll receive an invite with the Google Meet link at your verified email address.</div>
+          <button class="btn primary" type="submit">Pay ₹999 &amp; Confirm Booking <span class="arrow">→</span></button>
+          <div class="book-note">You’ll receive an invite with the Google Meet link at your email address.</div>
         </form>
       </div>
 
@@ -2972,121 +2964,7 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
   };
 
   const emailInput = form.elements.namedItem('email');
-  const sendOtpButton = document.getElementById('book-otp-send');
-  const otpPanel = document.getElementById('book-otp-panel');
-  const otpCodeInput = document.getElementById('book-otp-code');
-  const verifyOtpButton = document.getElementById('book-otp-verify');
-  const otpStatus = document.getElementById('book-otp-status');
   const confirmButton = form.querySelector('button[type="submit"]');
-  let otpSentEmail = '';
-  let verifiedEmail = '';
-
-  const normalizedEmail = () => String(emailInput.value || '').trim().toLowerCase();
-  const setOtpStatus = (message, state = '') => {
-    otpStatus.textContent = message;
-    if (state) otpStatus.dataset.state = state;
-    else delete otpStatus.dataset.state;
-  };
-
-  emailInput.addEventListener('input', () => {
-    const currentEmail = normalizedEmail();
-    if (verifiedEmail && currentEmail !== verifiedEmail) {
-      verifiedEmail = '';
-      confirmButton.disabled = true;
-      setOtpStatus('Email changed. Verify the new address before booking.');
-    }
-    if (otpSentEmail && currentEmail !== otpSentEmail) {
-      otpSentEmail = '';
-      otpPanel.hidden = true;
-      otpCodeInput.value = '';
-      otpCodeInput.disabled = false;
-      verifyOtpButton.disabled = false;
-      verifyOtpButton.textContent = 'Verify email';
-      sendOtpButton.textContent = 'Send verification code';
-    }
-  });
-
-  otpCodeInput.addEventListener('input', () => {
-    otpCodeInput.value = otpCodeInput.value.replace(/\D/g, '').slice(0, 6);
-  });
-
-  sendOtpButton.addEventListener('click', async () => {
-    if (!emailInput.value.trim() || !emailInput.validity.valid) {
-      emailInput.reportValidity();
-      return;
-    }
-    const email = normalizedEmail();
-    sendOtpButton.disabled = true;
-    sendOtpButton.textContent = 'Sending code…';
-    setOtpStatus('');
-    try {
-      const response = await fetch('/api/booking/otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'send', email }),
-      });
-      const result = await response.json();
-      if (!response.ok) {
-        setOtpStatus(result.error || 'Could not send the code. Please try again.', 'error');
-        sendOtpButton.textContent = otpSentEmail === email ? 'Resend code' : 'Send verification code';
-        return;
-      }
-      otpSentEmail = email;
-      verifiedEmail = '';
-      confirmButton.disabled = true;
-      otpCodeInput.value = '';
-      otpPanel.hidden = false;
-      sendOtpButton.textContent = 'Resend code';
-      setOtpStatus('Code sent. Check your inbox and spam folder.', 'success');
-      otpCodeInput.focus();
-    } catch (error) {
-      setOtpStatus('Network error while sending the code. Please try again.', 'error');
-      sendOtpButton.textContent = otpSentEmail === email ? 'Resend code' : 'Send verification code';
-    } finally {
-      sendOtpButton.disabled = false;
-    }
-  });
-
-  verifyOtpButton.addEventListener('click', async () => {
-    const email = normalizedEmail();
-    const code = otpCodeInput.value.trim();
-    if (!otpSentEmail || otpSentEmail !== email) {
-      setOtpStatus('Send a code to this email address first.', 'error');
-      return;
-    }
-    if (!/^\d{6}$/.test(code)) {
-      setOtpStatus('Enter the 6-digit code from your email.', 'error');
-      otpCodeInput.focus();
-      return;
-    }
-    verifyOtpButton.disabled = true;
-    verifyOtpButton.textContent = 'Checking…';
-    try {
-      const response = await fetch('/api/booking/otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'verify', email, code }),
-      });
-      const result = await response.json();
-      if (!response.ok) {
-        setOtpStatus(result.error || 'Could not verify that code. Please try again.', 'error');
-        return;
-      }
-      verifiedEmail = email;
-      confirmButton.disabled = false;
-      updatePriceDisplay();
-      setOtpStatus('Email verified. You can confirm your booking.', 'success');
-      otpCodeInput.disabled = true;
-      verifyOtpButton.textContent = 'Verified ✓';
-    } catch (error) {
-      setOtpStatus('Network error while checking the code. Please try again.', 'error');
-    } finally {
-      if (!verifiedEmail) {
-        verifyOtpButton.disabled = false;
-        verifyOtpButton.textContent = 'Verify email';
-      }
-    }
-  });
 
   function renderCalendar() {
     const year = currentMonthDate.getFullYear();
@@ -3292,8 +3170,6 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
     resetBtn.addEventListener('click', () => {
       form.reset();
       selectedSlot = null;
-      verifiedEmail = '';
-      otpSentEmail = '';
       appliedCoupon = null;
       if (couponInput) {
         couponInput.value = '';
@@ -3305,7 +3181,7 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
         couponApplyBtn.disabled = false;
       }
       setCouponFeedback('', '');
-      confirmButton.disabled = true;
+      confirmButton.disabled = false;
       updatePriceDisplay();
       done.hidden = true;
       if (modalFlow) modalFlow.hidden = false;
@@ -3470,10 +3346,6 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!selectedSlot) return showError('Please pick a time slot first.');
-    if (!verifiedEmail || verifiedEmail !== normalizedEmail()) {
-      confirmButton.disabled = true;
-      return showError('Verify your email address before confirming the booking.');
-    }
 
     const btn = confirmButton;
     const original = btn.innerHTML;
@@ -3499,11 +3371,6 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
         if (!res.ok) {
           btn.disabled = false;
           btn.innerHTML = original;
-          if (result.code === 'EMAIL_NOT_VERIFIED') {
-            verifiedEmail = '';
-            btn.disabled = true;
-            setOtpStatus('Please verify your email again before booking.', 'error');
-          }
           showError(result.error || 'Something went wrong. Please try again.');
           if (result.code === 'SLOT_TAKEN' && selectedDate) {
             slotsCache.delete(selectedDate);
@@ -3557,11 +3424,6 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
       if (!orderRes.ok) {
         btn.disabled = false;
         btn.innerHTML = original;
-        if (orderData.code === 'EMAIL_NOT_VERIFIED') {
-          verifiedEmail = '';
-          btn.disabled = true;
-          setOtpStatus('Please verify your email again before booking.', 'error');
-        }
         showError(orderData.error || 'Could not initiate payment. Please try again.');
         if (orderData.code === 'SLOT_TAKEN' && selectedDate) {
           slotsCache.delete(selectedDate);

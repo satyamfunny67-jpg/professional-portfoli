@@ -3,7 +3,6 @@ import { createMeeting } from '../../../lib/google-calendar';
 import { isSlotBookable } from '../../../lib/slots';
 import { bookingConfig, isCalendarConfigured, formatTimeLabel } from '../../../lib/booking-config';
 import { addBookingToSheet } from '../../../lib/google-sheets';
-import { BOOKING_EMAIL_VERIFIED_COOKIE, BookingEmailVerification, getBookingOtpSecret, readBookingToken } from '../../../lib/booking-otp';
 import { getConsultationConfig, verifyPaymentSignature } from '../../../lib/razorpay';
 
 export const dynamic = 'force-dynamic';
@@ -84,18 +83,6 @@ export async function POST(req: NextRequest) {
         paymentStatus = `PAID (${consultationConfig.currency} ${requiredAmount})`;
         paymentAmount = requiredAmount;
       }
-    }
-
-    const otpSecret = getBookingOtpSecret();
-    const emailVerification = readBookingToken<BookingEmailVerification>(
-      req.cookies.get(BOOKING_EMAIL_VERIFIED_COOKIE)?.value,
-      otpSecret
-    );
-    if (!emailVerification || emailVerification.version !== 1 || emailVerification.email !== email || emailVerification.expiresAt <= Date.now()) {
-      return NextResponse.json(
-        { error: 'Please verify this email address before confirming your booking.', code: 'EMAIL_NOT_VERIFIED' },
-        { status: 403 }
-      );
     }
 
     const startDate = new Date(start);
@@ -198,7 +185,6 @@ export async function POST(req: NextRequest) {
         month: 'long',
       }).format(startDate)} at ${formatTimeLabel(startDate, bookingConfig.timeZone)}`,
     });
-    response.cookies.set(BOOKING_EMAIL_VERIFIED_COOKIE, '', { path: '/', maxAge: 0 });
     return response;
   } catch (error: any) {
     console.error('Error creating booking:', error);

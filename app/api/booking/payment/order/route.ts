@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getRazorpayClient, getConsultationConfig } from '../../../../../lib/razorpay';
-import { BOOKING_EMAIL_VERIFIED_COOKIE, BookingEmailVerification, getBookingOtpSecret, readBookingToken } from '../../../../../lib/booking-otp';
 import { isSlotBookable } from '../../../../../lib/slots';
 
 export const dynamic = 'force-dynamic';
@@ -40,19 +39,6 @@ export async function POST(req: NextRequest) {
 
     if (!name || !email || !start) {
       return NextResponse.json({ error: 'Please provide name, email, and time slot.' }, { status: 400 });
-    }
-
-    // Check email OTP verification
-    const otpSecret = getBookingOtpSecret();
-    const emailVerification = readBookingToken<BookingEmailVerification>(
-      req.cookies.get(BOOKING_EMAIL_VERIFIED_COOKIE)?.value,
-      otpSecret
-    );
-    if (!emailVerification || emailVerification.version !== 1 || emailVerification.email !== email || emailVerification.expiresAt <= Date.now()) {
-      return NextResponse.json(
-        { error: 'Please verify your email address first.', code: 'EMAIL_NOT_VERIFIED' },
-        { status: 403 }
-      );
     }
 
     // Verify slot bookability
