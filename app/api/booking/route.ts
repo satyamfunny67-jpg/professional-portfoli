@@ -4,6 +4,7 @@ import { isSlotBookable } from '../../../lib/slots';
 import { bookingConfig, isCalendarConfigured, formatTimeLabel } from '../../../lib/booking-config';
 import { addBookingToSheet } from '../../../lib/google-sheets';
 import { getConsultationConfig, verifyPaymentSignature } from '../../../lib/razorpay';
+import { notifyTelegramBooking } from '../../../lib/telegram';
 
 export const dynamic = 'force-dynamic';
 
@@ -169,6 +170,33 @@ export async function POST(req: NextRequest) {
         console.error('Coupon usage increment failed:', e);
       }
     }
+
+    const meetingLabel = `${new Intl.DateTimeFormat('en-US', {
+      timeZone: bookingConfig.timeZone,
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    }).format(startDate)} at ${formatTimeLabel(startDate, bookingConfig.timeZone)}`;
+
+    // Send instant Telegram notification
+    notifyTelegramBooking({
+      name,
+      email,
+      businessCategory,
+      businessName,
+      serviceNeed: topic,
+      businessGoal: outcome,
+      budgetRange: budget,
+      targetStart: timeline,
+      startIso: meeting.start,
+      timeZone: bookingConfig.timeZone,
+      meetingLabel,
+      meetLink: meeting.meetLink,
+      paymentStatus,
+      paymentAmount,
+      paymentId: razorpayPaymentId,
+      couponCode,
+    }).catch((err) => console.error('[booking] Telegram notify error:', err));
 
 
     const response = NextResponse.json({
