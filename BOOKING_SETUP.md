@@ -2,10 +2,12 @@
 
 Your portfolio now has a **Book a Call** section (`#book`) where any visitor can pick a
 free slot from your real Google Calendar. On confirm, the site creates a calendar event
-with a **Google Meet link** and emails the invite to both of you.
+with a **Google Meet link** and emails the invite to both of you. Before the booking is
+created, the visitor must enter a one-time code sent to the email address they provided.
 
-Until Google credentials are added, the section still renders and shows open slots, but
-confirming returns a friendly "not connected yet" message. Nothing else on the site changes.
+The section still renders and shows open slots if either integration is not configured.
+Visitors need working SMTP settings to verify their email, and Google Calendar credentials
+to complete the booking.
 
 ---
 
@@ -18,7 +20,9 @@ confirming returns a friendly "not connected yet" message. Nothing else on the s
 | `lib/slots.ts` | Turns working hours + busy blocks into bookable slots |
 | `app/api/booking/slots/route.ts` | `GET` bookable dates and per-day slots |
 | `app/api/booking/route.ts` | `POST` creates the meeting |
+| `app/api/booking/otp/route.ts` | Sends and verifies the email one-time code over SMTP |
 | `app/api/booking/oauth/*` | One-time helper to mint your refresh token |
+| `lib/booking-otp.ts` | Signs expiring verification tokens and protects OTP digests |
 | `lib/google-sheets.ts` | `addBookingToSheet` / `getBookingsFromSheet` (new **Bookings** tab) |
 | `public/portfolio.html` | `#book` section, styles, picker logic, nav link |
 | `.env.example` | Every setting, documented |
@@ -53,7 +57,32 @@ BOOKING_SETUP_SECRET=any-random-string
 BOOKING_HOST_EMAIL=you@gmail.com
 ```
 
-## Step 3 — Mint the refresh token (once)
+## Step 3 — Configure SMTP for email verification
+
+Add the SMTP settings from your email provider to `.env.local`:
+
+```env
+SMTP_HOST=your-provider-smtp-host
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-smtp-username
+SMTP_PASS=your-smtp-password-or-app-password
+SMTP_FROM=you@yourdomain.com
+SMTP_FROM_NAME=Uttam Bhartiya
+BOOKING_OTP_SECRET=use-a-unique-random-secret-at-least-32-characters-long
+```
+
+Use the provider's SMTP credentials, which may be different from the password used
+to sign in to the mailbox. Keep these values private and never commit `.env.local`.
+Port `587` normally uses `SMTP_SECURE=false`; port `465` normally uses `true`.
+`SMTP_FROM` should be an address your provider permits you to send from.
+
+The code expires after 10 minutes. A visitor gets up to five code attempts, and
+there is a resend cooldown and hourly sending limit. Verification is tied to the
+normalized email address; editing that address invalidates the form's verified state.
+Restart the dev server after changing environment variables.
+
+## Step 4 — Mint the refresh token (once)
 
 ```bash
 npm run dev
@@ -86,7 +115,7 @@ GOOGLE_IMPERSONATE_EMAIL=you@yourdomain.com
 
 ---
 
-## Step 4 — Tune your availability
+## Step 5 — Tune your availability
 
 All optional, all in `.env.local`:
 
@@ -111,21 +140,25 @@ Change the copy, perks or heading directly in the `#book` section of `public/por
 - The chosen slot is **re-validated server-side** before the event is created, so a stale tab
   can't double-book you (returns `409 SLOT_TAKEN` and refreshes the grid).
 - Email format, required fields and the minimum-notice rule are enforced on the server.
+- A signed, short-lived verification cookie is required by the booking endpoint; the
+  browser cannot confirm a booking for a different or unverified email address.
 - Every confirmed booking is also appended to the **Bookings** tab of your Google Sheet via the
   existing Apps Script webhook, so you keep a record even if a calendar invite is deleted.
 
-### Optional: show bookings in `/admin`
+### Meetings in the admin panel
 
-`getBookingsFromSheet()` is ready in `lib/google-sheets.ts`. Make sure your Apps Script
-webhook creates a `Bookings` sheet on demand, then render it in `app/admin/AdminDashboard.tsx`
-the same way contacts and visitors are rendered.
+Confirmed bookings are mirrored into a separate **Bookings** tab and displayed in the new
+**Meetings** section in `/admin`. Each qualification answer is stored in its own column,
+along with attendee details, schedule, timezone, and Calendar/Meet links. The Google Apps
+Script webhook creates the tab and adds any missing columns; install the updated code from
+`GOOGLE_APPS_SCRIPT.md` for this layout.
 
 ---
 
 ## Deploying
 
 Add the same environment variables in your host's dashboard (Vercel → Settings →
-Environment Variables), and add the production redirect URI to the Google OAuth client.
+Environment Variables), including the SMTP and OTP settings, and add the production redirect URI to the Google OAuth client.
 `BOOKING_SETUP_SECRET` should **not** exist in production.
 
 ## Quick test

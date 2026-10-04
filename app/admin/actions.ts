@@ -1,6 +1,23 @@
 'use server';
 
 import { cookies } from 'next/headers';
+import { revalidatePath, revalidateTag } from 'next/cache';
+import {
+  markContactRepliedServer,
+  markMultipleContactsRepliedServer,
+  deleteContactsServer,
+  syncPreviouslyDeletedContactsServer,
+} from '../../lib/contacts-store';
+import {
+  getCouponsList,
+  createCoupon,
+  updateCoupon,
+  toggleCouponActive,
+  deleteCoupon,
+  syncCouponsWithSheet,
+  CouponItem,
+} from '../../lib/coupons';
+
 
 export async function login(formData: FormData) {
   const email = formData.get('email');
@@ -22,4 +39,167 @@ export async function login(formData: FormData) {
 
 export async function logout() {
   cookies().delete('admin_auth');
+}
+
+function verifyAuth() {
+  const isAuth = cookies().get('admin_auth')?.value === 'authenticated';
+  if (!isAuth) {
+    throw new Error('Unauthorized');
+  }
+}
+
+export async function refreshContactsData() {
+  verifyAuth();
+  await Promise.allSettled([
+    syncPreviouslyDeletedContactsServer(),
+    syncCouponsWithSheet(),
+  ]);
+  revalidateTag('sheet-contacts');
+  revalidateTag('sheet-visitors');
+  revalidateTag('sheet-coupons');
+  revalidatePath('/admin');
+  return { success: true };
+}
+
+export async function syncCouponsAction() {
+  verifyAuth();
+  try {
+    const res = await syncCouponsWithSheet();
+    revalidateTag('sheet-coupons');
+    revalidatePath('/admin');
+    return res;
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Failed to sync coupons with Google Sheets' };
+  }
+}
+
+
+export async function toggleContactReplied(id: string, replied: boolean) {
+  verifyAuth();
+  await markContactRepliedServer(id, replied);
+  revalidatePath('/admin');
+  return { success: true };
+}
+
+export async function deleteContactAction(id: string) {
+  verifyAuth();
+  try {
+    await deleteContactsServer([id]);
+    revalidateTag('sheet-contacts');
+    revalidatePath('/admin');
+    return { success: true as const };
+  } catch (error) {
+    return {
+      success: false as const,
+      error: error instanceof Error ? error.message : 'Failed to delete the contact from Google Sheets.',
+    };
+  }
+}
+
+export async function deleteMultipleContactsAction(ids: string[]) {
+  verifyAuth();
+  try {
+    await deleteContactsServer(ids);
+    revalidateTag('sheet-contacts');
+    revalidatePath('/admin');
+    return { success: true as const };
+  } catch (error) {
+    return {
+      success: false as const,
+      error: error instanceof Error ? error.message : 'Failed to delete contact messages from Google Sheets.',
+    };
+  }
+}
+
+export async function markMultipleContactsRepliedAction(ids: string[], replied: boolean) {
+  verifyAuth();
+  await markMultipleContactsRepliedServer(ids, replied);
+  revalidatePath('/admin');
+  return { success: true };
+}
+
+/* ──────── Coupon Server Actions ──────── */
+
+export async function getCouponsAction(): Promise<CouponItem[]> {
+  verifyAuth();
+  return getCouponsList();
+}
+
+export async function createCouponAction(data: {
+  code: string;
+  type: 'percent' | 'flat';
+  value: number;
+  description?: string;
+  isActive?: boolean;
+  expiresAt?: string | null;
+  maxUses?: number | null;
+}) {
+  verifyAuth();
+  try {
+    const result = createCoupon(data);
+    if (result.success) {
+      revalidatePath('/admin');
+      revalidatePath('/api/booking/coupon');
+      return { success: true, coupon: result.coupon };
+    }
+    return { success: false, error: result.error || 'Failed to create coupon.' };
+  } catch (err) {
+    return { success: false, error: err instanceof Error ? err.message : 'Server error creating coupon.' };
+  }
+}
+
+export async function updateCouponAction(
+  id: string,
+  updates: {
+    code?: string;
+    type?: 'percent' | 'flat';
+    value?: number;
+    description?: string;
+    isActive?: boolean;
+    expiresAt?: string | null;
+    maxUses?: number | null;
+  }
+) {
+  verifyAuth();
+  try {
+    const result = updateCoupon(id, updates);
+    if (result.success) {
+      revalidatePath('/admin');
+      revalidatePath('/api/booking/coupon');
+      return { success: true, coupon: result.coupon };
+    }
+    return { success: false, error: result.error || 'Failed to update coupon.' };
+  } catch (err) {
+    return { success: false, error: err instanceof Error ? err.message : 'Server error updating coupon.' };
+  }
+}
+
+export async function toggleCouponActiveAction(id: string, forceActive?: boolean) {
+  verifyAuth();
+  try {
+    const result = toggleCouponActive(id, forceActive);
+    if (result.success) {
+      revalidatePath('/admin');
+      revalidatePath('/api/booking/coupon');
+      return { success: true, coupon: result.coupon };
+    }
+    return { success: false, error: result.error || 'Failed to toggle coupon state.' };
+  } catch (err) {
+    return { success: false, error: err instanceof Error ? err.message : 'Server error toggling coupon.' };
+  }
+}
+
+export async function deleteCouponAction(id: string) {
+  verifyAuth();
+  try {
+    const result = deleteCoupon(id);
+    if (result.success) {
+      revalidatePath('/admin');
+      revalidatePath('/api/booking/coupon');
+      return { success: true };
+    }
+    return { success: false, error: result.error || 'Failed to delete coupon.' };
+  } catch (err) {
+    return { success: false, error: err instanceof Error ? err.message : 'Server error deleting coupon.' };
+  }
 }

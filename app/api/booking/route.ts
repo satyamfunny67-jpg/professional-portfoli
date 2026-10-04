@@ -1,28 +1,101 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { createMeeting } from '../../../lib/google-calendar';
 import { isSlotBookable } from '../../../lib/slots';
 import { bookingConfig, isCalendarConfigured, formatTimeLabel } from '../../../lib/booking-config';
 import { addBookingToSheet } from '../../../lib/google-sheets';
+import { BOOKING_EMAIL_VERIFIED_COOKIE, BookingEmailVerification, getBookingOtpSecret, readBookingToken } from '../../../lib/booking-otp';
+import { getConsultationConfig, verifyPaymentSignature } from '../../../lib/razorpay';
 
 export const dynamic = 'force-dynamic';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** POST /api/booking — books a Google Meet at the chosen slot. */
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const name = String(body.name || '').trim();
-    const email = String(body.email || '').trim();
-    const topic = String(body.topic || '').trim();
-    const notes = String(body.notes || '').trim();
+    const email = String(body.email || '').trim().toLowerCase();
+    const businessCategory = String(body.businessCategory || '').trim();
+    const businessName = String(body.businessName || '').trim();
+    const topic = String(body.serviceNeed || '').trim();
+    const outcome = String(body.outcome || '').trim();
+    const budget = String(body.budget || '').trim();
+    const timeline = String(body.timeline || '').trim();
     const start = String(body.start || '').trim();
 
-    if (!name || !email || !start) {
-      return NextResponse.json({ error: 'Name, email and a time slot are required.' }, { status: 400 });
+    const razorpayPaymentId = String(body.razorpay_payment_id || '').trim();
+    const razorpayOrderId = String(body.razorpay_order_id || '').trim();
+    const razorpaySignature = String(body.razorpay_signature || '').trim();
+
+    if (!name || !email || !businessCategory || !businessName || !topic || !outcome || !budget || !timeline || !start) {
+      return NextResponse.json({ error: 'Please complete all required booking questions.' }, { status: 400 });
     }
     if (!EMAIL_RE.test(email)) {
       return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+    }
+
+    const couponCode = String(body.couponCode || '').trim();
+    const consultationConfig = getConsultationConfig();
+    let paymentVerified = false;
+    let paymentStatus = 'FREE';
+    let paymentAmount = 0;
+    let appliedCouponInfo = '';
+
+    let requiredAmount = consultationConfig.amount;
+    if (couponCode && consultationConfig.enabled) {
+      const { validateCoupon } = await import('../../../lib/coupons');
+      const couponResult = validateCoupon(couponCode, consultationConfig.amount, consultationConfig.currency);
+      if (!couponResult.valid) {
+        return NextResponse.json({ error: couponResult.error || 'Invalid coupon code.' }, { status: 400 });
+      }
+      requiredAmount = couponResult.finalAmount;
+      appliedCouponInfo = `Coupon applied: ${couponResult.code} (${couponResult.discountType === 'percent' ? `${couponResult.discountValue}% OFF` : `₹${couponResult.discountAmount} OFF`} - saved ₹${couponResult.discountAmount})`;
+    }
+
+    if (consultationConfig.enabled) {
+      if (requiredAmount <= 0) {
+        // 100% free via coupon
+        paymentVerified = true;
+        paymentStatus = `FREE (${couponCode.toUpperCase()})`;
+        paymentAmount = 0;
+      } else {
+        if (!razorpayPaymentId || !razorpayOrderId || !razorpaySignature) {
+          return NextResponse.json(
+            { error: 'Consultation fee payment is required before confirming your booking.', code: 'PAYMENT_REQUIRED' },
+            { status: 402 }
+          );
+        }
+
+        const isValid = verifyPaymentSignature({
+          orderId: razorpayOrderId,
+          paymentId: razorpayPaymentId,
+          signature: razorpaySignature,
+        });
+
+        if (!isValid) {
+          return NextResponse.json(
+            { error: 'Payment verification failed. If money was deducted, please reach out via the contact form with your payment ID.', code: 'PAYMENT_FAILED' },
+            { status: 400 }
+          );
+        }
+
+        paymentVerified = true;
+        paymentStatus = `PAID (${consultationConfig.currency} ${requiredAmount})`;
+        paymentAmount = requiredAmount;
+      }
+    }
+
+    const otpSecret = getBookingOtpSecret();
+    const emailVerification = readBookingToken<BookingEmailVerification>(
+      req.cookies.get(BOOKING_EMAIL_VERIFIED_COOKIE)?.value,
+      otpSecret
+    );
+    if (!emailVerification || emailVerification.version !== 1 || emailVerification.email !== email || emailVerification.expiresAt <= Date.now()) {
+      return NextResponse.json(
+        { error: 'Please verify this email address before confirming your booking.', code: 'EMAIL_NOT_VERIFIED' },
+        { status: 403 }
+      );
     }
 
     const startDate = new Date(start);
@@ -30,6 +103,26 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'That time slot is not valid.' }, { status: 400 });
     }
     const endDate = new Date(startDate.getTime() + bookingConfig.slotMinutes * 60_000);
+    const notesArray = [
+      `Business category: ${businessCategory}`,
+      `Business name: ${businessName}`,
+      `Business goal: ${outcome}`,
+      `Budget range: ${budget}`,
+      `Target start: ${timeline}`,
+    ];
+
+    if (appliedCouponInfo) {
+      notesArray.push(appliedCouponInfo);
+    }
+    if (paymentVerified) {
+      if (requiredAmount <= 0 && couponCode) {
+        notesArray.push(`Payment Status: FREE via Coupon [${couponCode.toUpperCase()}]`);
+      } else {
+        notesArray.push(`Payment Status: PAID (${consultationConfig.currency} ${paymentAmount}) via Razorpay [Payment ID: ${razorpayPaymentId}]`);
+      }
+    }
+
+    const notes = notesArray.join('\n');
 
     if (!isCalendarConfigured()) {
       return NextResponse.json(
@@ -53,19 +146,45 @@ export async function POST(req: Request) {
 
     const meeting = await createMeeting({ name, email, topic, notes, start: startDate, end: endDate });
 
-    // Mirror the booking into the Google Sheet so it shows up in /admin. Never fatal.
-    addBookingToSheet({
-      name,
-      email,
-      topic,
-      notes,
-      startIso: meeting.start,
-      endIso: meeting.end,
-      meetLink: meeting.meetLink,
-      timeZone: bookingConfig.timeZone,
-    }).catch((e) => console.error('Booking sheet log failed:', e));
+    // Wait for the admin record to be written, while keeping a calendar booking
+    // successful if the optional sheet mirror is temporarily unavailable.
+    try {
+      await addBookingToSheet({
+        name,
+        email,
+        businessCategory,
+        businessName,
+        serviceNeed: topic,
+        businessGoal: outcome,
+        budgetRange: budget,
+        targetStart: timeline,
+        topic,
+        notes,
+        startIso: meeting.start,
+        endIso: meeting.end,
+        meetLink: meeting.meetLink,
+        calendarLink: meeting.htmlLink,
+        timeZone: bookingConfig.timeZone,
+        paymentId: razorpayPaymentId,
+        paymentStatus,
+        paymentAmount,
+      });
+    } catch (e) {
+      console.error('Booking sheet log failed:', e);
+    }
 
-    return NextResponse.json({
+    // Increment coupon usage count if a coupon was used
+    if (couponCode) {
+      try {
+        const { incrementCouponUsage } = await import('../../../lib/coupons');
+        incrementCouponUsage(couponCode);
+      } catch (e) {
+        console.error('Coupon usage increment failed:', e);
+      }
+    }
+
+
+    const response = NextResponse.json({
       success: true,
       meetLink: meeting.meetLink,
       htmlLink: meeting.htmlLink,
@@ -79,6 +198,8 @@ export async function POST(req: Request) {
         month: 'long',
       }).format(startDate)} at ${formatTimeLabel(startDate, bookingConfig.timeZone)}`,
     });
+    response.cookies.set(BOOKING_EMAIL_VERIFIED_COOKIE, '', { path: '/', maxAge: 0 });
+    return response;
   } catch (error: any) {
     console.error('Error creating booking:', error);
     return NextResponse.json(

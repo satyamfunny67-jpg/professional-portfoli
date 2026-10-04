@@ -47,27 +47,89 @@ export interface BusyInterval {
   end: number; // epoch ms
 }
 
+interface CachedFreeBusy {
+  timestamp: number;
+  timeMin: number;
+  timeMax: number;
+  busy: BusyInterval[];
+}
+
+let freeBusyCache: CachedFreeBusy | null = null;
+const FREEBUSY_CACHE_TTL_MS = 60 * 1000; // 60 seconds
+
+export function clearFreeBusyCache() {
+  freeBusyCache = null;
+}
+
 /** Busy blocks on the host calendar between two instants. */
 export async function getBusyIntervals(timeMin: Date, timeMax: Date): Promise<BusyInterval[]> {
   if (!isCalendarConfigured()) return [];
 
+  const reqMinMs = timeMin.getTime();
+  const reqMaxMs = timeMax.getTime();
+
+  // Fast path: return immediately from memory if within cache window
+  if (
+    freeBusyCache &&
+    Date.now() - freeBusyCache.timestamp < FREEBUSY_CACHE_TTL_MS &&
+    freeBusyCache.timeMin <= reqMinMs &&
+    freeBusyCache.timeMax >= reqMaxMs
+  ) {
+    return freeBusyCache.busy.filter((b) => b.start < reqMaxMs && b.end > reqMinMs);
+  }
+
+  // Google Calendar's freebusy endpoint strictly enforces a maximum time range
+  // of ~3 months (approx 90 days). If timeMax - timeMin exceeds this, Google returns:
+  // "400 Bad Request: The requested time range is too long."
+  // To support any booking horizon (even 100+ days) reliably and fast,
+  // we split the requested window into parallel chunks of max 45 days.
+  const now = Date.now();
+  const horizonDays = Math.max(bookingConfig.daysAhead || 21, 21);
+  const queryMinMs = Math.min(reqMinMs, now - 12 * 60 * 60 * 1000);
+  const queryMaxMs = Math.max(reqMaxMs, now + (horizonDays + 2) * 24 * 60 * 60 * 1000);
+
+  const MAX_CHUNK_MS = 45 * 24 * 60 * 60 * 1000; // 45 days per request
+  const chunks: { min: Date; max: Date }[] = [];
+  let curStart = queryMinMs;
+  while (curStart < queryMaxMs) {
+    const curEnd = Math.min(curStart + MAX_CHUNK_MS, queryMaxMs);
+    chunks.push({ min: new Date(curStart), max: new Date(curEnd) });
+    curStart = curEnd;
+  }
+
   const calendar = getCalendarClient();
-  const res = await calendar.freebusy.query({
-    requestBody: {
-      timeMin: timeMin.toISOString(),
-      timeMax: timeMax.toISOString(),
-      timeZone: bookingConfig.timeZone,
-      items: [{ id: bookingConfig.calendarId }],
-    },
-  });
+  const chunkResponses = await Promise.all(
+    chunks.map(async ({ min, max }) => {
+      const res = await calendar.freebusy.query({
+        requestBody: {
+          timeMin: min.toISOString(),
+          timeMax: max.toISOString(),
+          timeZone: bookingConfig.timeZone,
+          items: [{ id: bookingConfig.calendarId }],
+        },
+      });
+      const calendars = res.data.calendars || {};
+      const entry = calendars[bookingConfig.calendarId] || Object.values(calendars)[0];
+      return entry?.busy || [];
+    })
+  );
 
-  const calendars = res.data.calendars || {};
-  const entry = calendars[bookingConfig.calendarId] || Object.values(calendars)[0];
-  const busy = entry?.busy || [];
-
-  return busy
+  const allBusy: BusyInterval[] = chunkResponses
+    .flat()
     .filter((b) => b.start && b.end)
-    .map((b) => ({ start: new Date(b.start as string).getTime(), end: new Date(b.end as string).getTime() }));
+    .map((b) => ({
+      start: new Date(b.start as string).getTime(),
+      end: new Date(b.end as string).getTime(),
+    }));
+
+  freeBusyCache = {
+    timestamp: Date.now(),
+    timeMin: queryMinMs,
+    timeMax: queryMaxMs,
+    busy: allBusy,
+  };
+
+  return allBusy.filter((b) => b.start < reqMaxMs && b.end > reqMinMs);
 }
 
 export interface CreateMeetingInput {
@@ -104,10 +166,13 @@ export async function createMeeting(input: CreateMeetingInput): Promise<CreateMe
   if (input.topic) descriptionLines.push(`Topic: ${input.topic}`);
   if (input.notes) descriptionLines.push('', 'Notes:', input.notes);
 
-  const attendees: calendar_v3.Schema$EventAttendee[] = [{ email: input.email, displayName: input.name }];
-  if (bookingConfig.hostEmail) {
-    attendees.push({ email: bookingConfig.hostEmail, organizer: true, responseStatus: 'accepted' });
-  }
+  // Only add the guest as an attendee — the host is already the calendar owner/organizer.
+  // Adding the host as an explicit attendee with organizer:true causes Google Calendar to
+  // send a confusing "invitation from unknown sender" email to the guest because the
+  // invite appears to come from an API-created event rather than a real person.
+  const attendees: calendar_v3.Schema$EventAttendee[] = [
+    { email: input.email, displayName: input.name, responseStatus: 'needsAction' },
+  ];
 
   const res = await calendar.events.insert({
     calendarId: bookingConfig.calendarId,
@@ -120,6 +185,10 @@ export async function createMeeting(input: CreateMeetingInput): Promise<CreateMe
       end: { dateTime: input.end.toISOString(), timeZone: bookingConfig.timeZone },
       attendees,
       guestsCanModify: false,
+      guestsCanSeeOtherGuests: true,
+      transparency: 'opaque',
+      visibility: 'default',
+      status: 'confirmed',
       reminders: {
         useDefault: false,
         overrides: [
@@ -135,6 +204,8 @@ export async function createMeeting(input: CreateMeetingInput): Promise<CreateMe
       },
     },
   });
+
+  clearFreeBusyCache();
 
   const event = res.data;
   const meetLink =

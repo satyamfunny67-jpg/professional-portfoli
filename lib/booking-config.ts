@@ -9,7 +9,7 @@ export const bookingConfig = {
   timeZone: process.env.BOOKING_TIMEZONE || 'Asia/Kolkata',
 
   /** Length of one meeting, in minutes. */
-  slotMinutes: Number(process.env.BOOKING_SLOT_MINUTES || 30),
+  slotMinutes: Number(process.env.BOOKING_SLOT_MINUTES || 60),
 
   /** Gap enforced between the end of one meeting and the start of the next. */
   bufferMinutes: Number(process.env.BOOKING_BUFFER_MINUTES || 0),
@@ -34,7 +34,7 @@ export const bookingConfig = {
   calendarId: process.env.GOOGLE_CALENDAR_ID || 'primary',
 
   /** Shown in the invite. */
-  hostName: process.env.BOOKING_HOST_NAME || 'Uttam Kumar Bhartiya',
+  hostName: process.env.BOOKING_HOST_NAME || 'Uttam Bhartiya',
   hostEmail: process.env.BOOKING_HOST_EMAIL || '',
 } as const;
 

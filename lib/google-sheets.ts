@@ -1,6 +1,9 @@
+import { getContactsMeta, getContactId } from './contacts-store';
+import { getGoogleSheetsWebhookUrl } from './google-sheets-config';
+
 export async function addContactToSheet(name: string, email: string, mobile: string, message: string) {
   try {
-    const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbyuvPXocx-pwFGpwpNRw3EIWNDewhb1XC8pV5opWYqEHLM0zP1ViG6G8OBdmhwgGxsc/exec';
+    const webhookUrl = getGoogleSheetsWebhookUrl();
 
     const payload = {
       sheetName: 'Sheet1',
@@ -13,6 +16,7 @@ export async function addContactToSheet(name: string, email: string, mobile: str
       submittedAt: new Date().toISOString(),
     };
 
+    const webhookStartedAt = Date.now();
     const response = await fetch(webhookUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -23,7 +27,19 @@ export async function addContactToSheet(name: string, email: string, mobile: str
       throw new Error(`Google Sheets webhook failed: ${response.status}`);
     }
 
-    return await response.text();
+    const responseText = await response.text();
+    let result: any;
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      throw new Error('Google Sheets returned an unreadable response.');
+    }
+    if (!result || result.status !== 'success') {
+      throw new Error(result?.message || 'Google Sheets did not confirm the message was saved.');
+    }
+
+    console.info(`[contact] Apps Script webhook round trip completed in ${Date.now() - webhookStartedAt}ms`);
+    return result;
   } catch (error) {
     console.error('Error adding to Google Sheet:', error);
     throw error;
@@ -32,29 +48,65 @@ export async function addContactToSheet(name: string, email: string, mobile: str
 
 export async function getContactsFromSheet() {
   try {
-    const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbyuvPXocx-pwFGpwpNRw3EIWNDewhb1XC8pV5opWYqEHLM0zP1ViG6G8OBdmhwgGxsc/exec';
+    const webhookUrl = getGoogleSheetsWebhookUrl();
 
     // Append sheetName query param if required by the webhook GET handler
     const readUrl = new URL(webhookUrl);
     readUrl.searchParams.set('sheetName', 'Sheet1');
 
-    const response = await fetch(readUrl.toString(), { cache: 'no-store' });
+    // Cache for 30s so the admin panel loads in milliseconds instead of 10+ seconds
+    const response = await fetch(readUrl.toString(), {
+      next: { revalidate: 30, tags: ['sheet-contacts'] },
+    });
 
     if (!response.ok) {
       throw new Error(`Google Sheets webhook failed: ${response.status}`);
     }
 
     const rows = await response.json();
-    
-    // Convert array of objects to array of arrays to match existing component logic
+    const meta = await getContactsMeta();
+    const deletedSet = new Set(meta.deletedIds);
+    const repliedSet = new Set(meta.repliedIds);
+
+    // Convert array of objects to array with both index and property access
     if (Array.isArray(rows)) {
-      return rows.map((row: any) => [
-        row.submittedAt || row.createdAt || '',
-        row.name || row.firstName || '',
-        row.email || '',
-        row.number || row.mobile || '',
-        row.message || row.subject || ''
-      ]);
+      const result: any[] = [];
+
+      rows.forEach((row: any, index: number) => {
+        const submittedAt = row.submittedAt || row.createdAt || '';
+        const name = row.name || row.firstName || '';
+        const email = row.email || '';
+        const mobile = row.number || row.mobile || '';
+        const message = row.message || row.subject || '';
+
+        // Filter out empty rows (e.g. artifact logs from webhooks or blank submissions)
+        if (!name && !email && !mobile && !message) {
+          return;
+        }
+
+        const id = getContactId(row, index);
+        if (deletedSet.has(id)) {
+          return; // Skip deleted row
+        }
+
+        let status: 'pending' | 'replied' = 'pending';
+        if (repliedSet.has(id) || row.status === 'replied' || row.replied === true || row.replied === 'true') {
+          status = 'replied';
+        }
+
+        const contactItem: any = [submittedAt, name, email, mobile, message, status, id];
+        contactItem.id = id;
+        contactItem.submittedAt = submittedAt;
+        contactItem.name = name;
+        contactItem.email = email;
+        contactItem.mobile = mobile;
+        contactItem.message = message;
+        contactItem.status = status;
+
+        result.push(contactItem);
+      });
+
+      return result;
     }
 
     return [];
@@ -66,12 +118,15 @@ export async function getContactsFromSheet() {
 
 export async function getVisitorsFromSheet() {
   try {
-    const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbyuvPXocx-pwFGpwpNRw3EIWNDewhb1XC8pV5opWYqEHLM0zP1ViG6G8OBdmhwgGxsc/exec';
+    const webhookUrl = getGoogleSheetsWebhookUrl();
 
     const readUrl = new URL(webhookUrl);
     readUrl.searchParams.set('sheetName', 'Visitors');
 
-    const response = await fetch(readUrl.toString(), { cache: 'no-store' });
+    // Cache for 30s so the admin dashboard doesn't stall on cold starts
+    const response = await fetch(readUrl.toString(), {
+      next: { revalidate: 30, tags: ['sheet-visitors'] },
+    });
 
     if (!response.ok) {
       throw new Error(`Google Sheets webhook failed: ${response.status}`);
@@ -80,9 +135,11 @@ export async function getVisitorsFromSheet() {
     const rows = await response.json();
 
     if (Array.isArray(rows)) {
-      return rows.map((row: any) => ({
-        timestamp: row.timestamp || '',
-        ip: row.ip || '',
+      return rows
+        .filter((row: any) => row.ip || row.city || row.country || row.timestamp)
+        .map((row: any) => ({
+          timestamp: row.timestamp || '',
+          ip: row.ip || '',
         city: row.city || '',
         region: row.region || '',
         country: row.country || '',
@@ -115,7 +172,7 @@ export interface VisitorData {
 
 export async function addVisitorToSheet(visitor: VisitorData) {
   try {
-    const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbyuvPXocx-pwFGpwpNRw3EIWNDewhb1XC8pV5opWYqEHLM0zP1ViG6G8OBdmhwgGxsc/exec';
+    const webhookUrl = getGoogleSheetsWebhookUrl();
 
     const payload = {
       sheetName: 'Visitors',
@@ -152,18 +209,28 @@ export async function addVisitorToSheet(visitor: VisitorData) {
 export interface BookingRecord {
   name: string;
   email: string;
+  businessCategory?: string;
+  businessName?: string;
+  serviceNeed?: string;
+  businessGoal?: string;
+  budgetRange?: string;
+  targetStart?: string;
   topic?: string;
   notes?: string;
   startIso: string;
   endIso: string;
   meetLink: string;
+  calendarLink?: string;
   timeZone: string;
+  paymentId?: string;
+  paymentStatus?: string;
+  paymentAmount?: string | number;
 }
 
 /** Mirrors a confirmed Google Meet booking into the "Bookings" tab of the sheet. */
 export async function addBookingToSheet(booking: BookingRecord) {
   try {
-    const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbyuvPXocx-pwFGpwpNRw3EIWNDewhb1XC8pV5opWYqEHLM0zP1ViG6G8OBdmhwgGxsc/exec';
+    const webhookUrl = getGoogleSheetsWebhookUrl();
 
     const readable = new Intl.DateTimeFormat('en-GB', {
       timeZone: booking.timeZone,
@@ -177,12 +244,23 @@ export async function addBookingToSheet(booking: BookingRecord) {
       bookedAt: new Date().toISOString(),
       name: booking.name,
       email: booking.email,
+      businessCategory: booking.businessCategory || '',
+      businessName: booking.businessName || '',
+      serviceNeed: booking.serviceNeed || booking.topic || '',
+      businessGoal: booking.businessGoal || '',
+      budgetRange: booking.budgetRange || '',
+      targetStart: booking.targetStart || '',
       topic: booking.topic || '',
       notes: booking.notes || '',
       start: booking.startIso,
       end: booking.endIso,
       localTime: `${readable} (${booking.timeZone})`,
+      timeZone: booking.timeZone,
       meetLink: booking.meetLink,
+      calendarLink: booking.calendarLink || '',
+      paymentId: booking.paymentId || '',
+      paymentStatus: booking.paymentStatus || '',
+      paymentAmount: booking.paymentAmount ? String(booking.paymentAmount) : '',
     };
 
     const response = await fetch(webhookUrl, {
@@ -204,7 +282,7 @@ export async function addBookingToSheet(booking: BookingRecord) {
 
 export async function getBookingsFromSheet() {
   try {
-    const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbyuvPXocx-pwFGpwpNRw3EIWNDewhb1XC8pV5opWYqEHLM0zP1ViG6G8OBdmhwgGxsc/exec';
+    const webhookUrl = getGoogleSheetsWebhookUrl();
 
     const readUrl = new URL(webhookUrl);
     readUrl.searchParams.set('sheetName', 'Bookings');
@@ -220,10 +298,23 @@ export async function getBookingsFromSheet() {
         bookedAt: row.bookedAt || '',
         name: row.name || '',
         email: row.email || '',
+        businessCategory: row.businessCategory || '',
+        businessName: row.businessName || '',
+        serviceNeed: row.serviceNeed || row.topic || '',
+        businessGoal: row.businessGoal || '',
+        budgetRange: row.budgetRange || '',
+        targetStart: row.targetStart || '',
         topic: row.topic || '',
         notes: row.notes || '',
+        start: row.start || '',
+        end: row.end || '',
         localTime: row.localTime || row.start || '',
+        timeZone: row.timeZone || '',
         meetLink: row.meetLink || '',
+        calendarLink: row.calendarLink || '',
+        paymentId: row.paymentId || '',
+        paymentStatus: row.paymentStatus || '',
+        paymentAmount: row.paymentAmount || '',
       }));
     }
     return [];
@@ -232,3 +323,189 @@ export async function getBookingsFromSheet() {
     return [];
   }
 }
+
+/* ──────── Coupons Google Sheet Sync ──────── */
+
+export interface SheetCoupon {
+  id: string;
+  code: string;
+  type: 'percent' | 'flat';
+  value: number;
+  description?: string;
+  isActive: boolean;
+  expiresAt?: string | null;
+  maxUses?: number | null;
+  usedCount: number;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export async function getCouponsFromSheet(): Promise<SheetCoupon[]> {
+  try {
+    const webhookUrl = getGoogleSheetsWebhookUrl();
+    const readUrl = new URL(webhookUrl);
+    readUrl.searchParams.set('sheetName', 'Coupons');
+
+    const response = await fetch(readUrl.toString(), {
+      next: { revalidate: 15, tags: ['sheet-coupons'] },
+    });
+
+    if (!response.ok) {
+      return [];
+    }
+
+    const rows = await response.json();
+    if (Array.isArray(rows)) {
+      return rows
+        .filter((row: any) => row.code)
+        .map((row: any) => ({
+          id: String(row.id || '').trim(),
+          code: String(row.code || '').trim().toUpperCase(),
+          type: row.type === 'flat' ? 'flat' : 'percent',
+          value: Number(row.value) || 0,
+          description: String(row.description || ''),
+          isActive: String(row.isActive).toLowerCase() !== 'false',
+          expiresAt: row.expiresAt ? String(row.expiresAt) : null,
+          maxUses: row.maxUses ? Number(row.maxUses) : null,
+          usedCount: Number(row.usedCount) || 0,
+          createdAt: row.createdAt || new Date().toISOString(),
+          updatedAt: row.updatedAt || undefined,
+        }));
+    }
+    return [];
+  } catch (error) {
+    console.error('Error fetching coupons from Google Sheet:', error);
+    return [];
+  }
+}
+
+export async function syncCouponToSheet(coupon: SheetCoupon) {
+  try {
+    const webhookUrl = getGoogleSheetsWebhookUrl();
+    const payload = {
+      action: 'saveCoupon',
+      sheetName: 'Coupons',
+      coupon: {
+        id: coupon.id,
+        code: coupon.code.toUpperCase(),
+        type: coupon.type,
+        value: coupon.value,
+        description: coupon.description || '',
+        isActive: coupon.isActive,
+        expiresAt: coupon.expiresAt || '',
+        maxUses: coupon.maxUses !== null && coupon.maxUses !== undefined ? coupon.maxUses : '',
+        usedCount: coupon.usedCount || 0,
+        createdAt: coupon.createdAt,
+        updatedAt: coupon.updatedAt || new Date().toISOString(),
+      },
+    };
+
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Google Sheets webhook failed: ${response.status}`);
+    }
+
+    const res = await response.json();
+    return res;
+  } catch (error) {
+    console.error('Error syncing coupon to Google Sheet:', error);
+    return null;
+  }
+}
+
+export async function deleteCouponFromSheet(id: string, code?: string) {
+  try {
+    const webhookUrl = getGoogleSheetsWebhookUrl();
+    const payload = {
+      action: 'deleteCoupon',
+      sheetName: 'Coupons',
+      id,
+      code: code ? code.toUpperCase() : undefined,
+    };
+
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Google Sheets webhook failed: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error('Error deleting coupon from Google Sheet:', error);
+    return null;
+  }
+}
+
+export async function incrementCouponUsageInSheet(code: string) {
+  try {
+    const webhookUrl = getGoogleSheetsWebhookUrl();
+    const payload = {
+      action: 'incrementCouponUsage',
+      sheetName: 'Coupons',
+      code: code.toUpperCase(),
+    };
+
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Google Sheets webhook failed: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error('Error incrementing coupon usage in Google Sheet:', error);
+    return null;
+  }
+}
+
+export async function bulkSyncCouponsToSheet(coupons: SheetCoupon[]) {
+  try {
+    const webhookUrl = getGoogleSheetsWebhookUrl();
+    const payload = {
+      action: 'bulkSyncCoupons',
+      sheetName: 'Coupons',
+      coupons: coupons.map((c) => ({
+        id: c.id,
+        code: c.code.toUpperCase(),
+        type: c.type,
+        value: c.value,
+        description: c.description || '',
+        isActive: c.isActive,
+        expiresAt: c.expiresAt || '',
+        maxUses: c.maxUses !== null && c.maxUses !== undefined ? c.maxUses : '',
+        usedCount: c.usedCount || 0,
+        createdAt: c.createdAt,
+        updatedAt: c.updatedAt || new Date().toISOString(),
+      })),
+    };
+
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Google Sheets webhook failed: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error('Error bulk syncing coupons to Google Sheet:', error);
+    return null;
+  }
+}
+

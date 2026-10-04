@@ -21,7 +21,28 @@ export async function GET(req: Request) {
     };
 
     if (!date) {
-      return NextResponse.json({ ...meta, dates: getBookableDates() });
+      const dates = getBookableDates();
+      const firstAvailable = dates.find((d) => d.isWorkingDay);
+      let initialSlots: any[] = [];
+      if (firstAvailable) {
+        try {
+          const res = await getSlotsForDate(firstAvailable.date);
+          initialSlots = res.slots || [];
+        } catch (_) {}
+      }
+      return NextResponse.json(
+        {
+          ...meta,
+          dates,
+          initialDate: firstAvailable ? firstAvailable.date : null,
+          initialSlots,
+        },
+        {
+          headers: {
+            'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=120',
+          },
+        }
+      );
     }
 
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
@@ -29,7 +50,14 @@ export async function GET(req: Request) {
     }
 
     const result = await getSlotsForDate(date);
-    return NextResponse.json({ ...meta, ...result });
+    return NextResponse.json(
+      { ...meta, ...result },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=60',
+        },
+      }
+    );
   } catch (error: any) {
     console.error('Error loading slots:', error);
     return NextResponse.json({ error: 'Failed to load availability' }, { status: 500 });

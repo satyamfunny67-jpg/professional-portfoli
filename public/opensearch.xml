@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/" xmlns:moz="http://www.mozilla.org/2006/search/mozilla/">
+  <ShortName>Uttam Kumar Bhartiya</ShortName>
+  <Description>Search Uttam Kumar Bhartiya's portfolio — web developer and software engineer in Chitrakoot, Uttar Pradesh.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image height="64" width="64" type="image/png">https://www.uttambhartiya.in/favicon.png?v=2</Image>
+  <Url type="text/html" method="get" template="https://www.uttambhartiya.in/?q={searchTerms}"/>
+  <moz:SearchForm>https://www.uttambhartiya.in/</moz:SearchForm>
+</openSearchDescription>
