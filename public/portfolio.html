@@ -1520,35 +1520,150 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
     border: 1.5px solid #cbd5e1;
     border-radius: 8px;
     margin-top: 5px;
-    overflow: hidden;
     transition: all .15s ease;
+    position: relative;
   }
   .phone-input-wrap:focus-within {
     border-color: #4f46e5;
     background: #ffffff;
     box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
   }
-  .phone-country-select {
+  .phone-picker-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     background: #f1f5f9;
     border: none !important;
     border-right: 1px solid #cbd5e1 !important;
-    border-radius: 0 !important;
+    border-radius: 7px 0 0 7px !important;
     padding: 0 8px !important;
     margin-top: 0 !important;
     font-size: 12px !important;
     font-weight: 600 !important;
     color: #0f172a !important;
-    outline: none !important;
     cursor: pointer;
-    min-width: 90px;
-    max-width: 98px;
+    min-width: 86px;
     flex-shrink: 0;
     font-family: inherit;
+    transition: background .15s;
+    user-select: none;
     box-shadow: none !important;
   }
-  .phone-country-select:focus {
+  .phone-picker-trigger:hover, .phone-picker-trigger:focus-visible {
     background: #e2e8f0;
+    outline: none;
+  }
+  .picker-chevron {
+    color: #64748b;
+    transition: transform .2s ease;
+    flex-shrink: 0;
+  }
+  .phone-picker-trigger[aria-expanded="true"] .picker-chevron {
+    transform: rotate(180deg);
+  }
+  .country-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 320px;
+    max-width: calc(100vw - 36px);
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.18), 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+    z-index: 100000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: cpiSlideDown .15s ease;
+  }
+  .country-dropdown-menu[hidden] {
+    display: none !important;
+  }
+  @keyframes cpiSlideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .country-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .country-search-input {
+    width: 100%;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    font-size: 12px !important;
+    color: #0f172a !important;
+    font-family: inherit;
+    padding: 0 !important;
+    margin-top: 0 !important;
     box-shadow: none !important;
+  }
+  .country-search-input::placeholder {
+    color: #94a3b8;
+  }
+  .country-list {
+    max-height: 220px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px 0;
+  }
+  .country-list::-webkit-scrollbar {
+    width: 5px;
+  }
+  .country-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+  .country-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-size: 12px;
+    color: #334155;
+    transition: background .15s;
+    user-select: none;
+  }
+  .country-item:hover, .country-item.highlighted {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+  .country-item.selected {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+  .country-item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .country-item-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .country-item-dial {
+    font-size: 11.5px;
+    color: #64748b;
+    font-weight: 600;
+    margin-left: 8px;
+    flex-shrink: 0;
+  }
+  .country-empty {
+    padding: 14px 12px;
+    font-size: 12px;
+    color: #64748b;
+    text-align: center;
   }
   .phone-number-field {
     flex: 1;
@@ -2793,43 +2908,21 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
     <section class="section" id="contact"><div class="contact-stars"></div><div class="shell content"><div class="contact-grid"><div class="contact-copy"><div class="eyebrow" style="color:#c5cee5"><i></i> Get in touch</div><h2>I’d love to <mark>hear from you.</mark></h2><p>Have a question, a thought, or just want to say hello? Send me a message and I’ll get back to you soon.</p><div class="contact-buttons"><a class="btn primary" href="https://wa.me/917992081882" target="_blank" rel="noopener noreferrer">Message me on WhatsApp <span class="arrow">→</span></a><a class="btn secondary" href="#work">View my work</a></div><div class="contact-note"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="81c9c4cdcdcec1c4d9c0ccd1cdc4afc2cecc">[email&#160;protected]</a> &nbsp; · &nbsp; INDIA &nbsp; · &nbsp; HAPPY TO HEAR FROM YOU</div></div><form class="form-card" id="contact-form"><h3>Contact me ✦</h3><div class="form-row"><label>Your name<input required placeholder="Your name" name="name" /></label><label>Email address<input type="email" required placeholder="you@email.com" name="email" /></label></div>
 <div class="form-row">
   <label>Mobile number
-    <div class="phone-input-wrap">
-      <select name="countryCode" class="phone-country-select" aria-label="Country Code">
-        <option value="+91" selected>🇮🇳 +91</option>
-        <option value="+1">🇺🇸 +1</option>
-        <option value="+44">🇬🇧 +44</option>
-        <option value="+971">🇦🇪 +971</option>
-        <option value="+61">🇦🇺 +61</option>
-        <option value="+65">🇸🇬 +65</option>
-        <option value="+49">🇩🇪 +49</option>
-        <option value="+33">🇫🇷 +33</option>
-        <option value="+81">🇯🇵 +81</option>
-        <option value="+966">🇸🇦 +966</option>
-        <option value="+974">🇶🇦 +974</option>
-        <option value="+968">🇴🇲 +968</option>
-        <option value="+965">🇰🇼 +965</option>
-        <option value="+973">🇧🇭 +973</option>
-        <option value="+60">🇲🇾 +60</option>
-        <option value="+62">🇮🇩 +62</option>
-        <option value="+63">🇵🇭 +63</option>
-        <option value="+880">🇧🇩 +880</option>
-        <option value="+977">🇳🇵 +977</option>
-        <option value="+94">🇱🇰 +94</option>
-        <option value="+27">🇿🇦 +27</option>
-        <option value="+234">🇳🇬 +234</option>
-        <option value="+254">🇰🇪 +254</option>
-        <option value="+41">🇨🇭 +41</option>
-        <option value="+31">🇳🇱 +31</option>
-        <option value="+46">🇸🇪 +46</option>
-        <option value="+34">🇪🇸 +34</option>
-        <option value="+39">🇮🇹 +39</option>
-        <option value="+7">🇷🇺 +7</option>
-        <option value="+55">🇧🇷 +55</option>
-        <option value="+52">🇲🇽 +52</option>
-        <option value="+64">🇳🇿 +64</option>
-        <option value="+353">🇮🇪 +353</option>
-      </select>
-      <input type="tel" required placeholder="98765 43210" name="mobileNumber" class="phone-number-field" />
+    <div class="phone-input-wrap custom-phone-picker" id="contact-phone-picker">
+      <input type="hidden" name="countryCode" value="+91" />
+      <button type="button" class="phone-picker-trigger" aria-haspopup="listbox" aria-expanded="false" title="Choose country">
+        <span class="country-flag">🇮🇳</span>
+        <span class="country-dial">+91</span>
+        <svg class="picker-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <input type="tel" required placeholder="98765 43210" name="mobileNumber" class="phone-number-field" autocomplete="tel-national" />
+      <div class="country-dropdown-menu" hidden>
+        <div class="country-search-bar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="country-search-input" placeholder="Search country or code..." autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="country-list" role="listbox"></div>
+      </div>
     </div>
   </label>
   <label>Subject<input placeholder="What is your message about?" name="subject" /></label>
@@ -2904,43 +2997,21 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
           </div>
           <div class="book-row">
             <label>Phone number
-              <div class="phone-input-wrap">
-                <select name="countryCode" class="phone-country-select" aria-label="Country Code">
-                  <option value="+91" selected>🇮🇳 +91</option>
-                  <option value="+1">🇺🇸 +1</option>
-                  <option value="+44">🇬🇧 +44</option>
-                  <option value="+971">🇦🇪 +971</option>
-                  <option value="+61">🇦🇺 +61</option>
-                  <option value="+65">🇸🇬 +65</option>
-                  <option value="+49">🇩🇪 +49</option>
-                  <option value="+33">🇫🇷 +33</option>
-                  <option value="+81">🇯🇵 +81</option>
-                  <option value="+966">🇸🇦 +966</option>
-                  <option value="+974">🇶🇦 +974</option>
-                  <option value="+968">🇴🇲 +968</option>
-                  <option value="+965">🇰🇼 +965</option>
-                  <option value="+973">🇧🇭 +973</option>
-                  <option value="+60">🇲🇾 +60</option>
-                  <option value="+62">🇮🇩 +62</option>
-                  <option value="+63">🇵🇭 +63</option>
-                  <option value="+880">🇧🇩 +880</option>
-                  <option value="+977">🇳🇵 +977</option>
-                  <option value="+94">🇱🇰 +94</option>
-                  <option value="+27">🇿🇦 +27</option>
-                  <option value="+234">🇳🇬 +234</option>
-                  <option value="+254">🇰🇪 +254</option>
-                  <option value="+41">🇨🇭 +41</option>
-                  <option value="+31">🇳🇱 +31</option>
-                  <option value="+46">🇸🇪 +46</option>
-                  <option value="+34">🇪🇸 +34</option>
-                  <option value="+39">🇮🇹 +39</option>
-                  <option value="+7">🇷🇺 +7</option>
-                  <option value="+55">🇧🇷 +55</option>
-                  <option value="+52">🇲🇽 +52</option>
-                  <option value="+64">🇳🇿 +64</option>
-                  <option value="+353">🇮🇪 +353</option>
-                </select>
+              <div class="phone-input-wrap custom-phone-picker" id="book-phone-picker">
+                <input type="hidden" name="countryCode" value="+91" />
+                <button type="button" class="phone-picker-trigger" aria-haspopup="listbox" aria-expanded="false" title="Choose country">
+                  <span class="country-flag">🇮🇳</span>
+                  <span class="country-dial">+91</span>
+                  <svg class="picker-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
                 <input required type="tel" name="phoneNumber" placeholder="98765 43210" autocomplete="tel-national" class="phone-number-field" />
+                <div class="country-dropdown-menu" hidden>
+                  <div class="country-search-bar">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" class="country-search-input" placeholder="Search country or code..." autocomplete="off" spellcheck="false" />
+                  </div>
+                  <div class="country-list" role="listbox"></div>
+                </div>
               </div>
             </label>
             <label>Business category<select required name="businessCategory"><option value="" disabled selected>Select a category</option><option>Education</option><option>Retail &amp; e-commerce</option><option>Healthcare</option><option>Professional services</option><option>NGO / nonprofit</option><option>Technology / startup</option><option>Other</option></select></label>
@@ -3083,6 +3154,337 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
       </div>
     </div>
   </div>
+  <script id="phone-picker-script">
+  (() => {
+    const WORLD_COUNTRIES = [
+      { name: "India", code: "IN", dial: "+91", flag: "🇮🇳" },
+      { name: "United States", code: "US", dial: "+1", flag: "🇺🇸" },
+      { name: "United Kingdom", code: "GB", dial: "+44", flag: "🇬🇧" },
+      { name: "United Arab Emirates", code: "AE", dial: "+971", flag: "🇦🇪" },
+      { name: "Australia", code: "AU", dial: "+61", flag: "🇦🇺" },
+      { name: "Canada", code: "CA", dial: "+1", flag: "🇨🇦" },
+      { name: "Singapore", code: "SG", dial: "+65", flag: "🇸🇬" },
+      { name: "Germany", code: "DE", dial: "+49", flag: "🇩🇪" },
+      { name: "Saudi Arabia", code: "SA", dial: "+966", flag: "🇸🇦" },
+      { name: "Qatar", code: "QA", dial: "+974", flag: "🇶🇦" },
+      { name: "Oman", code: "OM", dial: "+968", flag: "🇴🇲" },
+      { name: "Kuwait", code: "KW", dial: "+965", flag: "🇰🇼" },
+      { name: "Bahrain", code: "BH", dial: "+973", flag: "🇧🇭" },
+      { name: "New Zealand", code: "NZ", dial: "+64", flag: "🇳🇿" },
+      { name: "Ireland", code: "IE", dial: "+353", flag: "🇮🇪" },
+      { name: "France", code: "FR", dial: "+33", flag: "🇫🇷" },
+      { name: "Italy", code: "IT", dial: "+39", flag: "🇮🇹" },
+      { name: "Netherlands", code: "NL", dial: "+31", flag: "🇳🇱" },
+      { name: "Spain", code: "ES", dial: "+34", flag: "🇪🇸" },
+      { name: "Switzerland", code: "CH", dial: "+41", flag: "🇨🇭" },
+      { name: "Sweden", code: "SE", dial: "+46", flag: "🇸🇪" },
+      { name: "Norway", code: "NO", dial: "+47", flag: "🇳🇴" },
+      { name: "Denmark", code: "DK", dial: "+45", flag: "🇩🇰" },
+      { name: "Finland", code: "FI", dial: "+358", flag: "🇫🇮" },
+      { name: "Belgium", code: "BE", dial: "+32", flag: "🇧🇪" },
+      { name: "Austria", code: "AT", dial: "+43", flag: "🇦🇹" },
+      { name: "Poland", code: "PL", dial: "+48", flag: "🇵🇱" },
+      { name: "Portugal", code: "PT", dial: "+351", flag: "🇵🇹" },
+      { name: "South Africa", code: "ZA", dial: "+27", flag: "🇿🇦" },
+      { name: "Nigeria", code: "NG", dial: "+234", flag: "🇳🇬" },
+      { name: "Kenya", code: "KE", dial: "+254", flag: "🇰🇪" },
+      { name: "Ghana", code: "GH", dial: "+233", flag: "🇬🇭" },
+      { name: "Egypt", code: "EG", dial: "+20", flag: "🇪🇬" },
+      { name: "Malaysia", code: "MY", dial: "+60", flag: "🇲🇾" },
+      { name: "Indonesia", code: "ID", dial: "+62", flag: "🇮🇩" },
+      { name: "Philippines", code: "PH", dial: "+63", flag: "🇵🇭" },
+      { name: "Thailand", code: "TH", dial: "+66", flag: "🇹🇭" },
+      { name: "Vietnam", code: "VN", dial: "+84", flag: "🇻🇳" },
+      { name: "Japan", code: "JP", dial: "+81", flag: "🇯🇵" },
+      { name: "South Korea", code: "KR", dial: "+82", flag: "🇰🇷" },
+      { name: "Hong Kong", code: "HK", dial: "+852", flag: "🇭🇰" },
+      { name: "Taiwan", code: "TW", dial: "+886", flag: "🇹🇼" },
+      { name: "Bangladesh", code: "BD", dial: "+880", flag: "🇧🇩" },
+      { name: "Nepal", code: "NP", dial: "+977", flag: "🇳🇵" },
+      { name: "Sri Lanka", code: "LK", dial: "+94", flag: "🇱🇰" },
+      { name: "Pakistan", code: "PK", dial: "+92", flag: "🇵🇰" },
+      { name: "Brazil", code: "BR", dial: "+55", flag: "🇧🇷" },
+      { name: "Mexico", code: "MX", dial: "+52", flag: "🇲🇽" },
+      { name: "Argentina", code: "AR", dial: "+54", flag: "🇦🇷" },
+      { name: "Chile", code: "CL", dial: "+56", flag: "🇨🇱" },
+      { name: "Colombia", code: "CO", dial: "+57", flag: "🇨🇴" },
+      { name: "Peru", code: "PE", dial: "+51", flag: "🇵🇪" },
+      { name: "Afghanistan", code: "AF", dial: "+93", flag: "🇦🇫" },
+      { name: "Albania", code: "AL", dial: "+355", flag: "🇦🇱" },
+      { name: "Algeria", code: "DZ", dial: "+213", flag: "🇩🇿" },
+      { name: "Andorra", code: "AD", dial: "+376", flag: "🇦🇩" },
+      { name: "Angola", code: "AO", dial: "+244", flag: "🇦🇴" },
+      { name: "Antigua and Barbuda", code: "AG", dial: "+1-268", flag: "🇦🇬" },
+      { name: "Armenia", code: "AM", dial: "+374", flag: "🇦🇲" },
+      { name: "Azerbaijan", code: "AZ", dial: "+994", flag: "🇦🇿" },
+      { name: "Bahamas", code: "BS", dial: "+1-242", flag: "🇧🇸" },
+      { name: "Barbados", code: "BB", dial: "+1-246", flag: "🇧🇧" },
+      { name: "Belarus", code: "BY", dial: "+375", flag: "🇧🇾" },
+      { name: "Belize", code: "BZ", dial: "+501", flag: "🇧🇿" },
+      { name: "Benin", code: "BJ", dial: "+229", flag: "🇧🇯" },
+      { name: "Bhutan", code: "BT", dial: "+975", flag: "🇧🇹" },
+      { name: "Bolivia", code: "BO", dial: "+591", flag: "🇧🇴" },
+      { name: "Bosnia and Herzegovina", code: "BA", dial: "+387", flag: "🇧🇦" },
+      { name: "Botswana", code: "BW", dial: "+267", flag: "🇧🇼" },
+      { name: "Brunei", code: "BN", dial: "+673", flag: "🇧🇳" },
+      { name: "Bulgaria", code: "BG", dial: "+359", flag: "🇧🇬" },
+      { name: "Burkina Faso", code: "BF", dial: "+226", flag: "🇧🇫" },
+      { name: "Burundi", code: "BI", dial: "+257", flag: "🇧🇮" },
+      { name: "Cambodia", code: "KH", dial: "+855", flag: "🇰🇭" },
+      { name: "Cameroon", code: "CM", dial: "+237", flag: "🇨🇲" },
+      { name: "Cape Verde", code: "CV", dial: "+238", flag: "🇨🇻" },
+      { name: "Central African Republic", code: "CF", dial: "+236", flag: "🇨🇫" },
+      { name: "Chad", code: "TD", dial: "+235", flag: "🇹🇩" },
+      { name: "China", code: "CN", dial: "+86", flag: "🇨🇳" },
+      { name: "Comoros", code: "KM", dial: "+269", flag: "🇰🇲" },
+      { name: "Congo", code: "CG", dial: "+242", flag: "🇨🇬" },
+      { name: "Congo (DRC)", code: "CD", dial: "+243", flag: "🇨🇩" },
+      { name: "Costa Rica", code: "CR", dial: "+506", flag: "🇨🇷" },
+      { name: "Croatia", code: "HR", dial: "+385", flag: "🇭🇷" },
+      { name: "Cuba", code: "CU", dial: "+53", flag: "🇨🇺" },
+      { name: "Cyprus", code: "CY", dial: "+357", flag: "🇨🇾" },
+      { name: "Czech Republic", code: "CZ", dial: "+420", flag: "🇨🇿" },
+      { name: "Djibouti", code: "DJ", dial: "+253", flag: "🇩🇯" },
+      { name: "Dominica", code: "DM", dial: "+1-767", flag: "🇩🇲" },
+      { name: "Dominican Republic", code: "DO", dial: "+1-809", flag: "🇩🇴" },
+      { name: "Ecuador", code: "EC", dial: "+593", flag: "🇪🇨" },
+      { name: "El Salvador", code: "SV", dial: "+503", flag: "🇸🇻" },
+      { name: "Equatorial Guinea", code: "GQ", dial: "+240", flag: "🇬🇶" },
+      { name: "Eritrea", code: "ER", dial: "+291", flag: "🇪🇷" },
+      { name: "Estonia", code: "EE", dial: "+372", flag: "🇪🇪" },
+      { name: "Eswatini", code: "SZ", dial: "+268", flag: "🇸🇿" },
+      { name: "Ethiopia", code: "ET", dial: "+251", flag: "🇪🇹" },
+      { name: "Fiji", code: "FJ", dial: "+679", flag: "🇫🇯" },
+      { name: "Gabon", code: "GA", dial: "+241", flag: "🇬🇦" },
+      { name: "Gambia", code: "GM", dial: "+220", flag: "🇬🇲" },
+      { name: "Georgia", code: "GE", dial: "+995", flag: "🇬🇪" },
+      { name: "Greece", code: "GR", dial: "+30", flag: "🇬🇷" },
+      { name: "Grenada", code: "GD", dial: "+1-473", flag: "🇬🇩" },
+      { name: "Guatemala", code: "GT", dial: "+502", flag: "🇬🇹" },
+      { name: "Guinea", code: "GN", dial: "+224", flag: "🇬🇳" },
+      { name: "Guinea-Bissau", code: "GW", dial: "+245", flag: "🇬🇼" },
+      { name: "Guyana", code: "GY", dial: "+592", flag: "🇬🇾" },
+      { name: "Haiti", code: "HT", dial: "+509", flag: "🇭🇹" },
+      { name: "Honduras", code: "HN", dial: "+504", flag: "🇭🇳" },
+      { name: "Hungary", code: "HU", dial: "+36", flag: "🇭🇺" },
+      { name: "Iceland", code: "IS", dial: "+354", flag: "🇮🇸" },
+      { name: "Iran", code: "IR", dial: "+98", flag: "🇮🇷" },
+      { name: "Iraq", code: "IQ", dial: "+964", flag: "🇮🇶" },
+      { name: "Israel", code: "IL", dial: "+972", flag: "🇮🇱" },
+      { name: "Ivory Coast", code: "CI", dial: "+225", flag: "🇨🇮" },
+      { name: "Jamaica", code: "JM", dial: "+1-876", flag: "🇯🇲" },
+      { name: "Jordan", code: "JO", dial: "+962", flag: "🇯🇴" },
+      { name: "Kazakhstan", code: "KZ", dial: "+7", flag: "🇰🇿" },
+      { name: "Kiribati", code: "KI", dial: "+686", flag: "🇰🇮" },
+      { name: "Kyrgyzstan", code: "KG", dial: "+996", flag: "🇰🇬" },
+      { name: "Laos", code: "LA", dial: "+856", flag: "🇱🇦" },
+      { name: "Latvia", code: "LV", dial: "+371", flag: "🇱🇻" },
+      { name: "Lebanon", code: "LB", dial: "+961", flag: "🇱🇧" },
+      { name: "Lesotho", code: "LS", dial: "+266", flag: "🇱🇸" },
+      { name: "Liberia", code: "LR", dial: "+231", flag: "🇱🇷" },
+      { name: "Libya", code: "LY", dial: "+218", flag: "🇱🇾" },
+      { name: "Liechtenstein", code: "LI", dial: "+423", flag: "🇱🇮" },
+      { name: "Lithuania", code: "LT", dial: "+370", flag: "🇱🇹" },
+      { name: "Luxembourg", code: "LU", dial: "+352", flag: "🇱🇺" },
+      { name: "Macao", code: "MO", dial: "+853", flag: "🇲🇴" },
+      { name: "Madagascar", code: "MG", dial: "+261", flag: "🇲🇬" },
+      { name: "Malawi", code: "MW", dial: "+265", flag: "🇲🇼" },
+      { name: "Maldives", code: "MV", dial: "+960", flag: "🇲🇻" },
+      { name: "Mali", code: "ML", dial: "+223", flag: "🇲🇱" },
+      { name: "Malta", code: "MT", dial: "+356", flag: "🇲🇹" },
+      { name: "Marshall Islands", code: "MH", dial: "+692", flag: "🇲🇭" },
+      { name: "Mauritania", code: "MR", dial: "+222", flag: "🇲🇷" },
+      { name: "Mauritius", code: "MU", dial: "+230", flag: "🇲🇺" },
+      { name: "Micronesia", code: "FM", dial: "+691", flag: "🇫🇲" },
+      { name: "Moldova", code: "MD", dial: "+373", flag: "🇲🇩" },
+      { name: "Monaco", code: "MC", dial: "+377", flag: "🇲🇨" },
+      { name: "Mongolia", code: "MN", dial: "+976", flag: "🇲🇳" },
+      { name: "Montenegro", code: "ME", dial: "+382", flag: "🇲🇪" },
+      { name: "Morocco", code: "MA", dial: "+212", flag: "🇲🇦" },
+      { name: "Mozambique", code: "MZ", dial: "+258", flag: "🇲🇿" },
+      { name: "Myanmar", code: "MM", dial: "+95", flag: "🇲🇲" },
+      { name: "Namibia", code: "NA", dial: "+264", flag: "🇳🇦" },
+      { name: "Nauru", code: "NR", dial: "+674", flag: "🇳🇷" },
+      { name: "Nicaragua", code: "NI", dial: "+505", flag: "🇳🇮" },
+      { name: "Niger", code: "NE", dial: "+227", flag: "🇳🇪" },
+      { name: "North Korea", code: "KP", dial: "+850", flag: "🇰🇵" },
+      { name: "North Macedonia", code: "MK", dial: "+389", flag: "🇲🇰" },
+      { name: "Palau", code: "PW", dial: "+680", flag: "🇵🇼" },
+      { name: "Palestine", code: "PS", dial: "+970", flag: "🇵🇸" },
+      { name: "Panama", code: "PA", dial: "+507", flag: "🇵🇦" },
+      { name: "Papua New Guinea", code: "PG", dial: "+675", flag: "🇵🇬" },
+      { name: "Paraguay", code: "PY", dial: "+595", flag: "🇵🇾" },
+      { name: "Puerto Rico", code: "PR", dial: "+1-787", flag: "🇵🇷" },
+      { name: "Romania", code: "RO", dial: "+40", flag: "🇷🇴" },
+      { name: "Russia", code: "RU", dial: "+7", flag: "🇷🇺" },
+      { name: "Rwanda", code: "RW", dial: "+250", flag: "🇷🇼" },
+      { name: "Saint Kitts and Nevis", code: "KN", dial: "+1-869", flag: "🇰🇳" },
+      { name: "Saint Lucia", code: "LC", dial: "+1-758", flag: "🇱🇨" },
+      { name: "Saint Vincent and the Grenadines", code: "VC", dial: "+1-784", flag: "🇻🇨" },
+      { name: "Samoa", code: "WS", dial: "+685", flag: "🇼🇸" },
+      { name: "San Marino", code: "SM", dial: "+378", flag: "🇸🇲" },
+      { name: "Sao Tome and Principe", code: "ST", dial: "+239", flag: "🇸🇹" },
+      { name: "Senegal", code: "SN", dial: "+221", flag: "🇸🇳" },
+      { name: "Serbia", code: "RS", dial: "+381", flag: "🇷🇸" },
+      { name: "Seychelles", code: "SC", dial: "+248", flag: "🇸🇨" },
+      { name: "Sierra Leone", code: "SL", dial: "+232", flag: "🇸🇱" },
+      { name: "Slovakia", code: "SK", dial: "+421", flag: "🇸🇰" },
+      { name: "Slovenia", code: "SI", dial: "+386", flag: "🇸🇮" },
+      { name: "Solomon Islands", code: "SB", dial: "+677", flag: "🇸🇧" },
+      { name: "Somalia", code: "SO", dial: "+252", flag: "🇸🇴" },
+      { name: "South Sudan", code: "SS", dial: "+211", flag: "🇸🇸" },
+      { name: "Sudan", code: "SD", dial: "+249", flag: "🇸🇩" },
+      { name: "Suriname", code: "SR", dial: "+597", flag: "🇸🇷" },
+      { name: "Syria", code: "SY", dial: "+963", flag: "🇸🇾" },
+      { name: "Tajikistan", code: "TJ", dial: "+992", flag: "🇹🇯" },
+      { name: "Tanzania", code: "TZ", dial: "+255", flag: "🇹🇿" },
+      { name: "Timor-Leste", code: "TL", dial: "+670", flag: "🇹🇱" },
+      { name: "Togo", code: "TG", dial: "+228", flag: "🇹🇬" },
+      { name: "Tonga", code: "TO", dial: "+676", flag: "🇹🇴" },
+      { name: "Trinidad and Tobago", code: "TT", dial: "+1-868", flag: "🇹🇹" },
+      { name: "Tunisia", code: "TN", dial: "+216", flag: "🇹🇳" },
+      { name: "Turkey", code: "TR", dial: "+90", flag: "🇹🇷" },
+      { name: "Turkmenistan", code: "TM", dial: "+993", flag: "🇹🇲" },
+      { name: "Tuvalu", code: "TV", dial: "+688", flag: "🇹🇻" },
+      { name: "Uganda", code: "UG", dial: "+256", flag: "🇺🇬" },
+      { name: "Ukraine", code: "UA", dial: "+380", flag: "🇺🇦" },
+      { name: "Uruguay", code: "UY", dial: "+598", flag: "🇺🇾" },
+      { name: "Uzbekistan", code: "UZ", dial: "+998", flag: "🇺🇿" },
+      { name: "Vanuatu", code: "VU", dial: "+678", flag: "🇻🇺" },
+      { name: "Vatican City", code: "VA", dial: "+379", flag: "🇻🇦" },
+      { name: "Venezuela", code: "VE", dial: "+58", flag: "🇻🇪" },
+      { name: "Yemen", code: "YE", dial: "+967", flag: "🇾🇪" },
+      { name: "Zambia", code: "ZM", dial: "+260", flag: "🇿🇲" },
+      { name: "Zimbabwe", code: "ZW", dial: "+263", flag: "🇿🇼" }
+    ];
+
+    function setupPhonePicker(container) {
+      if (!container) return;
+      const trigger = container.querySelector('.phone-picker-trigger');
+      const hiddenInput = container.querySelector('input[name="countryCode"]');
+      const menu = container.querySelector('.country-dropdown-menu');
+      const searchInput = container.querySelector('.country-search-input');
+      const listEl = container.querySelector('.country-list');
+      const phoneInput = container.querySelector('.phone-number-field');
+      const flagEl = trigger?.querySelector('.country-flag');
+      const dialEl = trigger?.querySelector('.country-dial');
+
+      if (!trigger || !menu || !listEl || !hiddenInput) return;
+
+      function renderList(query = '') {
+        const q = query.trim().toLowerCase();
+        const filtered = WORLD_COUNTRIES.filter(c => 
+          !q || 
+          c.name.toLowerCase().includes(q) || 
+          c.dial.toLowerCase().includes(q) || 
+          c.code.toLowerCase().includes(q)
+        );
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<div style="padding:14px 12px;text-align:center;font-size:12px;color:#94a3b8">No matching countries found</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(c => {
+          const isSelected = c.dial === hiddenInput.value;
+          return `
+            <div class="country-item ${isSelected ? 'selected' : ''}" data-dial="${c.dial}" data-flag="${c.flag}" data-name="${c.name}" role="option" aria-selected="${isSelected}">
+              <div class="country-item-left">
+                <span class="country-item-flag">${c.flag}</span>
+                <span class="country-item-name">${c.name}</span>
+              </div>
+              <span class="country-item-dial">${c.dial}</span>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.country-item').forEach(item => {
+          item.addEventListener('click', () => {
+            const dial = item.getAttribute('data-dial');
+            const flag = item.getAttribute('data-flag');
+            hiddenInput.value = dial;
+            if (flagEl) flagEl.textContent = flag;
+            if (dialEl) dialEl.textContent = dial;
+            closeMenu();
+            if (phoneInput) phoneInput.focus();
+          });
+        });
+      }
+
+      function openMenu() {
+        document.querySelectorAll('.country-dropdown-menu').forEach(m => {
+          if (m !== menu) m.hidden = true;
+        });
+        document.querySelectorAll('.phone-picker-trigger').forEach(t => {
+          if (t !== trigger) t.setAttribute('aria-expanded', 'false');
+        });
+
+        menu.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+        if (searchInput) {
+          searchInput.value = '';
+          renderList('');
+          setTimeout(() => searchInput.focus(), 50);
+        } else {
+          renderList('');
+        }
+      }
+
+      function closeMenu() {
+        menu.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (menu.hidden) {
+          openMenu();
+        } else {
+          closeMenu();
+        }
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          renderList(e.target.value);
+        });
+        searchInput.addEventListener('click', (e) => e.stopPropagation());
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeMenu();
+            trigger.focus();
+          }
+        });
+      }
+
+      const parentForm = container.closest('form');
+      if (parentForm) {
+        parentForm.addEventListener('reset', () => {
+          hiddenInput.value = '+91';
+          if (flagEl) flagEl.textContent = '🇮🇳';
+          if (dialEl) dialEl.textContent = '+91';
+          closeMenu();
+        });
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.custom-phone-picker')) {
+        document.querySelectorAll('.country-dropdown-menu').forEach(m => m.hidden = true);
+        document.querySelectorAll('.phone-picker-trigger').forEach(t => t.setAttribute('aria-expanded', 'false'));
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.country-dropdown-menu').forEach(m => m.hidden = true);
+        document.querySelectorAll('.phone-picker-trigger').forEach(t => t.setAttribute('aria-expanded', 'false'));
+      }
+    });
+
+    document.querySelectorAll('.custom-phone-picker').forEach(setupPhonePicker);
+  })();
+  </script>
   <script>
     const nav = document.getElementById('nav');
     addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30));
@@ -3338,8 +3740,8 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
           bookLaunchBtn.innerHTML = `Book Call (${s.label}) <span class="arrow">→</span>`;
         }
 
-        // Enable confirm button IF email is already verified
-        if (verifiedEmail && verifiedEmail === normalizedEmail()) {
+        // Enable confirm button and update price display
+        if (confirmButton) {
           confirmButton.disabled = false;
           updatePriceDisplay();
         }
