@@ -1513,8 +1513,60 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
   .book-otp-status[data-state="error"] {
     color: #dc2626;
   }
-  .book-otp-panel[hidden] {
-    display: none !important;
+  .phone-input-wrap {
+    display: flex;
+    align-items: stretch;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    margin-top: 5px;
+    overflow: hidden;
+    transition: all .15s ease;
+  }
+  .phone-input-wrap:focus-within {
+    border-color: #4f46e5;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+  .phone-country-select {
+    background: #f1f5f9;
+    border: none !important;
+    border-right: 1px solid #cbd5e1 !important;
+    border-radius: 0 !important;
+    padding: 0 8px !important;
+    margin-top: 0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #0f172a !important;
+    outline: none !important;
+    cursor: pointer;
+    min-width: 90px;
+    max-width: 98px;
+    flex-shrink: 0;
+    font-family: inherit;
+    box-shadow: none !important;
+  }
+  .phone-country-select:focus {
+    background: #e2e8f0;
+    box-shadow: none !important;
+  }
+  .phone-number-field {
+    flex: 1;
+    border: none !important;
+    outline: none !important;
+    padding: 8px 10px !important;
+    margin-top: 0 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    background: transparent !important;
+    color: #0f172a !important;
+    min-width: 0;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .phone-number-field:focus {
+    box-shadow: none !important;
+    background: transparent !important;
   }
 
   /* MODERN TRUSTED CHECKOUT & PAYMENT CARD STYLING */
@@ -2740,7 +2792,46 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
 
     <section class="section" id="contact"><div class="contact-stars"></div><div class="shell content"><div class="contact-grid"><div class="contact-copy"><div class="eyebrow" style="color:#c5cee5"><i></i> Get in touch</div><h2>I’d love to <mark>hear from you.</mark></h2><p>Have a question, a thought, or just want to say hello? Send me a message and I’ll get back to you soon.</p><div class="contact-buttons"><a class="btn primary" href="https://wa.me/917992081882" target="_blank" rel="noopener noreferrer">Message me on WhatsApp <span class="arrow">→</span></a><a class="btn secondary" href="#work">View my work</a></div><div class="contact-note"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="81c9c4cdcdcec1c4d9c0ccd1cdc4afc2cecc">[email&#160;protected]</a> &nbsp; · &nbsp; INDIA &nbsp; · &nbsp; HAPPY TO HEAR FROM YOU</div></div><form class="form-card" id="contact-form"><h3>Contact me ✦</h3><div class="form-row"><label>Your name<input required placeholder="Your name" name="name" /></label><label>Email address<input type="email" required placeholder="you@email.com" name="email" /></label></div>
 <div class="form-row">
-  <label>Mobile number<input type="tel" required placeholder="Your mobile number" name="mobile" /></label>
+  <label>Mobile number
+    <div class="phone-input-wrap">
+      <select name="countryCode" class="phone-country-select" aria-label="Country Code">
+        <option value="+91" selected>🇮🇳 +91</option>
+        <option value="+1">🇺🇸 +1</option>
+        <option value="+44">🇬🇧 +44</option>
+        <option value="+971">🇦🇪 +971</option>
+        <option value="+61">🇦🇺 +61</option>
+        <option value="+65">🇸🇬 +65</option>
+        <option value="+49">🇩🇪 +49</option>
+        <option value="+33">🇫🇷 +33</option>
+        <option value="+81">🇯🇵 +81</option>
+        <option value="+966">🇸🇦 +966</option>
+        <option value="+974">🇶🇦 +974</option>
+        <option value="+968">🇴🇲 +968</option>
+        <option value="+965">🇰🇼 +965</option>
+        <option value="+973">🇧🇭 +973</option>
+        <option value="+60">🇲🇾 +60</option>
+        <option value="+62">🇮🇩 +62</option>
+        <option value="+63">🇵🇭 +63</option>
+        <option value="+880">🇧🇩 +880</option>
+        <option value="+977">🇳🇵 +977</option>
+        <option value="+94">🇱🇰 +94</option>
+        <option value="+27">🇿🇦 +27</option>
+        <option value="+234">🇳🇬 +234</option>
+        <option value="+254">🇰🇪 +254</option>
+        <option value="+41">🇨🇭 +41</option>
+        <option value="+31">🇳🇱 +31</option>
+        <option value="+46">🇸🇪 +46</option>
+        <option value="+34">🇪🇸 +34</option>
+        <option value="+39">🇮🇹 +39</option>
+        <option value="+7">🇷🇺 +7</option>
+        <option value="+55">🇧🇷 +55</option>
+        <option value="+52">🇲🇽 +52</option>
+        <option value="+64">🇳🇿 +64</option>
+        <option value="+353">🇮🇪 +353</option>
+      </select>
+      <input type="tel" required placeholder="98765 43210" name="mobileNumber" class="phone-number-field" />
+    </div>
+  </label>
   <label>Subject<input placeholder="What is your message about?" name="subject" /></label>
 </div><label>Your message<textarea required placeholder="Write your message here..." name="message"></textarea></label><button class="btn primary" type="submit">Send message <span>→</span></button><div class="sent-msg" id="sent-msg" role="status" aria-live="polite"></div></form></div><footer class="footer"><div><strong>Uttam</strong> · Crafted with code, color & curiosity.</div><div><a href="#home">Back to top ↑</a><a href="#contact">Contact</a></div></footer></div></section>
   </main>
@@ -2812,7 +2903,46 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
             <label>Email address<input required type="email" name="email" placeholder="you@email.com" autocomplete="email" /></label>
           </div>
           <div class="book-row">
-            <label>Phone number<input required type="tel" name="phone" placeholder="e.g. +91 9876543210" autocomplete="tel" /></label>
+            <label>Phone number
+              <div class="phone-input-wrap">
+                <select name="countryCode" class="phone-country-select" aria-label="Country Code">
+                  <option value="+91" selected>🇮🇳 +91</option>
+                  <option value="+1">🇺🇸 +1</option>
+                  <option value="+44">🇬🇧 +44</option>
+                  <option value="+971">🇦🇪 +971</option>
+                  <option value="+61">🇦🇺 +61</option>
+                  <option value="+65">🇸🇬 +65</option>
+                  <option value="+49">🇩🇪 +49</option>
+                  <option value="+33">🇫🇷 +33</option>
+                  <option value="+81">🇯🇵 +81</option>
+                  <option value="+966">🇸🇦 +966</option>
+                  <option value="+974">🇶🇦 +974</option>
+                  <option value="+968">🇴🇲 +968</option>
+                  <option value="+965">🇰🇼 +965</option>
+                  <option value="+973">🇧🇭 +973</option>
+                  <option value="+60">🇲🇾 +60</option>
+                  <option value="+62">🇮🇩 +62</option>
+                  <option value="+63">🇵🇭 +63</option>
+                  <option value="+880">🇧🇩 +880</option>
+                  <option value="+977">🇳🇵 +977</option>
+                  <option value="+94">🇱🇰 +94</option>
+                  <option value="+27">🇿🇦 +27</option>
+                  <option value="+234">🇳🇬 +234</option>
+                  <option value="+254">🇰🇪 +254</option>
+                  <option value="+41">🇨🇭 +41</option>
+                  <option value="+31">🇳🇱 +31</option>
+                  <option value="+46">🇸🇪 +46</option>
+                  <option value="+34">🇪🇸 +34</option>
+                  <option value="+39">🇮🇹 +39</option>
+                  <option value="+7">🇷🇺 +7</option>
+                  <option value="+55">🇧🇷 +55</option>
+                  <option value="+52">🇲🇽 +52</option>
+                  <option value="+64">🇳🇿 +64</option>
+                  <option value="+353">🇮🇪 +353</option>
+                </select>
+                <input required type="tel" name="phoneNumber" placeholder="98765 43210" autocomplete="tel-national" class="phone-number-field" />
+              </div>
+            </label>
             <label>Business category<select required name="businessCategory"><option value="" disabled selected>Select a category</option><option>Education</option><option>Retail &amp; e-commerce</option><option>Healthcare</option><option>Professional services</option><option>NGO / nonprofit</option><option>Technology / startup</option><option>Other</option></select></label>
           </div>
           <div class="book-row">
@@ -2975,7 +3105,13 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
       btn.textContent = 'Sending…';
       
       const formData = new FormData(form);
-      const data = Object.fromEntries(formData.entries());
+      const rawData = Object.fromEntries(formData.entries());
+      const countryCode = String(rawData.countryCode || '+91').trim();
+      const rawMobile = String(rawData.mobileNumber || rawData.mobile || '').trim().replace(/^0+/, '');
+      const data = {
+        ...rawData,
+        mobile: rawMobile ? `${countryCode} ${rawMobile}` : '',
+      };
       
       try {
         const response = await fetch('/api/contact', {
@@ -3509,7 +3645,15 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
     btn.textContent = 'Processing…';
     form.querySelectorAll('.book-error').forEach((n) => n.remove());
 
-    const data = Object.fromEntries(new FormData(form).entries());
+    const rawData = Object.fromEntries(new FormData(form).entries());
+    const countryCode = String(rawData.countryCode || '+91').trim();
+    const rawPhone = String(rawData.phoneNumber || rawData.phone || '').trim().replace(/^0+/, '');
+    const fullPhone = rawPhone ? `${countryCode} ${rawPhone}` : '';
+    const data = {
+      ...rawData,
+      phone: fullPhone,
+      mobile: fullPhone,
+    };
     data.start = selectedSlot.start;
     const couponCode = appliedCoupon ? appliedCoupon.code : (couponInput?.value?.trim() || '');
 
