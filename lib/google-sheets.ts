@@ -209,6 +209,7 @@ export async function addVisitorToSheet(visitor: VisitorData) {
 export interface BookingRecord {
   name: string;
   email: string;
+  phone?: string;
   businessCategory?: string;
   businessName?: string;
   serviceNeed?: string;
@@ -244,6 +245,7 @@ export async function addBookingToSheet(booking: BookingRecord) {
       bookedAt: new Date().toISOString(),
       name: booking.name,
       email: booking.email,
+      phone: booking.phone || '',
       businessCategory: booking.businessCategory || '',
       businessName: booking.businessName || '',
       serviceNeed: booking.serviceNeed || booking.topic || '',

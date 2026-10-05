@@ -99,6 +99,7 @@ export async function notifyTelegramContact({
 export async function notifyTelegramBooking({
   name,
   email,
+  phone,
   businessCategory,
   businessName,
   serviceNeed,
@@ -116,6 +117,7 @@ export async function notifyTelegramBooking({
 }: {
   name: string;
   email: string;
+  phone?: string;
   businessCategory: string;
   businessName: string;
   serviceNeed: string;
@@ -156,6 +158,7 @@ export async function notifyTelegramBooking({
     ``,
     `👤 <b>Client:</b> ${escapeHtml(name)}`,
     `📧 <b>Email:</b> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`,
+    phone ? `📱 <b>Phone:</b> <a href="tel:${escapeHtml(phone)}">${escapeHtml(phone)}</a>` : null,
     `🏢 <b>Business:</b> ${escapeHtml(businessName)} (${escapeHtml(businessCategory)})`,
     `🛠️ <b>Need:</b> ${escapeHtml(serviceNeed)}`,
     `🎯 <b>Goal:</b> ${escapeHtml(businessGoal)}`,

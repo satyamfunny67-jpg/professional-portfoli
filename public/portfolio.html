@@ -2713,10 +2713,11 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
             <label>Email address<input required type="email" name="email" placeholder="you@email.com" autocomplete="email" /></label>
           </div>
           <div class="book-row">
+            <label>Mobile / WhatsApp number<input required type="tel" name="phone" placeholder="e.g. +91 9876543210" autocomplete="tel" /></label>
             <label>Business category<select required name="businessCategory"><option value="" disabled selected>Select a category</option><option>Education</option><option>Retail &amp; e-commerce</option><option>Healthcare</option><option>Professional services</option><option>NGO / nonprofit</option><option>Technology / startup</option><option>Other</option></select></label>
-            <label>Business name<input required name="businessName" placeholder="Name of your business" autocomplete="organization" /></label>
           </div>
           <div class="book-row">
+            <label>Business name<input required name="businessName" placeholder="Name of your business" autocomplete="organization" /></label>
             <label>What do you need help with?<select required name="serviceNeed">
               <option value="" disabled selected>Choose a consultation topic</option>
               <option value="Websites & Web Applications">Websites &amp; Web Applications</option>
@@ -2730,10 +2731,12 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
               <option value="Development Cost & Project Planning">Development Cost &amp; Project Planning</option>
               <option value="Other Technical Idea">Any other technical or technology-related idea</option>
             </select></label>
+          </div>
+          <div class="book-row">
             <label>When are you hoping to start?<select required name="timeline"><option value="" disabled selected>Select a timeline</option><option>Within 2 weeks</option><option>Within a month</option><option>In 1–3 months</option><option>Just researching</option></select></label>
+            <label>Estimated project budget (if hiring for development)<input required name="budget" placeholder="e.g. ₹20,000–₹50,000, ₹1L+ or Consultation Only" autocomplete="off" /></label>
           </div>
           <label>What business result are you hoping to achieve?<textarea required name="outcome" placeholder="Briefly describe the result or goals you want to discuss"></textarea></label>
-          <label>Estimated project budget (if hiring for development)<input required name="budget" placeholder="e.g. ₹20,000–₹50,000, ₹1L+ or Consultation Only" autocomplete="off" /></label>
           
           <!-- Coupon Code Input Box -->
           <div class="book-coupon-card">
@@ -3404,6 +3407,7 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
         body: JSON.stringify({
           name: data.name,
           email: data.email,
+          phone: data.phone || data.mobile || '',
           start: data.start,
           couponCode,
         }),
@@ -3450,6 +3454,10 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
           return showError('Could not load Razorpay payment window. Please check your internet connection.');
         }
 
+        const customerPhone = String(data.phone || data.mobile || '').trim();
+        const customerEmail = String(data.email || '').trim();
+        const customerName = String(data.name || '').trim();
+
         const rzp = new window.Razorpay({
           key: orderData.keyId,
           amount: orderData.amount,
@@ -3458,8 +3466,14 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
           description: appliedCoupon ? `1:1 Consultation (Coupon: ${appliedCoupon.code})` : '1:1 Technical Consultation Booking',
           order_id: orderData.orderId,
           prefill: {
-            name: data.name,
-            email: data.email,
+            name: customerName,
+            email: customerEmail,
+            contact: customerPhone,
+          },
+          readonly: {
+            name: Boolean(customerName),
+            email: Boolean(customerEmail),
+            contact: Boolean(customerPhone),
           },
           theme: {
             color: '#18213b',

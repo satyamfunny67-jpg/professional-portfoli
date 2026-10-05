@@ -35,6 +35,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const name = String(body.name || '').trim();
     const email = String(body.email || '').trim().toLowerCase();
+    const phone = String(body.phone || body.mobile || '').trim();
     const start = String(body.start || '').trim();
 
     if (!name || !email || !start) {
@@ -100,6 +101,7 @@ export async function POST(req: NextRequest) {
       notes: {
         customer_name: name.slice(0, 40),
         customer_email: email.slice(0, 40),
+        customer_phone: phone ? phone.slice(0, 20) : '',
         booking_slot: startDate.toISOString(),
         coupon_code: appliedCoupon ? appliedCoupon.code : 'NONE',
         discount_amount: String(discountAmount),

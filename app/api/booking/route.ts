@@ -16,6 +16,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const name = String(body.name || '').trim();
     const email = String(body.email || '').trim().toLowerCase();
+    const phone = String(body.phone || body.mobile || '').trim();
     const businessCategory = String(body.businessCategory || '').trim();
     const businessName = String(body.businessName || '').trim();
     const topic = String(body.serviceNeed || '').trim();
@@ -92,6 +93,7 @@ export async function POST(req: NextRequest) {
     }
     const endDate = new Date(startDate.getTime() + bookingConfig.slotMinutes * 60_000);
     const notesArray = [
+      `Phone: ${phone || 'Not provided'}`,
       `Business category: ${businessCategory}`,
       `Business name: ${businessName}`,
       `Business goal: ${outcome}`,
@@ -140,6 +142,7 @@ export async function POST(req: NextRequest) {
       await addBookingToSheet({
         name,
         email,
+        phone,
         businessCategory,
         businessName,
         serviceNeed: topic,
@@ -182,6 +185,7 @@ export async function POST(req: NextRequest) {
     notifyTelegramBooking({
       name,
       email,
+      phone,
       businessCategory,
       businessName,
       serviceNeed: topic,
