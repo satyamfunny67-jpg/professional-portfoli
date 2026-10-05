@@ -1513,6 +1513,22 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
   .book-otp-status[data-state="error"] {
     color: #dc2626;
   }
+  .form-field-wrap {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 13px;
+  }
+  .form-field-wrap label {
+    margin-bottom: 0 !important;
+  }
+  .book-field-wrap {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+  }
+  .book-field-wrap label {
+    margin-bottom: 0 !important;
+  }
   .phone-input-wrap {
     display: flex;
     align-items: stretch;
@@ -2907,7 +2923,8 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
 
     <section class="section" id="contact"><div class="contact-stars"></div><div class="shell content"><div class="contact-grid"><div class="contact-copy"><div class="eyebrow" style="color:#c5cee5"><i></i> Get in touch</div><h2>I’d love to <mark>hear from you.</mark></h2><p>Have a question, a thought, or just want to say hello? Send me a message and I’ll get back to you soon.</p><div class="contact-buttons"><a class="btn primary" href="https://wa.me/917992081882" target="_blank" rel="noopener noreferrer">Message me on WhatsApp <span class="arrow">→</span></a><a class="btn secondary" href="#work">View my work</a></div><div class="contact-note"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="81c9c4cdcdcec1c4d9c0ccd1cdc4afc2cecc">[email&#160;protected]</a> &nbsp; · &nbsp; INDIA &nbsp; · &nbsp; HAPPY TO HEAR FROM YOU</div></div><form class="form-card" id="contact-form"><h3>Contact me ✦</h3><div class="form-row"><label>Your name<input required placeholder="Your name" name="name" /></label><label>Email address<input type="email" required placeholder="you@email.com" name="email" /></label></div>
 <div class="form-row">
-  <label>Mobile number
+  <div class="form-field-wrap">
+    <label for="contactMobileInput">Mobile number</label>
     <div class="phone-input-wrap custom-phone-picker" id="contact-phone-picker">
       <input type="hidden" name="countryCode" value="+91" />
       <button type="button" class="phone-picker-trigger" aria-haspopup="listbox" aria-expanded="false" title="Choose country">
@@ -2915,7 +2932,7 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
         <span class="country-dial">+91</span>
         <svg class="picker-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </button>
-      <input type="tel" required placeholder="98765 43210" name="mobileNumber" class="phone-number-field" autocomplete="tel-national" />
+      <input type="tel" id="contactMobileInput" required placeholder="98765 43210" name="mobileNumber" class="phone-number-field" autocomplete="tel-national" />
       <div class="country-dropdown-menu" hidden>
         <div class="country-search-bar">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -2924,7 +2941,7 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
         <div class="country-list" role="listbox"></div>
       </div>
     </div>
-  </label>
+  </div>
   <label>Subject<input placeholder="What is your message about?" name="subject" /></label>
 </div><label>Your message<textarea required placeholder="Write your message here..." name="message"></textarea></label><button class="btn primary" type="submit">Send message <span>→</span></button><div class="sent-msg" id="sent-msg" role="status" aria-live="polite"></div></form></div><footer class="footer"><div><strong>Uttam</strong> · Crafted with code, color & curiosity.</div><div><a href="#home">Back to top ↑</a><a href="#contact">Contact</a></div></footer></div></section>
   </main>
@@ -2996,7 +3013,8 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
             <label>Email address<input required type="email" name="email" placeholder="you@email.com" autocomplete="email" /></label>
           </div>
           <div class="book-row">
-            <label>Phone number
+            <div class="book-field-wrap">
+              <label for="bookPhoneInput">Phone number</label>
               <div class="phone-input-wrap custom-phone-picker" id="book-phone-picker">
                 <input type="hidden" name="countryCode" value="+91" />
                 <button type="button" class="phone-picker-trigger" aria-haspopup="listbox" aria-expanded="false" title="Choose country">
@@ -3004,7 +3022,7 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
                   <span class="country-dial">+91</span>
                   <svg class="picker-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </button>
-                <input required type="tel" name="phoneNumber" placeholder="98765 43210" autocomplete="tel-national" class="phone-number-field" />
+                <input required type="tel" id="bookPhoneInput" name="phoneNumber" placeholder="98765 43210" autocomplete="tel-national" class="phone-number-field" />
                 <div class="country-dropdown-menu" hidden>
                   <div class="country-search-bar">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -3013,7 +3031,7 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
                   <div class="country-list" role="listbox"></div>
                 </div>
               </div>
-            </label>
+            </div>
             <label>Business category<select required name="businessCategory"><option value="" disabled selected>Select a category</option><option>Education</option><option>Retail &amp; e-commerce</option><option>Healthcare</option><option>Professional services</option><option>NGO / nonprofit</option><option>Technology / startup</option><option>Other</option></select></label>
           </div>
           <div class="book-row">
@@ -3381,7 +3399,7 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
         );
 
         if (!filtered.length) {
-          listEl.innerHTML = '<div style="padding:14px 12px;text-align:center;font-size:12px;color:#94a3b8">No matching countries found</div>';
+          listEl.innerHTML = '<div class="country-empty">No matching countries found</div>';
           return;
         }
 
@@ -3397,34 +3415,26 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
             </div>
           `;
         }).join('');
-
-        listEl.querySelectorAll('.country-item').forEach(item => {
-          item.addEventListener('click', () => {
-            const dial = item.getAttribute('data-dial');
-            const flag = item.getAttribute('data-flag');
-            hiddenInput.value = dial;
-            if (flagEl) flagEl.textContent = flag;
-            if (dialEl) dialEl.textContent = dial;
-            closeMenu();
-            if (phoneInput) phoneInput.focus();
-          });
-        });
       }
 
       function openMenu() {
         document.querySelectorAll('.country-dropdown-menu').forEach(m => {
-          if (m !== menu) m.hidden = true;
+          m.hidden = true;
+          m.style.display = 'none';
         });
         document.querySelectorAll('.phone-picker-trigger').forEach(t => {
-          if (t !== trigger) t.setAttribute('aria-expanded', 'false');
+          t.setAttribute('aria-expanded', 'false');
         });
 
         menu.hidden = false;
+        menu.style.display = 'flex';
         trigger.setAttribute('aria-expanded', 'true');
         if (searchInput) {
           searchInput.value = '';
           renderList('');
-          setTimeout(() => searchInput.focus(), 50);
+          setTimeout(() => {
+            try { searchInput.focus(); } catch (_) {}
+          }, 50);
         } else {
           renderList('');
         }
@@ -3432,12 +3442,36 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
 
       function closeMenu() {
         menu.hidden = true;
+        menu.style.display = 'none';
         trigger.setAttribute('aria-expanded', 'false');
       }
 
-      trigger.addEventListener('click', (e) => {
+      // Handle item selection via delegation on listEl
+      listEl.addEventListener('click', (e) => {
+        const item = e.target.closest('.country-item');
+        if (!item) return;
+        e.preventDefault();
         e.stopPropagation();
-        if (menu.hidden) {
+        const dial = item.getAttribute('data-dial');
+        const flag = item.getAttribute('data-flag');
+        if (dial) hiddenInput.value = dial;
+        if (flagEl && flag) flagEl.textContent = flag;
+        if (dialEl && dial) dialEl.textContent = dial;
+        closeMenu();
+        if (phoneInput) {
+          try { phoneInput.focus(); } catch (_) {}
+        }
+      });
+
+      // Prevent clicks inside the dropdown menu from closing it or propagating
+      menu.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (menu.hidden || menu.style.display === 'none') {
           openMenu();
         } else {
           closeMenu();
@@ -3448,7 +3482,6 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
         searchInput.addEventListener('input', (e) => {
           renderList(e.target.value);
         });
-        searchInput.addEventListener('click', (e) => e.stopPropagation());
         searchInput.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             closeMenu();
@@ -3470,15 +3503,25 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
 
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.custom-phone-picker')) {
-        document.querySelectorAll('.country-dropdown-menu').forEach(m => m.hidden = true);
-        document.querySelectorAll('.phone-picker-trigger').forEach(t => t.setAttribute('aria-expanded', 'false'));
+        document.querySelectorAll('.country-dropdown-menu').forEach(m => {
+          m.hidden = true;
+          m.style.display = 'none';
+        });
+        document.querySelectorAll('.phone-picker-trigger').forEach(t => {
+          t.setAttribute('aria-expanded', 'false');
+        });
       }
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        document.querySelectorAll('.country-dropdown-menu').forEach(m => m.hidden = true);
-        document.querySelectorAll('.phone-picker-trigger').forEach(t => t.setAttribute('aria-expanded', 'false'));
+        document.querySelectorAll('.country-dropdown-menu').forEach(m => {
+          m.hidden = true;
+          m.style.display = 'none';
+        });
+        document.querySelectorAll('.phone-picker-trigger').forEach(t => {
+          t.setAttribute('aria-expanded', 'false');
+        });
       }
     });
 
