@@ -5,25 +5,44 @@ import { notifyTelegramContact } from '../../../lib/telegram';
 export async function POST(req: Request) {
   const startedAt = Date.now();
   try {
-    const { name, email, mobile, subject, message } = await req.json();
+    const body = await req.json().catch(() => ({}));
+    const name = String(body.name || '').trim();
+    const email = String(body.email || '').trim().toLowerCase();
+    const mobile = String(body.mobile || body.mobileNumber || body.phone || '').trim();
+    const subject = String(body.subject || '').trim();
+    const message = String(body.message || '').trim();
+
+    console.info(`[contact] New contact form submission received for: ${email} (${name})`);
 
     if (!name || !email || !message) {
+      console.warn('[contact] Validation failed - missing name, email, or message:', { name, email, hasMessage: Boolean(message) });
       return NextResponse.json({ error: 'Name, email, and message are required' }, { status: 400 });
     }
 
     const fullMessage = subject ? `[Subject: ${subject}]\n${message}` : message;
 
-    await addContactToSheet(name, email, mobile || '', fullMessage);
-    console.info(`[contact] Google Sheets write completed in ${Date.now() - startedAt}ms`);
+    // Concurrently trigger Google Sheets and Telegram notification
+    // so that Google Sheets delays or failures NEVER block Telegram notifications!
+    const [sheetResult, telegramResult] = await Promise.allSettled([
+      addContactToSheet(name, email, mobile, fullMessage),
+      notifyTelegramContact({
+        name,
+        email,
+        mobile,
+        subject,
+        message,
+      }),
+    ]);
 
-    // Send instant Telegram notification
-    notifyTelegramContact({
-      name,
-      email,
-      mobile: mobile || '',
-      subject: subject || '',
-      message,
-    }).catch((err) => console.error('[contact] Telegram notify error:', err));
+    if (sheetResult.status === 'rejected') {
+      console.error('[contact] Google Sheets write failed:', sheetResult.reason);
+    } else {
+      console.info(`[contact] Google Sheets write completed in ${Date.now() - startedAt}ms`);
+    }
+
+    if (telegramResult.status === 'rejected') {
+      console.error('[contact] Telegram notify rejected:', telegramResult.reason);
+    }
 
     return NextResponse.json({ success: true });
   } catch (error: any) {
@@ -31,4 +50,3 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: error.message || 'Failed to send message' }, { status: 500 });
   }
 }
-

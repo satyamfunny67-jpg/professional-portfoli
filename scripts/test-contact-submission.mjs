@@ -30,8 +30,8 @@ if (webhookUrl) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         action: 'addContact',
-        name: 'Aarav Patel (Live Test)',
-        email: 'aarav.patel@test.com',
+        name: 'Uttam Bhartiya (Live Test)',
+        email: 'infotechukb@gmail.com',
         mobile: '+91 99887 76655',
         message: '[Subject: Next.js Web App Project]\nHey Uttam, testing the live contact form submission to verify Google Sheets and Telegram alerts!',
         timestamp: new Date().toISOString(),
@@ -56,8 +56,8 @@ const now = new Date().toLocaleString('en-IN', {
 const text = [
   `📬 <b>New Contact Form Submission!</b>`,
   ``,
-  `👤 <b>Name:</b> Aarav Patel (Live Test)`,
-  `📧 <b>Email:</b> <a href="mailto:aarav.patel@test.com">aarav.patel@test.com</a>`,
+  `👤 <b>Name:</b> Uttam Bhartiya (Live Test)`,
+  `📧 <b>Email:</b> <a href="mailto:infotechukb@gmail.com">infotechukb@gmail.com</a>`,
   `📱 <b>Mobile:</b> <a href="tel:+919988776655">+91 99887 76655</a>`,
   `🏷️ <b>Subject:</b> Next.js Web App Project`,
   ``,

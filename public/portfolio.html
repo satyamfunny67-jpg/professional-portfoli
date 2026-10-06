@@ -4205,22 +4205,26 @@ html{scroll-behavior:smooth}.section{isolation:isolate}.scene-motion{position:ab
           amount: orderData.amount,
           currency: orderData.currency || 'INR',
           name: 'Uttam Bhartiya',
-          description: appliedCoupon ? `1:1 Consultation (Coupon: ${appliedCoupon.code})` : '1:1 Technical Strategy Consultation (60 Min)',
+          description: appliedCoupon ? `60-minute consultation (Coupon: ${appliedCoupon.code})` : '60-minute 1:1 technical consultation',
           image: window.location.origin + '/favicon.png',
           order_id: orderData.orderId,
+          // Customer details were collected and email-verified in the booking form.
+          // Keep the payer identity clear and avoid an unnecessary account prompt.
           prefill: {
             name: customerName,
             email: customerEmail,
             contact: customerPhone,
           },
+          // The Razorpay account menu is part of its hosted checkout and cannot be
+          // removed safely. Its profile entry is optional for the payer.
           readonly: {
             name: Boolean(customerName),
             email: Boolean(customerEmail),
             contact: Boolean(customerPhone),
           },
           theme: {
-            color: '#0f172a',
-            backdrop_color: 'rgba(15, 23, 42, 0.85)',
+            color: '#18213b',
+            backdrop_color: 'rgba(12, 18, 34, 0.78)',
           },
           modal: {
             confirm_close: true,

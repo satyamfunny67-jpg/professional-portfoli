@@ -182,25 +182,29 @@ export async function POST(req: NextRequest) {
     }).format(startDate)} at ${formatTimeLabel(startDate, bookingConfig.timeZone)}`;
 
     // Send instant Telegram notification
-    notifyTelegramBooking({
-      name,
-      email,
-      phone,
-      businessCategory,
-      businessName,
-      serviceNeed: topic,
-      businessGoal: outcome,
-      budgetRange: budget,
-      targetStart: timeline,
-      startIso: meeting.start,
-      timeZone: bookingConfig.timeZone,
-      meetingLabel,
-      meetLink: meeting.meetLink,
-      paymentStatus,
-      paymentAmount,
-      paymentId: razorpayPaymentId,
-      couponCode,
-    }).catch((err) => console.error('[booking] Telegram notify error:', err));
+    try {
+      await notifyTelegramBooking({
+        name,
+        email,
+        phone,
+        businessCategory,
+        businessName,
+        serviceNeed: topic,
+        businessGoal: outcome,
+        budgetRange: budget,
+        targetStart: timeline,
+        startIso: meeting.start,
+        timeZone: bookingConfig.timeZone,
+        meetingLabel,
+        meetLink: meeting.meetLink,
+        paymentStatus,
+        paymentAmount,
+        paymentId: razorpayPaymentId,
+        couponCode,
+      });
+    } catch (err) {
+      console.error('[booking] Telegram notify error:', err);
+    }
 
 
     const response = NextResponse.json({

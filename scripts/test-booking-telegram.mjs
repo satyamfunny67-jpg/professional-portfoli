@@ -29,8 +29,8 @@ const now = new Date().toLocaleString('en-IN', {
 const text = [
   `🎉 <b>New Consultation Call Booked! (TEST ALERT)</b>`,
   ``,
-  `👤 <b>Client:</b> Priya Sharma`,
-  `📧 <b>Email:</b> <a href="mailto:priya@techstartup.com">priya@techstartup.com</a>`,
+  `👤 <b>Client:</b> Uttam Bhartiya (Test Booking)`,
+  `📧 <b>Email:</b> <a href="mailto:infotechukb@gmail.com">infotechukb@gmail.com</a>`,
   `🏢 <b>Business:</b> NextGen AI (Technology / startup)`,
   `🛠️ <b>Need:</b> Websites &amp; Web Applications`,
   `🎯 <b>Goal:</b> Build MVP SaaS application with Next.js &amp; AI integration`,
