@@ -9,6 +9,11 @@ import {
   syncPreviouslyDeletedContactsServer,
 } from '../../lib/contacts-store';
 import {
+  updateBookingStatusInSheet,
+  deleteBookingFromSheet,
+  deleteMultipleBookingsFromSheet,
+} from '../../lib/google-sheets';
+import {
   getCouponsList,
   createCoupon,
   updateCoupon,
@@ -57,6 +62,7 @@ export async function refreshContactsData() {
   revalidateTag('sheet-contacts');
   revalidateTag('sheet-visitors');
   revalidateTag('sheet-coupons');
+  revalidateTag('sheet-bookings');
   revalidatePath('/admin');
   return { success: true };
 }
@@ -203,3 +209,49 @@ export async function deleteCouponAction(id: string) {
     return { success: false, error: err instanceof Error ? err.message : 'Server error deleting coupon.' };
   }
 }
+
+/* ──────── Meeting Booking Server Actions ──────── */
+
+export async function toggleMeetingStatusAction(
+  id: string,
+  status: 'pending' | 'completed',
+  identifier?: { start?: string; email?: string; bookedAt?: string }
+) {
+  verifyAuth();
+  try {
+    const res = await updateBookingStatusInSheet(id, status, identifier);
+    revalidateTag('sheet-bookings');
+    revalidatePath('/admin');
+    return { success: true, res };
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Failed to update meeting status in Google Sheet' };
+  }
+}
+
+export async function deleteMeetingAction(
+  id: string,
+  identifier?: { start?: string; email?: string; bookedAt?: string }
+) {
+  verifyAuth();
+  try {
+    const res = await deleteBookingFromSheet(id, identifier);
+    revalidateTag('sheet-bookings');
+    revalidatePath('/admin');
+    return { success: true, res };
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Failed to delete meeting from Google Sheet' };
+  }
+}
+
+export async function deleteMultipleMeetingsAction(ids: string[]) {
+  verifyAuth();
+  try {
+    const res = await deleteMultipleBookingsFromSheet(ids);
+    revalidateTag('sheet-bookings');
+    revalidatePath('/admin');
+    return { success: true, res };
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Failed to delete meetings from Google Sheet' };
+  }
+}
+

@@ -31,7 +31,7 @@ export function getRazorpayClient(): Razorpay | null {
  * Returns consultation payment configuration from environment variables.
  */
 export function getConsultationConfig() {
-  const amountStr = process.env.BOOKING_CONSULTATION_AMOUNT || '499';
+  const amountStr = process.env.BOOKING_CONSULTATION_AMOUNT || '999';
   const amount = Math.max(0, parseInt(amountStr, 10) || 0);
   const currency = (process.env.BOOKING_CURRENCY || 'INR').toUpperCase();
   const configured = isRazorpayConfigured();

@@ -65,11 +65,20 @@ function doPost(e) {
     var data = JSON.parse(e.postData.contents);
     var ss = SpreadsheetApp.getActiveSpreadsheet();
 
+    if (data.action === "ping" || data.action === "test") {
+      return jsonResponse({ status: "success", pong: true, timestamp: new Date().toISOString() });
+    }
     if (data.action === "deleteContacts" || data.action === "deleteRows") {
       return handleContactAction(ss, data, "delete");
     }
     if (data.action === "updateStatus" || data.action === "bulkUpdateStatus") {
       return handleContactAction(ss, data, "updateStatus");
+    }
+    if (data.action === "updateBookingStatus" || data.action === "toggleBookingStatus") {
+      return handleUpdateBookingStatus(ss, data);
+    }
+    if (data.action === "deleteBooking" || data.action === "deleteBookings") {
+      return handleDeleteBooking(ss, data);
     }
     if (data.action === "saveCoupon" || data.action === "createCoupon" || data.action === "updateCoupon") {
       return handleSaveCoupon(ss, data);
@@ -88,11 +97,11 @@ function doPost(e) {
     var sheet;
     var headers;
 
-    if (sheetName === "Bookings") {
+    if (sheetName === "Bookings" || data.action === "addBooking") {
       sheet = ss.getSheetByName("Bookings") || ss.insertSheet("Bookings");
-      headers = ensureSheetHeaders(sheet, getExpectedHeaders("Bookings"), true);
+      headers = ensureSheetHeaders(sheet, getExpectedHeaders("Bookings"), false);
       appendObjectRow(sheet, headers, data, "booking");
-    } else if (sheetName === "Visitors") {
+    } else if (sheetName === "Visitors" || data.action === "addVisitor") {
       sheet = ss.getSheetByName("Visitors") || ss.insertSheet("Visitors");
       headers = ensureSheetHeaders(sheet, getExpectedHeaders("Visitors"), false);
       appendObjectRow(sheet, headers, data, "visitor");
@@ -117,10 +126,10 @@ function doPost(e) {
 function getExpectedHeaders(sheetName) {
   if (sheetName === "Bookings") {
     return [
-      "bookedAt", "name", "email", "businessCategory", "businessName",
+      "id", "bookedAt", "name", "email", "phone", "businessCategory", "businessName",
       "serviceNeed", "businessGoal", "budgetRange", "targetStart", "topic",
       "start", "end", "localTime", "timeZone", "meetLink", "calendarLink",
-      "notes", "paymentId", "paymentStatus", "paymentAmount", "source"
+      "notes", "paymentId", "paymentStatus", "paymentAmount", "status", "source"
     ];
   }
   if (sheetName === "Visitors") {
@@ -153,6 +162,8 @@ function ensureSheetHeaders(sheet, requiredHeaders, strict) {
       sheet.getRange(1, 1, 1, requiredHeaders.length).setValues([requiredHeaders]);
       return requiredHeaders.slice();
     }
+    // If not matching header pattern and not strict, insert required headers on row 1
+    sheet.getRange(1, 1, 1, requiredHeaders.length).setValues([requiredHeaders]);
     return requiredHeaders.slice();
   }
 
@@ -211,9 +222,13 @@ function valueForHeader(header, data, kind) {
 
   if (kind === "booking") {
     var bookingAliases = {
+      id: data.id || "",
       bookedat: data.bookedAt || new Date().toISOString(),
       name: data.name || "",
       email: data.email || "",
+      phone: data.phone || data.mobile || data.number || "",
+      mobile: data.mobile || data.phone || data.number || "",
+      number: data.number || data.phone || data.mobile || "",
       businesscategory: data.businessCategory || "",
       businessname: data.businessName || "",
       serviceneed: data.serviceNeed || data.topic || "",
@@ -228,8 +243,10 @@ function valueForHeader(header, data, kind) {
       meetlink: data.meetLink || "",
       paymentid: data.paymentId || "",
       paymentstatus: data.paymentStatus || "",
-      paymentamount: data.paymentAmount ? String(data.paymentAmount) : ""
+      paymentamount: (data.paymentAmount !== undefined && data.paymentAmount !== null) ? String(data.paymentAmount) : "",
+      status: data.status || "pending"
     };
+    if (key === "phone" || key === "mobile" || key === "number") return data.phone || data.mobile || data.number || "";
     if (key === "calendarlink") return data.calendarLink || "";
     if (key === "notes") return data.notes || "";
     if (key === "source") return data.source || "portfolio-booking-google-meet";
@@ -242,7 +259,7 @@ function valueForHeader(header, data, kind) {
   }
 
   if (key === "submittedat") return data.submittedAt || data.createdAt || new Date().toISOString();
-  if (key === "mobile") return data.mobile || data.number || "";
+  if (key === "mobile" || key === "phone" || key === "number") return data.mobile || data.phone || data.number || "";
   if (key === "subject") return data.subject || data.project || "";
   if (key === "status") return data.status || "pending";
   if (key === "source") return data.source || "portfolio-contact-form";
@@ -377,6 +394,110 @@ function handleBulkSyncCoupons(ss, data) {
   }
 
   return jsonResponse({ status: "success", synced: coupons.length });
+}
+
+function handleUpdateBookingStatus(ss, data) {
+  var sheet = ss.getSheetByName("Bookings");
+  if (!sheet || sheet.getLastRow() < 2) {
+    return jsonResponse({ status: "error", message: "Bookings tab not found or empty" });
+  }
+
+  var headers = ensureSheetHeaders(sheet, getExpectedHeaders("Bookings"), false);
+  var headerMap = buildHeaderMap(headers);
+  var lastRow = sheet.getLastRow();
+  var lastColumn = sheet.getLastColumn();
+  var values = sheet.getRange(2, 1, lastRow - 1, lastColumn).getValues();
+
+  var targetId = String(data.id || "").trim();
+  var targetStart = String((data.identifier && data.identifier.start) || data.start || "").trim();
+  var targetEmail = String((data.identifier && data.identifier.email) || data.email || "").trim().toLowerCase();
+  var targetBookedAt = String((data.identifier && data.identifier.bookedAt) || data.bookedAt || "").trim();
+  var newStatus = String(data.status || "pending").trim().toLowerCase();
+
+  var statusColIndex = headerMap.status;
+  if (statusColIndex === undefined) {
+    headers = ensureSheetHeaders(sheet, ["status"], false);
+    headerMap = buildHeaderMap(headers);
+    statusColIndex = headerMap.status;
+  }
+
+  var updatedCount = 0;
+  for (var i = 0; i < values.length; i++) {
+    var row = values[i];
+    var rowId = String(getCellByHeader(row, headerMap, "id") || "").trim();
+    var rowStart = String(getCellByHeader(row, headerMap, "start") || "").trim();
+    var rowEmail = String(getCellByHeader(row, headerMap, "email") || "").trim().toLowerCase();
+    var rowBookedAt = String(getCellByHeader(row, headerMap, "bookedAt") || "").trim();
+
+    var isMatch = false;
+    if (targetId && rowId && targetId === rowId) {
+      isMatch = true;
+    } else if (targetStart && rowStart && targetStart === rowStart && (!targetEmail || targetEmail === rowEmail)) {
+      isMatch = true;
+    } else if (targetBookedAt && rowBookedAt && targetBookedAt === rowBookedAt && (!targetEmail || targetEmail === rowEmail)) {
+      isMatch = true;
+    } else if (targetId && ((rowEmail && targetId.indexOf(rowEmail) !== -1) || (rowStart && targetId.indexOf(rowStart) !== -1))) {
+      isMatch = true;
+    }
+
+    if (isMatch) {
+      var rowNumber = i + 2;
+      sheet.getRange(rowNumber, statusColIndex + 1).setValue(newStatus);
+      updatedCount++;
+    }
+  }
+
+  return jsonResponse({ status: "success", updatedCount: updatedCount, newStatus: newStatus });
+}
+
+function handleDeleteBooking(ss, data) {
+  var sheet = ss.getSheetByName("Bookings");
+  if (!sheet || sheet.getLastRow() < 2) {
+    return jsonResponse({ status: "success", deletedCount: 0 });
+  }
+
+  var headers = ensureSheetHeaders(sheet, getExpectedHeaders("Bookings"), false);
+  var headerMap = buildHeaderMap(headers);
+  var lastRow = sheet.getLastRow();
+  var lastColumn = sheet.getLastColumn();
+
+  var ids = Array.isArray(data.ids) ? data.ids : (data.id ? [data.id] : []);
+  var targetStart = String((data.identifier && data.identifier.start) || data.start || "").trim();
+  var targetEmail = String((data.identifier && data.identifier.email) || data.email || "").trim().toLowerCase();
+  var targetBookedAt = String((data.identifier && data.identifier.bookedAt) || data.bookedAt || "").trim();
+
+  var deletedCount = 0;
+  for (var rowNumber = lastRow; rowNumber >= 2; rowNumber--) {
+    var row = sheet.getRange(rowNumber, 1, 1, lastColumn).getValues()[0];
+    var rowId = String(getCellByHeader(row, headerMap, "id") || "").trim();
+    var rowStart = String(getCellByHeader(row, headerMap, "start") || "").trim();
+    var rowEmail = String(getCellByHeader(row, headerMap, "email") || "").trim().toLowerCase();
+    var rowBookedAt = String(getCellByHeader(row, headerMap, "bookedAt") || "").trim();
+
+    var isMatch = false;
+    if (ids.length > 0 && ids.indexOf(rowId) !== -1) {
+      isMatch = true;
+    } else if (targetStart && rowStart && targetStart === rowStart && (!targetEmail || targetEmail === rowEmail)) {
+      isMatch = true;
+    } else if (targetBookedAt && rowBookedAt && targetBookedAt === rowBookedAt && (!targetEmail || targetEmail === rowEmail)) {
+      isMatch = true;
+    } else if (ids.length > 0) {
+      for (var j = 0; j < ids.length; j++) {
+        var idCandidate = ids[j];
+        if (idCandidate && ((rowEmail && idCandidate.indexOf(rowEmail) !== -1) || (rowStart && idCandidate.indexOf(rowStart) !== -1))) {
+          isMatch = true;
+          break;
+        }
+      }
+    }
+
+    if (isMatch) {
+      sheet.deleteRow(rowNumber);
+      deletedCount++;
+    }
+  }
+
+  return jsonResponse({ status: "success", deletedCount: deletedCount });
 }
 
 function handleContactAction(ss, data, action) {

@@ -13,6 +13,8 @@ import {
   updateCouponAction,
   toggleCouponActiveAction,
   deleteCouponAction,
+  toggleMeetingStatusAction,
+  deleteMeetingAction,
 } from './actions';
 import { CouponItem } from '../../lib/coupons';
 import styles from './admin.module.css';
@@ -51,6 +53,7 @@ import {
 type AdminView = 'dashboard' | 'messages' | 'meetings' | 'coupons' | 'visitors';
 
 interface Booking {
+  id?: string;
   bookedAt: string;
   name: string;
   email: string;
@@ -71,6 +74,7 @@ interface Booking {
   paymentId?: string;
   paymentStatus?: string;
   paymentAmount?: string | number;
+  status?: 'pending' | 'completed' | string;
 }
 
 interface Visitor {
@@ -109,7 +113,25 @@ export default function AdminDashboard({
   const [filterStatus, setFilterStatus] = useState<'all' | 'pending' | 'replied'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [meetingSearch, setMeetingSearch] = useState('');
+  const [meetingStatusFilter, setMeetingStatusFilter] = useState<'all' | 'pending' | 'completed'>('all');
   const [isRefreshing, setIsRefreshing] = useState(false);
+
+  // Meeting bookings state
+  const [bookings, setBookings] = useState<Booking[]>(initialBookings || []);
+  const [deleteMeetingModal, setDeleteMeetingModal] = useState<{
+    open: boolean;
+    id: string;
+    name: string;
+    date: string;
+    isDeleting: boolean;
+    booking?: Booking;
+  }>({
+    open: false,
+    id: '',
+    name: '',
+    date: '',
+    isDeleting: false,
+  });
 
   // Coupon management state
   const [coupons, setCoupons] = useState<CouponItem[]>(initialCoupons || []);
@@ -280,7 +302,11 @@ export default function AdminDashboard({
 
   const processedBookings = useMemo(() => {
     const query = meetingSearch.trim().toLowerCase();
-    return [...initialBookings].reverse().filter((booking) => {
+    return [...bookings].reverse().filter((booking) => {
+      const status = (booking.status || 'pending').toLowerCase();
+      if (meetingStatusFilter === 'pending' && status !== 'pending') return false;
+      if (meetingStatusFilter === 'completed' && status !== 'completed') return false;
+
       if (!query) return true;
       return [
         booking.name,
@@ -294,9 +320,13 @@ export default function AdminDashboard({
         booking.topic,
         booking.notes,
         booking.localTime,
+        status,
       ].some((value) => String(value || '').toLowerCase().includes(query));
     });
-  }, [initialBookings, meetingSearch]);
+  }, [bookings, meetingSearch, meetingStatusFilter]);
+
+  const pendingBookingsCount = bookings.filter((b) => (b.status || 'pending').toLowerCase() === 'pending').length;
+  const completedBookingsCount = bookings.filter((b) => (b.status || '').toLowerCase() === 'completed').length;
 
   // Counts for contact tabs
   const pendingCount = contacts.filter((c) => (c.status || c[5] || 'pending') === 'pending').length;
@@ -662,6 +692,81 @@ export default function AdminDashboard({
       showToast(err.message || 'Failed to create coupon', 'error');
     } finally {
       setIsQuickCreating(false);
+    }
+  };
+
+  /* ──────── Meeting Booking Handlers ──────── */
+
+  const handleToggleMeetingStatus = async (booking: Booking) => {
+    const currentStatus = (booking.status || 'pending').toLowerCase();
+    const newStatus: 'pending' | 'completed' = currentStatus === 'completed' ? 'pending' : 'completed';
+
+    // Optimistic state update
+    setBookings((prev) =>
+      prev.map((b) => {
+        const match =
+          (b.id && booking.id && b.id === booking.id) ||
+          (b.email === booking.email && b.start === booking.start);
+        return match ? { ...b, status: newStatus } : b;
+      })
+    );
+
+    showToast(newStatus === 'completed' ? 'Meeting marked as completed ✓' : 'Meeting marked as pending');
+
+    try {
+      const res = await toggleMeetingStatusAction(booking.id || '', newStatus, {
+        start: booking.start,
+        email: booking.email,
+        bookedAt: booking.bookedAt,
+      });
+      if (!res.success) throw new Error(res.error);
+    } catch (err: any) {
+      showToast(err.message || 'Failed to update meeting status', 'error');
+      setBookings(initialBookings);
+    }
+  };
+
+  const handleOpenDeleteMeetingModal = (booking: Booking) => {
+    const bId = booking.id || `${booking.email}-${booking.start || booking.bookedAt}`;
+    setDeleteMeetingModal({
+      open: true,
+      id: bId,
+      name: booking.name || booking.email || 'Unnamed attendee',
+      date: formatMeetingDate(booking),
+      isDeleting: false,
+      booking,
+    });
+  };
+
+  const handleConfirmDeleteMeeting = async () => {
+    if (!deleteMeetingModal.booking) return;
+    const booking = deleteMeetingModal.booking;
+    setDeleteMeetingModal((prev) => ({ ...prev, isDeleting: true }));
+
+    // Optimistic state update
+    setBookings((prev) =>
+      prev.filter((b) => {
+        const match =
+          (b.id && booking.id && b.id === booking.id) ||
+          (b.email === booking.email && b.start === booking.start);
+        return !match;
+      })
+    );
+
+    try {
+      const res = await deleteMeetingAction(booking.id || '', {
+        start: booking.start,
+        email: booking.email,
+        bookedAt: booking.bookedAt,
+      });
+      if (!res.success) throw new Error(res.error);
+
+      setDeleteMeetingModal({ open: false, id: '', name: '', date: '', isDeleting: false });
+      showToast('Meeting deleted from Google Sheets');
+    } catch (err: any) {
+      showToast(err.message || 'Failed to delete meeting', 'error');
+      setBookings(initialBookings);
+      setDeleteMeetingModal((prev) => ({ ...prev, isDeleting: false }));
     }
   };
 
@@ -1161,9 +1266,27 @@ export default function AdminDashboard({
             <div>
               <div className={styles.toolbar}>
                 <div className={styles.filterTabs}>
-                  <span className={`${styles.filterTab} ${styles.filterTabActive}`}>
-                    All meetings <span className={styles.filterCount}>{initialBookings.length}</span>
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setMeetingStatusFilter('all')}
+                    className={`${styles.filterTab} ${meetingStatusFilter === 'all' ? styles.filterTabActive : ''}`}
+                  >
+                    All meetings <span className={styles.filterCount}>{bookings.length}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMeetingStatusFilter('pending')}
+                    className={`${styles.filterTab} ${meetingStatusFilter === 'pending' ? styles.filterTabActive : ''}`}
+                  >
+                    ⏳ Pending <span className={styles.filterCount}>{pendingBookingsCount}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMeetingStatusFilter('completed')}
+                    className={`${styles.filterTab} ${meetingStatusFilter === 'completed' ? styles.filterTabActive : ''}`}
+                  >
+                    ✓ Completed <span className={styles.filterCount}>{completedBookingsCount}</span>
+                  </button>
                 </div>
 
                 <div className={styles.searchBox}>
@@ -1204,124 +1327,166 @@ export default function AdminDashboard({
                         <th>Meeting topic</th>
                         <th>Business details</th>
                         <th>Meeting links</th>
+                        <th>Status</th>
+                        <th style={{ textAlign: 'center' }}>Actions</th>
                       </tr>
                     </thead>
                     <tbody>
                       {processedBookings.length === 0 ? (
                         <tr>
-                          <td colSpan={5}>
+                          <td colSpan={7}>
                             <div className={styles.emptyState}>
                               <CalendarDays size={48} />
                               <p>
                                 {meetingSearch
                                   ? 'No meetings match your search.'
-                                  : 'No meetings booked yet. Confirmed calendar bookings will appear here.'}
+                                  : 'No meetings found for this filter.'}
                               </p>
                             </div>
                           </td>
                         </tr>
                       ) : (
-                        processedBookings.map((booking, index) => (
-                          <tr key={`${booking.email}-${booking.start || booking.bookedAt}-${index}`}>
-                            <td style={{ minWidth: '210px' }}>
-                              <strong>{formatMeetingDate(booking)}</strong>
-                              {meetingDuration(booking) && (
-                                <div style={{ fontSize: '12px', color: '#596278', marginTop: '5px' }}>
-                                  {meetingDuration(booking)}
+                        processedBookings.map((booking, index) => {
+                          const isCompleted = (booking.status || '').toLowerCase() === 'completed';
+                          return (
+                            <tr key={`${booking.id || booking.email}-${booking.start || booking.bookedAt}-${index}`}>
+                              <td style={{ minWidth: '210px' }}>
+                                <strong>{formatMeetingDate(booking)}</strong>
+                                {meetingDuration(booking) && (
+                                  <div style={{ fontSize: '12px', color: '#596278', marginTop: '5px' }}>
+                                    {meetingDuration(booking)}
+                                  </div>
+                                )}
+                                {booking.bookedAt && (
+                                  <div style={{ fontSize: '11px', color: '#737b91', marginTop: '8px' }}>
+                                    Booked {formatDate(booking.bookedAt)}
+                                  </div>
+                                )}
+                              </td>
+                              <td style={{ minWidth: '190px' }}>
+                                <strong>{booking.name || 'Unnamed attendee'}</strong>
+                                <div style={{ marginTop: '5px' }}>
+                                  {booking.email ? (
+                                    <a href={`mailto:${booking.email}`} style={{ color: '#4d78ff', textDecoration: 'none', fontWeight: 600 }}>
+                                      {booking.email}
+                                    </a>
+                                  ) : 'No email recorded'}
                                 </div>
-                              )}
-                              {booking.bookedAt && (
-                                <div style={{ fontSize: '11px', color: '#737b91', marginTop: '8px' }}>
-                                  Booked {formatDate(booking.bookedAt)}
-                                </div>
-                              )}
-                            </td>
-                            <td style={{ minWidth: '190px' }}>
-                              <strong>{booking.name || 'Unnamed attendee'}</strong>
-                              <div style={{ marginTop: '5px' }}>
-                                {booking.email ? (
-                                  <a href={`mailto:${booking.email}`} style={{ color: '#4d78ff', textDecoration: 'none', fontWeight: 600 }}>
-                                    {booking.email}
-                                  </a>
-                                ) : 'No email recorded'}
-                              </div>
-                              {booking.paymentStatus?.includes('PAID') ? (
-                                <div style={{ marginTop: '6px' }}>
-                                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 8px', borderRadius: '4px', background: '#e6f4ea', color: '#137333', fontSize: '11px', fontWeight: 600 }}>
-                                    ✓ Paid {booking.paymentAmount ? `₹${booking.paymentAmount}` : ''}
-                                  </span>
-                                  {booking.paymentId && (
-                                    <div style={{ fontSize: '10px', color: '#737b91', marginTop: '2px', fontFamily: 'monospace' }}>
-                                      {booking.paymentId}
-                                    </div>
+                                {booking.paymentStatus?.includes('PAID') ? (
+                                  <div style={{ marginTop: '6px' }}>
+                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 8px', borderRadius: '4px', background: '#e6f4ea', color: '#137333', fontSize: '11px', fontWeight: 600 }}>
+                                      ✓ Paid {booking.paymentAmount ? `₹${booking.paymentAmount}` : ''}
+                                    </span>
+                                    {booking.paymentId && (
+                                      <div style={{ fontSize: '10px', color: '#737b91', marginTop: '2px', fontFamily: 'monospace' }}>
+                                        {booking.paymentId}
+                                      </div>
+                                    )}
+                                  </div>
+                                ) : booking.paymentStatus?.includes('FREE') ? (
+                                  <div style={{ marginTop: '6px' }}>
+                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 8px', borderRadius: '4px', background: '#fdf2c2', color: '#8c6000', fontSize: '11px', fontWeight: 700 }}>
+                                      ✨ 100% Free Coupon
+                                    </span>
+                                  </div>
+                                ) : booking.paymentStatus ? (
+                                  <div style={{ marginTop: '6px' }}>
+                                    <span style={{ display: 'inline-block', padding: '2px 8px', borderRadius: '4px', background: '#fef7e0', color: '#b06000', fontSize: '11px', fontWeight: 600 }}>
+                                      {booking.paymentStatus}
+                                    </span>
+                                  </div>
+                                ) : null}
+                              </td>
+                              <td style={{ minWidth: '150px' }}>{booking.serviceNeed || booking.topic || '-'}</td>
+                              <td style={{ minWidth: '280px', maxWidth: '460px', lineHeight: '1.65' }}>
+                                {[
+                                  ['Business category', booking.businessCategory],
+                                  ['Business name', booking.businessName],
+                                  ['Goal', booking.businessGoal],
+                                  ['Budget', booking.budgetRange],
+                                  ['Target start', booking.targetStart],
+                                ].some(([, value]) => Boolean(value)) ? (
+                                  <div style={{ display: 'grid', gap: '5px' }}>
+                                    {[
+                                      ['Business category', booking.businessCategory],
+                                      ['Business name', booking.businessName],
+                                      ['Goal', booking.businessGoal],
+                                      ['Budget', booking.budgetRange],
+                                      ['Target start', booking.targetStart],
+                                    ].filter(([, value]) => Boolean(value)).map(([label, value]) => (
+                                      <div key={label}>
+                                        <strong>{label}: </strong>{value}
+                                      </div>
+                                    ))}
+                                  </div>
+                                ) : (
+                                  booking.notes || 'No additional business details recorded.'
+                                )}
+                              </td>
+                              <td style={{ minWidth: '160px' }}>
+                                <div style={{ display: 'grid', gap: '9px' }}>
+                                  {booking.meetLink ? (
+                                    <a
+                                      href={booking.meetLink}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: '#4d78ff', fontWeight: 700, textDecoration: 'none' }}
+                                    >
+                                      Google Meet <ExternalLink size={14} />
+                                    </a>
+                                  ) : <span>No Meet link recorded</span>}
+                                  {booking.calendarLink && (
+                                    <a
+                                      href={booking.calendarLink}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: '#596278', fontWeight: 700, textDecoration: 'none' }}
+                                    >
+                                      Calendar event <ExternalLink size={14} />
+                                    </a>
                                   )}
                                 </div>
-                              ) : booking.paymentStatus?.includes('FREE') ? (
-                                <div style={{ marginTop: '6px' }}>
-                                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 8px', borderRadius: '4px', background: '#fdf2c2', color: '#8c6000', fontSize: '11px', fontWeight: 700 }}>
-                                    ✨ 100% Free Coupon
-                                  </span>
-                                </div>
-                              ) : booking.paymentStatus ? (
-                                <div style={{ marginTop: '6px' }}>
-                                  <span style={{ display: 'inline-block', padding: '2px 8px', borderRadius: '4px', background: '#fef7e0', color: '#b06000', fontSize: '11px', fontWeight: 600 }}>
-                                    {booking.paymentStatus}
-                                  </span>
-                                </div>
-                              ) : null}
-                            </td>
-                            <td style={{ minWidth: '150px' }}>{booking.serviceNeed || booking.topic || '-'}</td>
-                            <td style={{ minWidth: '280px', maxWidth: '460px', lineHeight: '1.65' }}>
-                              {[
-                                ['Business category', booking.businessCategory],
-                                ['Business name', booking.businessName],
-                                ['Goal', booking.businessGoal],
-                                ['Budget', booking.budgetRange],
-                                ['Target start', booking.targetStart],
-                              ].some(([, value]) => Boolean(value)) ? (
-                                <div style={{ display: 'grid', gap: '5px' }}>
-                                  {[
-                                    ['Business category', booking.businessCategory],
-                                    ['Business name', booking.businessName],
-                                    ['Goal', booking.businessGoal],
-                                    ['Budget', booking.budgetRange],
-                                    ['Target start', booking.targetStart],
-                                  ].filter(([, value]) => Boolean(value)).map(([label, value]) => (
-                                    <div key={label}>
-                                      <strong>{label}: </strong>{value}
-                                    </div>
-                                  ))}
-                                </div>
-                              ) : (
-                                booking.notes || 'No additional business details recorded.'
-                              )}
-                            </td>
-                            <td style={{ minWidth: '160px' }}>
-                              <div style={{ display: 'grid', gap: '9px' }}>
-                                {booking.meetLink ? (
-                                  <a
-                                    href={booking.meetLink}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: '#4d78ff', fontWeight: 700, textDecoration: 'none' }}
-                                  >
-                                    Google Meet <ExternalLink size={14} />
-                                  </a>
-                                ) : <span>No Meet link recorded</span>}
-                                {booking.calendarLink && (
-                                  <a
-                                    href={booking.calendarLink}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: '#596278', fontWeight: 700, textDecoration: 'none' }}
-                                  >
-                                    Calendar event <ExternalLink size={14} />
-                                  </a>
+                              </td>
+                              <td style={{ minWidth: '120px', verticalAlign: 'middle' }}>
+                                {isCompleted ? (
+                                  <span className={styles.statusBadgeReplied}>✓ Completed</span>
+                                ) : (
+                                  <span className={styles.statusBadgePending}>⏳ Pending</span>
                                 )}
-                              </div>
-                            </td>
-                          </tr>
-                        ))
+                              </td>
+                              <td className={styles.actionCell} style={{ verticalAlign: 'middle', textAlign: 'center' }}>
+                                <div className={styles.actionGroup} style={{ justifyContent: 'center' }}>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleToggleMeetingStatus(booking)}
+                                    className={`${styles.actionBtnReply} ${
+                                      isCompleted ? styles.actionBtnRepliedActive : ''
+                                    }`}
+                                    title={isCompleted ? 'Click to mark as pending' : 'Click to mark as completed'}
+                                  >
+                                    {isCompleted ? (
+                                      <>
+                                        <RotateCcw size={12} /> Pending
+                                      </>
+                                    ) : (
+                                      <>
+                                        <Check size={13} strokeWidth={2.5} /> Completed
+                                      </>
+                                    )}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleOpenDeleteMeetingModal(booking)}
+                                    className={styles.actionBtnDelete}
+                                    title="Delete meeting from Google Sheets"
+                                  >
+                                    <Trash2 size={15} />
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          );
+                        })
                       )}
                     </tbody>
                   </table>
@@ -1526,19 +1691,19 @@ export default function AdminDashboard({
                       <span>
                         {quickType === 'percent' && Number(quickValue) === 100 ? (
                           <>
-                            <strong style={{ color: '#137333' }}>100% Free Consultation Waiver</strong> — Attendee pays <strong style={{ color: '#137333' }}>₹0</strong> on ₹499 consultation fee.
+                            <strong style={{ color: '#137333' }}>100% Free Consultation Waiver</strong> — Attendee pays <strong style={{ color: '#137333' }}>₹0</strong> on ₹999 consultation fee.
                           </>
                         ) : quickType === 'percent' ? (
                           <>
-                            <strong>{quickValue}% Discount</strong> — Attendee saves <strong style={{ color: '#137333' }}>-₹{Math.min(499, Math.round((499 * Number(quickValue)) / 100))}</strong> (Attendee pays ₹{Math.max(0, 499 - Math.round((499 * Number(quickValue)) / 100))} on ₹499 fee).
+                            <strong>{quickValue}% Discount</strong> — Attendee saves <strong style={{ color: '#137333' }}>-₹{Math.min(999, Math.round((999 * Number(quickValue)) / 100))}</strong> (Attendee pays ₹{Math.max(0, 999 - Math.round((999 * Number(quickValue)) / 100))} on ₹999 fee).
                           </>
-                        ) : Number(quickValue) >= 499 ? (
+                        ) : Number(quickValue) >= 999 ? (
                           <>
-                            <strong style={{ color: '#137333' }}>Flat ₹{quickValue} Off</strong> — Covers entire ₹499 fee, Attendee pays <strong style={{ color: '#137333' }}>₹0</strong>.
+                            <strong style={{ color: '#137333' }}>Flat ₹{quickValue} Off</strong> — Covers entire ₹999 fee, Attendee pays <strong style={{ color: '#137333' }}>₹0</strong>.
                           </>
                         ) : (
                           <>
-                            <strong>Flat ₹{quickValue} Off</strong> — Attendee saves <strong style={{ color: '#137333' }}>-₹{quickValue}</strong> (Attendee pays ₹{Math.max(0, 499 - Number(quickValue))} on ₹499 fee).
+                            <strong>Flat ₹{quickValue} Off</strong> — Attendee saves <strong style={{ color: '#137333' }}>-₹{quickValue}</strong> (Attendee pays ₹{Math.max(0, 999 - Number(quickValue))} on ₹999 fee).
                           </>
                         )}
                       </span>
@@ -2207,6 +2372,48 @@ export default function AdminDashboard({
                 onClick={handleConfirmDeleteCoupon}
               >
                 {deleteCouponModal.isDeleting ? 'Deleting...' : 'Yes, Delete Coupon'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Meeting Confirmation Modal */}
+      {deleteMeetingModal.open && (
+        <div
+          className={styles.modalOverlay}
+          onClick={() => !deleteMeetingModal.isDeleting && setDeleteMeetingModal((prev) => ({ ...prev, open: false }))}
+        >
+          <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+              <div className={styles.modalIconDanger}>
+                <Trash2 size={22} strokeWidth={2.5} />
+              </div>
+              <div>
+                <h3>Delete Meeting?</h3>
+              </div>
+            </div>
+            <div className={styles.modalText}>
+              Are you sure you want to permanently delete the booked meeting with{' '}
+              <strong>"{deleteMeetingModal.name}"</strong> scheduled for{' '}
+              <strong>"{deleteMeetingModal.date}"</strong>? This will remove the record from Google Sheets.
+            </div>
+            <div className={styles.modalActions}>
+              <button
+                type="button"
+                className={styles.modalBtnCancel}
+                disabled={deleteMeetingModal.isDeleting}
+                onClick={() => setDeleteMeetingModal({ open: false, id: '', name: '', date: '', isDeleting: false })}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className={styles.modalBtnConfirm}
+                disabled={deleteMeetingModal.isDeleting}
+                onClick={handleConfirmDeleteMeeting}
+              >
+                {deleteMeetingModal.isDeleting ? 'Deleting...' : 'Yes, Delete Meeting'}
               </button>
             </div>
           </div>

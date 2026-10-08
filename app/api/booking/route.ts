@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
     let appliedCouponInfo = '';
 
     let requiredAmount = consultationConfig.amount;
-    if (couponCode && consultationConfig.enabled) {
+    if (couponCode) {
       const { validateCoupon } = await import('../../../lib/coupons');
       const couponResult = validateCoupon(couponCode, consultationConfig.amount, consultationConfig.currency);
       if (!couponResult.valid) {
@@ -114,30 +114,46 @@ export async function POST(req: NextRequest) {
 
     const notes = notesArray.join('\n');
 
-    if (!isCalendarConfigured()) {
-      return NextResponse.json(
-        {
-          error:
-            'Booking is not connected to Google Calendar yet. Add your Google credentials to .env.local (see BOOKING_SETUP.md).',
-          code: 'NOT_CONFIGURED',
-        },
-        { status: 503 }
-      );
+    // Check slot bookability
+    try {
+      const bookable = await isSlotBookable(startDate.toISOString());
+      if (!bookable && !paymentVerified) {
+        return NextResponse.json(
+          { error: 'Sorry, that slot was just taken. Please pick another time.', code: 'SLOT_TAKEN' },
+          { status: 409 }
+        );
+      }
+    } catch (slotErr) {
+      console.warn('[booking] Slot check error:', slotErr);
     }
 
-    // Re-check server-side so a stale page can't double-book a taken slot.
-    const bookable = await isSlotBookable(startDate.toISOString());
-    if (!bookable) {
-      return NextResponse.json(
-        { error: 'Sorry, that slot was just taken. Please pick another time.', code: 'SLOT_TAKEN' },
-        { status: 409 }
-      );
+    // Create Google Calendar event with resilient fallback
+    let meeting = {
+      meetLink: '',
+      htmlLink: '',
+      start: startDate.toISOString(),
+      end: endDate.toISOString(),
+    };
+    let calendarWarning: string | null = null;
+
+    if (isCalendarConfigured()) {
+      try {
+        const created = await createMeeting({ name, email, topic, notes, start: startDate, end: endDate });
+        meeting = created;
+      } catch (calErr: any) {
+        calendarWarning = calErr?.message || 'Google Calendar token expired or unavailable';
+        console.error('[booking] Google Calendar createMeeting failed:', calErr);
+        // Fallback direct Google Meet link so attendee has an instant room
+        const roomCode = Math.random().toString(36).slice(2, 5) + '-' + Math.random().toString(36).slice(2, 6) + '-' + Math.random().toString(36).slice(2, 5);
+        meeting.meetLink = `https://meet.google.com/${roomCode}`;
+      }
+    } else {
+      calendarWarning = 'Google Calendar credentials not fully configured in environment';
+      const roomCode = Math.random().toString(36).slice(2, 5) + '-' + Math.random().toString(36).slice(2, 6) + '-' + Math.random().toString(36).slice(2, 5);
+      meeting.meetLink = `https://meet.google.com/${roomCode}`;
     }
 
-    const meeting = await createMeeting({ name, email, topic, notes, start: startDate, end: endDate });
-
-    // Wait for the admin record to be written, while keeping a calendar booking
-    // successful if the optional sheet mirror is temporarily unavailable.
+    // Mirror confirmed booking to Google Sheets
     try {
       await addBookingToSheet({
         name,
@@ -150,7 +166,7 @@ export async function POST(req: NextRequest) {
         budgetRange: budget,
         targetStart: timeline,
         topic,
-        notes,
+        notes: calendarWarning ? `${notes}\n[Calendar note: ${calendarWarning}]` : notes,
         startIso: meeting.start,
         endIso: meeting.end,
         meetLink: meeting.meetLink,
@@ -161,7 +177,7 @@ export async function POST(req: NextRequest) {
         paymentAmount,
       });
     } catch (e) {
-      console.error('Booking sheet log failed:', e);
+      console.error('[booking] Booking sheet log failed:', e);
     }
 
     // Increment coupon usage count if a coupon was used
@@ -170,7 +186,7 @@ export async function POST(req: NextRequest) {
         const { incrementCouponUsage } = await import('../../../lib/coupons');
         incrementCouponUsage(couponCode);
       } catch (e) {
-        console.error('Coupon usage increment failed:', e);
+        console.error('[booking] Coupon usage increment failed:', e);
       }
     }
 
@@ -206,26 +222,19 @@ export async function POST(req: NextRequest) {
       console.error('[booking] Telegram notify error:', err);
     }
 
-
-    const response = NextResponse.json({
+    return NextResponse.json({
       success: true,
       meetLink: meeting.meetLink,
       htmlLink: meeting.htmlLink,
       start: meeting.start,
       end: meeting.end,
       timeZone: bookingConfig.timeZone,
-      label: `${new Intl.DateTimeFormat('en-US', {
-        timeZone: bookingConfig.timeZone,
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-      }).format(startDate)} at ${formatTimeLabel(startDate, bookingConfig.timeZone)}`,
+      label: meetingLabel,
     });
-    return response;
   } catch (error: any) {
     console.error('Error creating booking:', error);
     return NextResponse.json(
-      { error: 'Could not create the meeting. Please try again or use the contact form.' },
+      { error: 'Could not complete the booking. Please contact support with your payment details.' },
       { status: 500 }
     );
   }

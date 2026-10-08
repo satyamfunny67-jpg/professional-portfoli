@@ -207,6 +207,7 @@ export async function addVisitorToSheet(visitor: VisitorData) {
 }
 
 export interface BookingRecord {
+  id?: string;
   name: string;
   email: string;
   phone?: string;
@@ -226,6 +227,7 @@ export interface BookingRecord {
   paymentId?: string;
   paymentStatus?: string;
   paymentAmount?: string | number;
+  status?: 'pending' | 'completed' | string;
 }
 
 /** Mirrors a confirmed Google Meet booking into the "Bookings" tab of the sheet. */
@@ -239,9 +241,12 @@ export async function addBookingToSheet(booking: BookingRecord) {
       timeStyle: 'short',
     }).format(new Date(booking.startIso));
 
+    const bookingId = booking.id || `bk_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+
     const payload = {
       sheetName: 'Bookings',
       source: 'portfolio-booking-google-meet',
+      id: bookingId,
       bookedAt: new Date().toISOString(),
       name: booking.name,
       email: booking.email,
@@ -263,6 +268,7 @@ export async function addBookingToSheet(booking: BookingRecord) {
       paymentId: booking.paymentId || '',
       paymentStatus: booking.paymentStatus || '',
       paymentAmount: booking.paymentAmount ? String(booking.paymentAmount) : '',
+      status: booking.status || 'pending',
     };
 
     const response = await fetch(webhookUrl, {
@@ -289,40 +295,145 @@ export async function getBookingsFromSheet() {
     const readUrl = new URL(webhookUrl);
     readUrl.searchParams.set('sheetName', 'Bookings');
 
-    const response = await fetch(readUrl.toString(), { cache: 'no-store' });
+    const response = await fetch(readUrl.toString(), {
+      next: { revalidate: 15, tags: ['sheet-bookings'] },
+    });
     if (!response.ok) {
       throw new Error(`Google Sheets webhook failed: ${response.status}`);
     }
 
     const rows = await response.json();
     if (Array.isArray(rows)) {
-      return rows.map((row: any) => ({
-        bookedAt: row.bookedAt || '',
-        name: row.name || '',
-        email: row.email || '',
-        businessCategory: row.businessCategory || '',
-        businessName: row.businessName || '',
-        serviceNeed: row.serviceNeed || row.topic || '',
-        businessGoal: row.businessGoal || '',
-        budgetRange: row.budgetRange || '',
-        targetStart: row.targetStart || '',
-        topic: row.topic || '',
-        notes: row.notes || '',
-        start: row.start || '',
-        end: row.end || '',
-        localTime: row.localTime || row.start || '',
-        timeZone: row.timeZone || '',
-        meetLink: row.meetLink || '',
-        calendarLink: row.calendarLink || '',
-        paymentId: row.paymentId || '',
-        paymentStatus: row.paymentStatus || '',
-        paymentAmount: row.paymentAmount || '',
-      }));
+      return rows.map((row: any, index: number) => {
+        const email = String(row.email || '').trim().toLowerCase();
+        const start = String(row.start || '').trim();
+        const bookedAt = String(row.bookedAt || '').trim();
+        const fallbackId = `bk_${email.replace(/[^a-z0-9]/g, '_')}_${start || bookedAt || index}`;
+        const id = String(row.id || '').trim() || fallbackId;
+        const status = String(row.status || '').trim().toLowerCase() === 'completed' ? 'completed' : 'pending';
+
+        return {
+          id,
+          bookedAt: row.bookedAt || '',
+          name: row.name || '',
+          email: row.email || '',
+          phone: row.phone || row.mobile || '',
+          businessCategory: row.businessCategory || '',
+          businessName: row.businessName || '',
+          serviceNeed: row.serviceNeed || row.topic || '',
+          businessGoal: row.businessGoal || '',
+          budgetRange: row.budgetRange || '',
+          targetStart: row.targetStart || '',
+          topic: row.topic || '',
+          notes: row.notes || '',
+          start: row.start || '',
+          end: row.end || '',
+          localTime: row.localTime || row.start || '',
+          timeZone: row.timeZone || '',
+          meetLink: row.meetLink || '',
+          calendarLink: row.calendarLink || '',
+          paymentId: row.paymentId || '',
+          paymentStatus: row.paymentStatus || '',
+          paymentAmount: row.paymentAmount || '',
+          status,
+        };
+      });
     }
     return [];
   } catch (error) {
     console.error('Error fetching bookings from Google Sheet:', error);
     return [];
+  }
+}
+
+export async function updateBookingStatusInSheet(
+  id: string,
+  status: 'pending' | 'completed',
+  identifier?: { start?: string; email?: string; bookedAt?: string }
+) {
+  try {
+    const webhookUrl = getGoogleSheetsWebhookUrl();
+    const payload = {
+      action: 'updateBookingStatus',
+      sheetName: 'Bookings',
+      id,
+      status,
+      identifier,
+    };
+
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Google Sheets webhook failed: ${response.status}`);
+    }
+
+    const res = await response.json().catch(() => ({}));
+    return res;
+  } catch (error) {
+    console.error('Error updating booking status in Google Sheet:', error);
+    throw error;
+  }
+}
+
+export async function deleteBookingFromSheet(
+  id: string,
+  identifier?: { start?: string; email?: string; bookedAt?: string }
+) {
+  try {
+    const webhookUrl = getGoogleSheetsWebhookUrl();
+    const payload = {
+      action: 'deleteBooking',
+      sheetName: 'Bookings',
+      id,
+      identifier,
+    };
+
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Google Sheets webhook failed: ${response.status}`);
+    }
+
+    const res = await response.json().catch(() => ({}));
+    return res;
+  } catch (error) {
+    console.error('Error deleting booking from Google Sheet:', error);
+    throw error;
+  }
+}
+
+export async function deleteMultipleBookingsFromSheet(ids: string[]) {
+  try {
+    const webhookUrl = getGoogleSheetsWebhookUrl();
+    const payload = {
+      action: 'deleteBookings',
+      sheetName: 'Bookings',
+      ids,
+    };
+
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Google Sheets webhook failed: ${response.status}`);
+    }
+
+    const res = await response.json().catch(() => ({}));
+    return res;
+  } catch (error) {
+    console.error('Error deleting multiple bookings from Google Sheet:', error);
+    throw error;
   }
 }
 

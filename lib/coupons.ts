@@ -150,7 +150,7 @@ export function ensureCouponsFile(): CouponItem[] {
 
     const raw = fs.readFileSync(COUPONS_FILE, 'utf8');
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
+    if (Array.isArray(parsed) && parsed.length > 0) {
       return parsed.map((item: any) => ({
         id: item.id || generateCouponId(item.code || 'coupon'),
         code: String(item.code || '').trim().toUpperCase(),
@@ -164,6 +164,17 @@ export function ensureCouponsFile(): CouponItem[] {
         createdAt: item.createdAt || new Date().toISOString(),
         updatedAt: item.updatedAt || undefined,
       }));
+    }
+
+    if (Array.isArray(parsed) && parsed.length === 0) {
+      const initialCoupons: CouponItem[] = DEFAULT_SEEDS.map((seed, idx) => ({
+        ...seed,
+        id: `cpn_seed_${idx + 1}_${seed.code.toLowerCase()}`,
+        usedCount: 0,
+        createdAt: new Date().toISOString(),
+      }));
+      fs.writeFileSync(COUPONS_FILE, JSON.stringify(initialCoupons, null, 2), 'utf8');
+      return initialCoupons;
     }
 
     return [];
