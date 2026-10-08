@@ -20,6 +20,11 @@ Representative work & client platforms:
 - Red Brigade Lucknow website: https://redbrigade-lucknow.org/
 - Shishu Vidya Niketan website: https://www.shishuvidyaniketan.in/
 - Paramount Coaching website: https://www.paramountcoaching.co.in/
+- Bean & Brew Artisan Cafe (Light Theme): https://uttamongithb.github.io/coffee-light-theme-landing-page/
+- Bean & Brew Roastery (Dark Theme): https://uttamongithb.github.io/coffee-dark-theme-landing-page-/
+- AURUM Cinematic Dining: https://restaurant-demo-kappa-ten.vercel.app/
+- Kuncha Studio Ethnic Fashion Store: https://kuncha-studio.vercel.app/
+- SamMegh Technologies Agency Redesign: https://sammegh-redesign.vercel.app/
 - Uttam Bhartiya portfolio & mission control: https://www.uttambhartiya.in/
 
 Core capabilities:
