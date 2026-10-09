@@ -47,7 +47,7 @@
   <link rel="preload" as="image" href="/assets/paramount-coaching-website.jpg"
     imagesrcset="/assets/paramount-coaching-website.jpg 1000w" imagesizes="(max-width: 900px) 100vw, 50vw" />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=DM+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
   <style>
     :root {
@@ -2692,441 +2692,636 @@
       }
     }
 
-    /* ==== FULL-BLEED CINEMATIC HERO ==== */
+    /* ==== AAA GAME CYBERPUNK & MARBLE CINEMATIC HERO ==== */
     #home {
       position: relative;
       isolation: isolate;
       overflow: hidden;
+      min-height: 100vh;
       min-height: 100svh;
-      width: 100vw;
-      height: 100vh;
-      height: 100svh;
+      width: 100%;
       padding: 0;
       margin: 0;
-      background: #dff2ff url('/assets/bright-idea-playground-hero-v2.png') center center / cover no-repeat;
+      background: #050811;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     #home::before,
     #home::after {
-      display: none
+      display: none !important;
     }
 
-    .scene-motion,
-    .energy-ribbon,
-    .cinematic-badge,
-    .scene-orbit {
-      display: none !important
-    }
-
-    .dream-landscape {
+    /* Video & Marble Cinematic Background */
+    .cyber-video-backdrop {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      z-index: 0;
-      background: #dff2ff url('/assets/bright-idea-playground-hero-v2.png') center center / cover no-repeat;
+      z-index: 1;
+      pointer-events: none;
+      background: #050811;
     }
 
-    .hero-image {
+    .hero-bg-video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center center;
-      display: block
+      object-position: center 38%;
+      filter: brightness(0.85) contrast(1.18) saturate(1.1);
+      transform: scale(1.02);
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    #home .hero-ui {
-      width: 100%;
-      max-width: none;
-      height: 100svh;
-      min-height: 0;
+    /* Dark Marble Obsidian Shading & Cyber Overlays */
+    .cyber-marble-grade {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 80% at 50% 35%, rgba(5, 8, 17, 0.25) 0%, rgba(5, 8, 17, 0.72) 65%, #050811 100%),
+        linear-gradient(180deg, rgba(5, 8, 17, 0.85) 0%, transparent 20%, transparent 70%, #050811 100%),
+        linear-gradient(90deg, rgba(5, 8, 17, 0.9) 0%, rgba(5, 8, 17, 0.3) 40%, rgba(5, 8, 17, 0.7) 100%);
+      pointer-events: none;
+    }
+
+    .cyber-vignette {
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 160px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+
+    .cyber-grid-scan {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .cyber-grid-scan::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0px, rgba(0, 0, 0, 0.2) 1px, transparent 2px, transparent 4px);
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    /* Top / Corner HUD Telemetry */
+    .cyber-hud-frame {
+      position: absolute;
+      top: 86px;
+      left: clamp(20px, 8vw, 120px);
+      right: clamp(20px, 8vw, 120px);
+      z-index: 8;
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .hud-corner {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 600 10.5px/1 'DM Mono', 'Chakra Petch', monospace;
+      color: rgba(0, 240, 255, 0.85);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+    }
+
+    .hud-bracket {
+      font-size: 18px;
+      color: #00f0ff;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .hud-code {
+      background: rgba(5, 10, 22, 0.75);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 0px !important;
+      padding: 4px 9px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Audio Mute / Unmute Button (No curve corners) */
+    .hud-audio-toggle {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      background: rgba(5, 10, 22, 0.85);
+      border: 1px solid rgba(0, 240, 255, 0.5);
+      border-radius: 0px !important;
+      color: #00f0ff;
+      font: 700 9.5px 'DM Mono', monospace;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+    }
+
+    .hud-audio-toggle:hover {
+      background: #00f0ff;
+      color: #050811;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.7);
+    }
+
+    .audio-bars {
+      display: inline-flex;
       align-items: flex-end;
-      justify-content: flex-start;
-      padding: 0 clamp(20px, 10vw, 180px) clamp(34px, 5vh, 58px);
-      z-index: 5
+      gap: 2px;
+      height: 11px;
+    }
+
+    .audio-bars i {
+      display: inline-block;
+      width: 2px;
+      height: 4px;
+      background: currentColor;
+      border-radius: 0px !important;
+      transition: height 0.2s ease;
+    }
+
+    .hud-audio-toggle.unmuted .audio-bars i:nth-child(1) {
+      animation: audioWave 0.7s infinite alternate ease-in-out;
+    }
+    .hud-audio-toggle.unmuted .audio-bars i:nth-child(2) {
+      animation: audioWave 0.9s 0.15s infinite alternate ease-in-out;
+    }
+    .hud-audio-toggle.unmuted .audio-bars i:nth-child(3) {
+      animation: audioWave 0.6s 0.3s infinite alternate ease-in-out;
+    }
+    .hud-audio-toggle.unmuted .audio-bars i:nth-child(4) {
+      animation: audioWave 0.8s 0.1s infinite alternate ease-in-out;
+    }
+
+    @keyframes audioWave {
+      0% { height: 3px; }
+      100% { height: 11px; }
+    }
+
+    /* Main Hero UI Container */
+    #home .hero-ui {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: clamp(110px, 16vh, 150px) clamp(20px, 8vw, 120px) clamp(70px, 10vh, 100px);
+      box-sizing: border-box;
     }
 
     #home .hero-copy {
       position: relative;
       width: 100%;
-      max-width: none;
-      margin: 0 auto;
-      padding-bottom: 0;
-      display: block;
-      text-align: left
-    }
-
-    .hero-primary,
-    .hero-secondary {
-      min-width: 0
-    }
-
-    .hero-primary {
-      max-width: 820px
-    }
-
-    .hero-secondary {
-      max-width: 620px;
-      margin-top: 22px;
-      border: 0;
-      padding: 0
-    }
-
-    #home .hero-copy .eyebrow {
-      justify-content: flex-start;
-      color: #354365;
-      font-size: 10px;
-      letter-spacing: .16em;
-      margin-bottom: 24px
-    }
-
-    #home .hero-copy .eyebrow i {
-      background: var(--coral);
-      box-shadow: 0 0 0 4px rgba(255, 109, 97, .17)
-    }
-
-    #home .hero-copy h1 {
-      font-family: 'Baloo 2', cursive;
-      font-weight: 800;
-      letter-spacing: -.055em;
-      line-height: .91;
-      font-size: clamp(3.15rem, 7vw, 7.2rem);
-      color: var(--ink);
-      text-shadow: none;
       max-width: 1100px;
-      margin: 0
+      margin: 0;
+      text-align: left;
     }
 
-    #home .hero-copy h1 em {
+    /* Eyebrow / Badges (NO CURVED CORNERS) */
+    .hero-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .cyber-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      background: rgba(5, 10, 22, 0.88);
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      border-radius: 0px !important;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.22), inset 0 0 10px rgba(0, 240, 255, 0.08);
+      font: 700 11px/1.2 'DM Mono', 'Chakra Petch', monospace;
+      letter-spacing: 0.14em;
+      color: #00f0ff;
+      text-transform: uppercase;
+    }
+
+    .cyber-dot {
+      width: 8px;
+      height: 8px;
+      background: #00ff88;
+      border-radius: 0px !important;
+      box-shadow: 0 0 8px #00ff88, 0 0 16px #00ff88;
+      animation: cyberPulse 2s infinite ease-in-out;
+    }
+
+    @keyframes cyberPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .cyber-tag-sep {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .cyber-tag-sub {
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .cyber-fps-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      background: rgba(5, 10, 22, 0.7);
+      border: 1px solid rgba(255, 183, 3, 0.5);
+      border-radius: 0px !important;
+      font: 700 10.5px 'DM Mono', monospace;
+      letter-spacing: 0.12em;
+      color: #ffd166;
+    }
+
+    .fps-lbl {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 9px;
+    }
+
+    /* Epic AAA Heading */
+    .cyber-glitch-title {
+      font-family: 'Baloo 2', 'Chakra Petch', cursive, sans-serif;
       font-weight: 800;
-      color: var(--violet);
-      background: linear-gradient(130deg, #4d78ff 0%, #8960f7 70%, #ff6d61 100%);
+      font-size: clamp(3.2rem, 7.8vw, 7.8rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      color: #ffffff;
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.9), 0 0 25px rgba(0, 240, 255, 0.3);
+      margin: 0 0 24px;
+      max-width: 1050px;
+    }
+
+    .title-line {
+      display: block;
+    }
+
+    .title-line.title-gradient em {
+      font-style: normal;
+      background: linear-gradient(125deg, #00f0ff 0%, #a855f7 45%, #ff0055 80%, #ffb703 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      filter: none
+      filter: drop-shadow(0 0 28px rgba(0, 240, 255, 0.55));
+      position: relative;
     }
 
-    #home .hero-copy h1 em::after {
-      display: none
+    /* Tactical Mission Statement Card (No curves!) */
+    .cyber-mission-panel {
+      max-width: 650px;
+      padding: 16px 20px;
+      background: rgba(5, 10, 22, 0.72);
+      border-left: 3px solid #00f0ff;
+      border-top: 1px solid rgba(0, 240, 255, 0.2);
+      border-right: 1px solid rgba(0, 240, 255, 0.12);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 0px !important;
+      backdrop-filter: blur(12px);
+      margin-bottom: 28px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6);
     }
 
-    #home .hero-copy p {
-      font-size: clamp(.97rem, 1.25vw, 1.08rem);
-      color: #43506a;
-      max-width: 590px;
-      margin: 0 0 22px;
-      line-height: 1.75;
-      text-shadow: none
+    .cyber-mission-panel p {
+      font-size: clamp(15px, 1.28vw, 17.5px);
+      line-height: 1.7;
+      color: #cbd5e1;
+      margin: 0;
+      font-weight: 500;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
     }
 
+    /* Tactical CTA Buttons (Zero Curved Corners) */
     #home .hero-actions {
-      justify-content: flex-start;
-      gap: 13px;
-      flex-wrap: wrap
-    }
-
-    #home .btn.primary {
-      background: var(--ink);
-      color: #fff;
-      box-shadow: 4px 5px 0 var(--coral);
-      min-height: 51px;
-      padding: 0 21px;
-      font-size: 12px;
-      letter-spacing: .02em
-    }
-
-    #home .btn.primary:hover {
-      box-shadow: 3px 3px 0 var(--coral)
-    }
-
-    #home .btn.secondary {
-      color: var(--ink);
-      border-color: var(--ink);
-      background: rgba(255, 253, 250, .88);
-      backdrop-filter: blur(8px);
-      min-height: 51px;
-      font-size: 12px
-    }
-
-    .hero-caption {
-      position: static;
-      z-index: auto;
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 20px;
-      color: rgba(24, 33, 59, .78);
-      font: 9px 'DM Mono', monospace;
-      letter-spacing: .14em;
-      text-align: left;
-      text-shadow: none
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      align-items: center;
     }
 
-    .caption-line {
-      height: 1px;
-      width: 90px;
-      background: rgba(24, 33, 59, .35)
-    }
-
-    .hero-flow-strip {
+    .cyber-btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin-top: 18px;
-      font: 700 11px/1.2 'DM Mono', monospace;
-      letter-spacing: .08em;
-      color: var(--ink);
-      background: rgba(255, 253, 251, .92);
-      border: 1.5px solid var(--ink);
-      border-radius: 100px;
-      padding: 6px 14px;
-      box-shadow: 3px 3px 0 var(--ink);
-      backdrop-filter: blur(8px)
-    }
-
-    .hero-flow-strip i {
-      font-style: normal;
-      color: var(--coral);
-      font-weight: 800
-    }
-
-    @media(max-width:768px) {
-      #home {
-        height: auto;
-        min-height: 100svh;
-        overflow: hidden
-      }
-
-      #home .hero-ui {
-        min-height: 100svh;
-        height: auto;
-        align-items: flex-start;
-        justify-content: flex-end;
-        padding: clamp(74px, 10vh, 90px) 16px clamp(32px, 5vh, 48px);
-        width: 100%;
-        max-width: 100%
-      }
-
-      #home .hero-primary {
-        max-width: 100%;
-        width: 100%
-      }
-
-      #home .hero-secondary {
-        margin-top: 14px;
-        width: 100%
-      }
-
-      #home .hero-copy {
-        width: 100%;
-        max-width: 100%;
-        margin: 0
-      }
-
-      #home .hero-copy .eyebrow {
-        justify-content: flex-start;
-        margin-bottom: 12px;
-        font-size: 10px;
-        letter-spacing: .14em
-      }
-
-      #home .hero-actions {
-        justify-content: flex-start;
-        width: 100%;
-        gap: 12px;
-        margin-top: 2px;
-        display: flex;
-        flex-wrap: wrap
-      }
-
-      #home .hero-copy h1 {
-        font-size: clamp(2.5rem, 10vw, 3.8rem);
-        line-height: 1.04;
-        letter-spacing: -.04em;
-        margin: 0 0 14px;
-        max-width: 100%
-      }
-
-      #home .hero-copy p {
-        max-width: 540px;
-        margin: 0 0 20px;
-        font-size: clamp(14px, 3.9vw, 15.5px);
-        line-height: 1.6;
-        color: #3b4761
-      }
-
-      #home .hero-actions .btn {
-        min-height: 48px;
-        padding: 0 20px;
-        font-size: 13px;
-        font-weight: 700
-      }
-
-      #home .hero-caption {
-        display: none
-      }
-
-      #home .hero-image {
-        object-position: 10% center
-      }
-
-      .hero-flow-strip {
-        font-size: 9.5px;
-        gap: 5px;
-        padding: 5px 10px;
-        margin-top: 14px
-      }
-    }
-
-    @media(max-width:440px) {
-      #home .hero-ui {
-        padding: clamp(68px, 8vh, 80px) 12px clamp(28px, 4vh, 40px)
-      }
-
-      #home .hero-copy h1 {
-        font-size: clamp(2.25rem, 9.8vw, 3.2rem);
-        line-height: 1.05;
-        margin: 0 0 12px
-      }
-
-      #home .hero-copy p {
-        font-size: 14px;
-        line-height: 1.55;
-        margin: 0 0 18px
-      }
-
-      #home .hero-actions {
-        gap: 10px
-      }
-
-      #home .hero-actions .btn {
-        flex: 1 1 calc(50% - 6px);
-        min-width: 130px;
-        min-height: 48px;
-        padding: 0 14px;
-        font-size: 12.5px
-      }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      .dream-landscape {
-        filter: none !important;
-        transition: none
-      }
-    }
-
-
-    /* Hero overlays */
-    #home {
-      display: block;
-    }
-
-    .hero-ui {
-      position: relative;
-      z-index: 10;
-      height: 100vh;
-      display: grid;
-      place-items: center;
-      padding-top: 60px;
-    }
-
-    .hero-copy {
-      max-width: 760px;
-      text-align: center;
-      margin: 0 auto;
-    }
-
-    .hero-copy h1 {
-      font-size: clamp(3.5rem, 7vw, 7.5rem);
-      line-height: .94;
-      margin-bottom: 20px;
-    }
-
-    .hero-copy h1 em {
-      font-style: normal;
-      background: linear-gradient(135deg, #ffb86b, #ff6b4a, #d67cff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 18px rgba(255, 107, 74, .55));
-    }
-
-    .hero-copy p {
-      font-size: clamp(1rem, 2vw, 1.3rem);
-      color: #e8dcc8;
-      margin: 20px auto 30px;
-      max-width: 600px;
-      line-height: 1.6;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 15px;
       justify-content: center;
-      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 28px;
+      border-radius: 0px !important;
+      font: 800 12.5px/1 'DM Mono', 'Chakra Petch', monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+      box-sizing: border-box;
     }
 
-    .social-proof {
-      margin-top: 35px;
+    .cyber-btn-primary {
+      background: #00f0ff;
+      color: #050811;
+      border: 1px solid #00f0ff;
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.4);
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    }
+
+    .cyber-btn-primary:hover {
+      background: #ffffff;
+      color: #050811;
+      transform: translateY(-3px);
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.9), inset 0 0 20px rgba(0, 240, 255, 0.6);
+    }
+
+    .cyber-btn-secondary {
+      background: rgba(5, 10, 22, 0.85);
+      color: #ffd166;
+      border: 1px solid #ffb703;
+      box-shadow: 0 0 18px rgba(255, 183, 3, 0.28);
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      backdrop-filter: blur(10px);
+    }
+
+    .cyber-btn-secondary:hover {
+      background: #ffb703;
+      color: #050811;
+      transform: translateY(-3px);
+      box-shadow: 0 0 35px rgba(255, 183, 3, 0.8);
+    }
+
+    .btn-icon {
+      font-size: 11px;
+      color: currentColor;
+    }
+
+    .btn-arrow {
+      font-size: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .cyber-btn:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Cyber Flow Strip / Pipeline (No curves!) */
+    .cyber-flow-hud {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      background: rgba(5, 10, 22, 0.82);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 0px !important;
+      backdrop-filter: blur(12px);
+      flex-wrap: wrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    .flow-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 0px !important;
+      font: 700 10.5px 'DM Mono', monospace;
+      letter-spacing: 0.1em;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.2s ease;
+    }
+
+    .flow-cell.active,
+    .flow-cell:hover {
+      border-color: #00f0ff;
+      color: #00f0ff;
+      background: rgba(0, 240, 255, 0.12);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+    }
+
+    .cell-idx {
+      color: #ff0055;
+      font-weight: 800;
+    }
+
+    .flow-arrow {
+      color: #ff0055;
+      font-size: 9px;
+    }
+
+    /* Bottom HUD Bar (No curves!) */
+    .cyber-bottom-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 8;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
+      justify-content: space-between;
+      padding: 12px clamp(20px, 8vw, 120px);
+      background: rgba(5, 8, 17, 0.9);
+      border-top: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: 0px !important;
+      font: 600 10px 'DM Mono', monospace;
+      letter-spacing: 0.14em;
+      color: #64748b;
+      backdrop-filter: blur(12px);
     }
 
-    .faces {
+    .bottom-hud-item {
       display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .face {
-      width: 27px;
-      height: 27px;
-      margin-right: -7px;
-      border: 2px solid rgba(231, 231, 255, 0.3);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #ffd6b4 0%, #ffb9c3 100%);
-      font-size: 14px;
+    .hud-indicator.live {
+      width: 6px;
+      height: 6px;
+      background: #00ff88;
+      border-radius: 0px !important;
+      box-shadow: 0 0 8px #00ff88;
     }
 
-    .face:nth-child(2) {
-      background: linear-gradient(135deg, #c8e3ff 0%, #94dbff 100%);
+    .hud-scroll-btn {
+      color: #00f0ff;
+      text-decoration: none;
+      transition: 0.2s ease;
+      font-weight: 700;
     }
 
-    .face:nth-child(3) {
-      background: linear-gradient(135deg, #ffb9c3 0%, #ff7f6a 100%);
+    .hud-scroll-btn:hover {
+      color: #ffffff;
+      text-shadow: 0 0 10px #00f0ff;
     }
 
-    /* ==== UI LAYER ==== */
-    .hero-ui {
-      position: relative;
-      z-index: 10;
-      height: 100%;
-      display: grid;
-      place-items: center;
-      padding-top: 60px;
+    /* Navbar Cyber Glass Adaptation over Hero */
+    .nav:not(.scrolled) {
+      background: rgba(5, 10, 22, 0.82) !important;
+      border: 1px solid rgba(0, 240, 255, 0.32) !important;
+      border-radius: 0px !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 0 15px rgba(0, 240, 255, 0.08) !important;
+      color: #f8fafc !important;
+      backdrop-filter: blur(16px) !important;
     }
 
-    .hero-copy {
-      max-width: 760px;
-      text-align: center;
+    .nav:not(.scrolled) .brand {
+      color: #ffffff !important;
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.5) !important;
     }
 
-    .hero-copy h1 {
-      font-size: clamp(3.5rem, 7vw, 7.5rem);
-      line-height: .94;
+    .nav:not(.scrolled) .brand-mark {
+      border-radius: 0px !important;
+      background: #00f0ff !important;
+      color: #050811 !important;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.8) !important;
     }
 
-    .hero-copy h1 em {
-      font-style: normal;
-      background: linear-gradient(135deg, #ffb86b, #ff6b4a, #d67cff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 18px rgba(255, 107, 74, .55));
+    .nav:not(.scrolled) .nav-links a {
+      color: #cbd5e1 !important;
+    }
+
+    .nav:not(.scrolled) .nav-links a:hover {
+      color: #00f0ff !important;
+      text-shadow: 0 0 8px #00f0ff !important;
+    }
+
+    .nav:not(.scrolled) .nav-cta {
+      border-radius: 0px !important;
+      background: #00f0ff !important;
+      color: #050811 !important;
+      border: 1px solid #00f0ff !important;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.55) !important;
+      font-weight: 800 !important;
+    }
+
+    .nav:not(.scrolled) .menu {
+      color: #00f0ff !important;
+    }
+
+    /* Responsive Rules for Cyber Hero */
+    @media (max-width: 900px) {
+      .cyber-hud-frame {
+        top: 74px;
+      }
+      .cyber-bottom-bar .desktop-only {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #home .hero-ui {
+        padding: clamp(84px, 12vh, 100px) 16px clamp(60px, 8vh, 80px) !important;
+        justify-content: center !important;
+      }
+
+      .cyber-glitch-title {
+        font-size: clamp(2.4rem, 9.2vw, 3.8rem) !important;
+        line-height: 1.02 !important;
+        margin-bottom: 16px !important;
+      }
+
+      .cyber-mission-panel {
+        padding: 12px 16px !important;
+        margin-bottom: 20px !important;
+      }
+
+      .cyber-mission-panel p {
+        font-size: 14.5px !important;
+      }
+
+      #home .hero-actions {
+        gap: 12px !important;
+        margin-bottom: 20px !important;
+      }
+
+      .cyber-btn {
+        min-height: 48px !important;
+        padding: 0 20px !important;
+        font-size: 11.5px !important;
+      }
+
+      .cyber-flow-hud {
+        gap: 5px !important;
+        padding: 5px 10px !important;
+      }
+
+      .flow-cell {
+        font-size: 9.5px !important;
+        padding: 4px 7px !important;
+      }
+
+      .cyber-hud-frame {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #home .hero-ui {
+        padding: 78px 12px 55px !important;
+      }
+
+      .hero-badge-row {
+        gap: 8px !important;
+        margin-bottom: 14px !important;
+      }
+
+      .cyber-tag {
+        font-size: 9.5px !important;
+        padding: 5px 10px !important;
+      }
+
+      .cyber-tag-sub {
+        display: none !important;
+      }
+
+      .cyber-tag-sep {
+        display: none !important;
+      }
+
+      .cyber-fps-tag {
+        font-size: 9px !important;
+        padding: 5px 8px !important;
+      }
+
+      .cyber-glitch-title {
+        font-size: clamp(2.1rem, 9.5vw, 2.85rem) !important;
+        margin-bottom: 12px !important;
+      }
+
+      #home .hero-actions .cyber-btn {
+        flex: 1 1 calc(50% - 6px) !important;
+        min-width: 135px !important;
+        padding: 0 12px !important;
+        font-size: 11px !important;
+      }
+
+      .cyber-bottom-bar {
+        font-size: 8.5px !important;
+        padding: 8px 12px !important;
+      }
     }
   </style>
 
@@ -5557,87 +5752,10 @@
       }
 
       #home {
-        height: 100svh !important;
+        min-height: 100vh !important;
         min-height: 100svh !important;
         overflow: hidden !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-end !important;
         padding: 0 !important;
-      }
-
-      #home .hero-ui {
-        height: 100svh !important;
-        min-height: 100svh !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-end !important;
-        align-items: flex-start !important;
-        padding: clamp(74px, 10vh, 90px) 16px clamp(32px, 5vh, 48px) !important;
-        box-sizing: border-box !important;
-      }
-
-      #home .hero-copy {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        text-align: left !important;
-      }
-
-      #home .hero-caption {
-        display: none !important;
-      }
-
-      #home .hero-copy .eyebrow {
-        margin-bottom: 14px !important;
-        font-size: 11px !important;
-        letter-spacing: .14em !important;
-        font-weight: 700 !important;
-        justify-content: flex-start !important;
-      }
-
-      #home .hero-copy h1 {
-        font-size: clamp(2.4rem, 9.5vw, 3.6rem) !important;
-        line-height: 1.08 !important;
-        letter-spacing: -0.035em !important;
-        margin: 0 0 16px !important;
-        max-width: 100% !important;
-      }
-
-      #home .hero-secondary {
-        margin-top: 4px !important;
-        width: 100% !important;
-      }
-
-      #home .hero-copy p {
-        font-size: clamp(14px, 3.8vw, 15.5px) !important;
-        line-height: 1.6 !important;
-        margin: 0 0 22px !important;
-        max-width: 540px !important;
-        color: #3b4761 !important;
-      }
-
-      #home .hero-actions {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        gap: 12px !important;
-        width: 100% !important;
-        margin-top: 0 !important;
-        position: relative !important;
-        z-index: 15 !important;
-        justify-content: flex-start !important;
-      }
-
-      #home .hero-actions .btn {
-        min-height: 48px !important;
-        padding: 0 22px !important;
-        font-size: 13.5px !important;
-        font-weight: 700 !important;
-        flex: 0 1 auto !important;
-        text-align: center !important;
-        justify-content: center !important;
-        border-radius: 999px !important;
       }
 
       .nav {
@@ -5830,45 +5948,7 @@
         padding: clamp(38px, 6vw, 56px) 0 !important;
       }
 
-      #home .hero-ui {
-        padding: clamp(68px, 8vh, 80px) 14px clamp(26px, 4vh, 38px) !important;
-        justify-content: flex-end !important;
-      }
 
-      #home .hero-copy .eyebrow {
-        margin-bottom: 12px !important;
-        font-size: 10px !important;
-      }
-
-      #home .hero-copy h1 {
-        font-size: clamp(2.15rem, 9.2vw, 2.9rem) !important;
-        line-height: 1.08 !important;
-        letter-spacing: -0.03em !important;
-        margin: 0 0 14px !important;
-      }
-
-      #home .hero-copy p {
-        font-size: 14.5px !important;
-        line-height: 1.58 !important;
-        margin: 0 0 20px !important;
-      }
-
-      #home .hero-actions {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        gap: 10px !important;
-        width: 100% !important;
-      }
-
-      #home .hero-actions .btn {
-        flex: 1 1 calc(50% - 6px) !important;
-        min-width: 135px !important;
-        min-height: 48px !important;
-        padding: 0 14px !important;
-        font-size: 13px !important;
-        font-weight: 700 !important;
-      }
 
       .nav {
         inset: 5px 5px auto !important;
@@ -5924,28 +6004,118 @@
   </nav>
 
   <main>
-    <section class="section" id="home" aria-label="Hero">
-      <div class="dream-landscape" aria-hidden="true"><img class="hero-image"
-          src="/assets/bright-idea-playground-hero-v2.png" alt="" fetchpriority="high" /></div>
+    <section class="section hero-section" id="home" aria-label="Hero">
+      <!-- Background Video & Dark Marble Cinematic Overlays -->
+      <div class="cyber-video-backdrop" aria-hidden="true">
+        <video id="hero-video" class="hero-bg-video" autoplay muted loop playsinline preload="auto">
+          <source src="/videos/hero-bg.mp4" type="video/mp4" />
+        </video>
+        <div class="cyber-marble-grade"></div>
+        <div class="cyber-vignette"></div>
+        <div class="cyber-grid-scan"></div>
+      </div>
 
-      <!-- UI layer stays on top -->
+      <!-- Tactical Top Corner HUD Telemetry -->
+      <div class="cyber-hud-frame">
+        <div class="hud-corner hud-tl">
+          <span class="hud-bracket">┌</span>
+          <span class="hud-code">[ SYS_CORE // V4.9.2 ]</span>
+        </div>
+        <div class="hud-corner hud-tr">
+          <span class="hud-code">[ LOC: 25.1764°N 80.8667°E ]</span>
+          <button id="hero-audio-btn" class="hud-audio-toggle" type="button" aria-label="Toggle Hero Audio">
+            <span class="audio-bars"><i></i><i></i><i></i><i></i></span>
+            <span class="audio-text">SOUND // MUTE</span>
+          </button>
+          <span class="hud-bracket">┐</span>
+        </div>
+      </div>
+
+      <!-- Main Tactical UI Layer -->
       <div class="shell content hero-ui">
         <div class="hero-copy">
+          
+          <!-- Tactical Eyebrow Badges (No curved corners) -->
+          <div class="hero-badge-row">
+            <div class="cyber-tag">
+              <span class="cyber-dot"></span>
+              <span>SYS // MISSION_READY</span>
+              <span class="cyber-tag-sep">|</span>
+              <span class="cyber-tag-sub">WEBSITES · AI AGENTS · NEXT-GEN ARCHITECTURE</span>
+            </div>
+            <div class="cyber-fps-tag">
+              <span class="fps-val">60 FPS</span>
+              <span class="fps-lbl">ULTRA_HD</span>
+            </div>
+          </div>
+
+          <!-- Epic AAA Heading -->
           <div class="hero-primary">
-            <div class="eyebrow"><i></i> WEBSITES · AI AUTOMATION · DIGITAL SOLUTIONS</div>
-            <h1>BUILD SOMETHING <br><em>WORTH BUILDING.</em></h1>
+            <h1 class="cyber-glitch-title">
+              <span class="title-line">BUILD SOMETHING</span>
+              <span class="title-line title-gradient"><em>WORTH BUILDING.</em></span>
+            </h1>
           </div>
+
+          <!-- Secondary Tactical Content -->
           <div class="hero-secondary">
-            <p>You bring the idea. We figure out the problem, design the solution, and turn it into a working product.
-            </p>
+            <div class="cyber-mission-panel">
+              <p>You bring the vision. We engineer the architecture, solve the bottleneck, and turn complex ideas into high-octane production web apps, Android systems, and autonomous AI agents.</p>
+            </div>
+
+            <!-- Tactical Cyberpunk CTA Buttons (Zero Curved Corners) -->
             <div class="hero-actions">
-              <a class="btn primary" href="#work">Explore my work <span class="arrow">→</span></a>
-              <a class="btn secondary" href="#book">Book Consultation <span class="arrow">→</span></a>
+              <a class="cyber-btn cyber-btn-primary" href="#work">
+                <span class="btn-icon">▲</span>
+                <span>EXPLORE MISSIONS // 01—08</span>
+                <span class="btn-arrow">→</span>
+              </a>
+
+              <a class="cyber-btn cyber-btn-secondary" href="#book">
+                <span class="btn-icon">⚡</span>
+                <span>BOOK CONSULTATION</span>
+                <span class="btn-arrow">→</span>
+              </a>
             </div>
-            <div class="hero-flow-strip">
-              <span>CONSULT</span> <i>→</i> <span>PLAN</span> <i>→</i> <span>BUILD</span> <i>→</i> <span>DELIVER</span>
+
+            <!-- Tactical Flow Strip / Pipeline (No Curves) -->
+            <div class="cyber-flow-hud">
+              <div class="flow-cell active">
+                <span class="cell-idx">01</span>
+                <span class="cell-name">CONSULT</span>
+              </div>
+              <span class="flow-arrow">▶</span>
+              <div class="flow-cell">
+                <span class="cell-idx">02</span>
+                <span class="cell-name">ARCHITECT</span>
+              </div>
+              <span class="flow-arrow">▶</span>
+              <div class="flow-cell">
+                <span class="cell-idx">03</span>
+                <span class="cell-name">BUILD</span>
+              </div>
+              <span class="flow-arrow">▶</span>
+              <div class="flow-cell">
+                <span class="cell-idx">04</span>
+                <span class="cell-name">DELIVER</span>
+              </div>
             </div>
+
           </div>
+        </div>
+      </div>
+
+      <!-- Bottom Tactical HUD Ticker / Indicators -->
+      <div class="cyber-bottom-bar">
+        <div class="bottom-hud-item">
+          <span class="hud-indicator live"></span>
+          <span>LIVE CORE // FULL STACK &amp; SYSTEM DESIGN</span>
+        </div>
+        <div class="bottom-hud-item desktop-only">
+          <span>● STACK: MERN · NEXT.JS · REACT NATIVE · POSTGRES · AI AGENTS</span>
+        </div>
+        <div class="bottom-hud-scroll">
+          <a href="#about" class="hud-scroll-btn">[ SCROLL_DOWN // ▼ ]</a>
         </div>
       </div>
     </section>
@@ -7209,6 +7379,49 @@
       });
 
       document.querySelectorAll('.custom-phone-picker').forEach(setupPhonePicker);
+    })();
+  </script>
+  <script>
+    // AAA Cyberpunk Hero Video & Audio Control
+    (function initHeroMedia() {
+      const video = document.getElementById('hero-video');
+      const audioBtn = document.getElementById('hero-audio-btn');
+
+      if (video) {
+        // Ensure muted autoplay
+        video.muted = true;
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(function() {
+            // Autoplay policy fallback: click anywhere to kickstart
+            const startOnInteraction = function() {
+              video.play().catch(function() {});
+              window.removeEventListener('click', startOnInteraction);
+              window.removeEventListener('touchstart', startOnInteraction);
+            };
+            window.addEventListener('click', startOnInteraction, { once: true });
+            window.addEventListener('touchstart', startOnInteraction, { once: true });
+          });
+        }
+      }
+
+      if (audioBtn && video) {
+        audioBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const txt = audioBtn.querySelector('.audio-text');
+          if (video.muted) {
+            video.muted = false;
+            video.volume = 0.85;
+            audioBtn.classList.add('unmuted');
+            if (txt) txt.textContent = 'SOUND // LIVE';
+          } else {
+            video.muted = true;
+            audioBtn.classList.remove('unmuted');
+            if (txt) txt.textContent = 'SOUND // MUTE';
+          }
+        });
+      }
     })();
   </script>
   <script>
