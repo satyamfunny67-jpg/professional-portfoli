@@ -133,7 +133,7 @@ export async function markMultipleContactsRepliedAction(ids: string[], replied: 
 
 export async function getCouponsAction(): Promise<CouponItem[]> {
   verifyAuth();
-  return getCouponsList();
+  return await getCouponsList();
 }
 
 export async function createCouponAction(data: {
@@ -147,8 +147,9 @@ export async function createCouponAction(data: {
 }) {
   verifyAuth();
   try {
-    const result = createCoupon(data);
+    const result = await createCoupon(data);
     if (result.success) {
+      revalidateTag('sheet-coupons');
       revalidatePath('/admin');
       revalidatePath('/api/booking/coupon');
       return { success: true, coupon: result.coupon };
@@ -173,8 +174,9 @@ export async function updateCouponAction(
 ) {
   verifyAuth();
   try {
-    const result = updateCoupon(id, updates);
+    const result = await updateCoupon(id, updates);
     if (result.success) {
+      revalidateTag('sheet-coupons');
       revalidatePath('/admin');
       revalidatePath('/api/booking/coupon');
       return { success: true, coupon: result.coupon };
@@ -188,8 +190,9 @@ export async function updateCouponAction(
 export async function toggleCouponActiveAction(id: string, forceActive?: boolean) {
   verifyAuth();
   try {
-    const result = toggleCouponActive(id, forceActive);
+    const result = await toggleCouponActive(id, forceActive);
     if (result.success) {
+      revalidateTag('sheet-coupons');
       revalidatePath('/admin');
       revalidatePath('/api/booking/coupon');
       return { success: true, coupon: result.coupon };
@@ -203,8 +206,9 @@ export async function toggleCouponActiveAction(id: string, forceActive?: boolean
 export async function deleteCouponAction(id: string) {
   verifyAuth();
   try {
-    const result = deleteCoupon(id);
+    const result = await deleteCoupon(id);
     if (result.success) {
+      revalidateTag('sheet-coupons');
       revalidatePath('/admin');
       revalidatePath('/api/booking/coupon');
       return { success: true };

@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
     let requiredAmount = consultationConfig.amount;
     if (couponCode) {
       const { validateCoupon } = await import('../../../lib/coupons');
-      const couponResult = validateCoupon(couponCode, consultationConfig.amount, consultationConfig.currency);
+      const couponResult = await validateCoupon(couponCode, consultationConfig.amount, consultationConfig.currency);
       if (!couponResult.valid) {
         return NextResponse.json({ error: couponResult.error || 'Invalid coupon code.' }, { status: 400 });
       }
@@ -184,7 +184,7 @@ export async function POST(req: NextRequest) {
     if (couponCode) {
       try {
         const { incrementCouponUsage } = await import('../../../lib/coupons');
-        incrementCouponUsage(couponCode);
+        await incrementCouponUsage(couponCode);
       } catch (e) {
         console.error('[booking] Coupon usage increment failed:', e);
       }

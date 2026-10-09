@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
     const code = String(body.code || '').trim();
 
     const config = getConsultationConfig();
-    const result = validateCoupon(code, config.amount, config.currency);
+    const result = await validateCoupon(code, config.amount, config.currency);
 
     if (!result.valid) {
       return NextResponse.json(

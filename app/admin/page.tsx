@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
-import { getBookingsFromSheet, getContactsFromSheet, getVisitorsFromSheet } from '../../lib/google-sheets';
-import { getCouponsList, CouponItem } from '../../lib/coupons';
+import { getBookingsFromSheet, getContactsFromSheet, getVisitorsFromSheet, getCouponsFromSheet } from '../../lib/google-sheets';
+import { CouponItem } from '../../lib/coupons';
 import AdminDashboard from './AdminDashboard';
 import LoginForm from './LoginForm';
 
@@ -24,19 +24,20 @@ export default async function AdminPage() {
   let error: string | null = null;
 
   try {
-    const [contactsData, visitorsData, bookingsData] = await Promise.all([
+    const [contactsData, visitorsData, bookingsData, couponsData] = await Promise.all([
       getContactsFromSheet(),
       getVisitorsFromSheet(),
       getBookingsFromSheet(),
+      getCouponsFromSheet(),
     ]);
     contacts = contactsData;
     visitors = visitorsData;
     bookings = bookingsData;
-    coupons = getCouponsList();
+    coupons = couponsData;
   } catch (err: any) {
     error = err.message || 'Failed to fetch data';
     try {
-      coupons = getCouponsList();
+      coupons = await getCouponsFromSheet();
     } catch {
       coupons = [];
     }

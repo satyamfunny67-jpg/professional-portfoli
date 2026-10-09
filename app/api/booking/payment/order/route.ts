@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
 
     if (couponCode) {
       const { validateCoupon } = await import('../../../../../lib/coupons');
-      const couponResult = validateCoupon(couponCode, config.amount, config.currency);
+      const couponResult = await validateCoupon(couponCode, config.amount, config.currency);
       if (!couponResult.valid) {
         return NextResponse.json({ error: couponResult.error || 'Invalid coupon code.' }, { status: 400 });
       }

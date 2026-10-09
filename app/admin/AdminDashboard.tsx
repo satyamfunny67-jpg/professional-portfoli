@@ -1717,7 +1717,6 @@ export default function AdminDashboard({
                       onClick={() => {
                         setQuickType('percent');
                         setQuickValue('100');
-                        setQuickCode('FREE100');
                         setQuickDesc('100% Free Consultation Waiver');
                       }}
                     >
@@ -1729,7 +1728,6 @@ export default function AdminDashboard({
                       onClick={() => {
                         setQuickType('percent');
                         setQuickValue('50');
-                        setQuickCode('SAVE50');
                         setQuickDesc('50% Off Consultation Fee');
                       }}
                     >
@@ -1741,7 +1739,6 @@ export default function AdminDashboard({
                       onClick={() => {
                         setQuickType('flat');
                         setQuickValue('250');
-                        setQuickCode('FLAT250');
                         setQuickDesc('₹250 Flat Discount');
                       }}
                     >
@@ -1753,7 +1750,6 @@ export default function AdminDashboard({
                       onClick={() => {
                         setQuickType('flat');
                         setQuickValue('500');
-                        setQuickCode('FLAT500');
                         setQuickDesc('₹500 Flat Discount');
                       }}
                     >
@@ -1815,7 +1811,7 @@ export default function AdminDashboard({
                     <input
                       type="text"
                       className={styles.formControl}
-                      placeholder="e.g. SUMMER50, UTTAM100"
+                      placeholder="e.g. SUMMER50, FESTIVE100"
                       value={quickCode}
                       onChange={(e) => setQuickCode(e.target.value.replace(/\s+/g, '').toUpperCase())}
                       required
