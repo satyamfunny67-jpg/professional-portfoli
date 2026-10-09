@@ -1,11 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { validateCoupon } from '../../../../lib/coupons';
 import { getConsultationConfig } from '../../../../lib/razorpay';
+import { checkRateLimit, getClientIp } from '../../../../lib/rate-limiter';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   try {
+    const ip = getClientIp(req);
+    // Rate limit: Max 10 coupon validation attempts per 10 minutes per IP
+    const limit = checkRateLimit(`coupon:${ip}`, 10, 10 * 60_000);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        {
+          valid: false,
+          error: `Too many coupon attempts. Please try again in ${limit.resetSeconds} seconds.`,
+        },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json();
     const code = String(body.code || '').trim();
 

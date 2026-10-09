@@ -26,14 +26,14 @@ import {
   syncCouponsWithSheet,
   CouponItem,
 } from '../../lib/coupons';
-
+import { getAdminAuthToken, verifyAuth } from '../../lib/admin-auth';
 
 export async function login(formData: FormData) {
   const email = formData.get('email');
   const password = formData.get('password');
 
   if (email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD) {
-    cookies().set('admin_auth', 'authenticated', {
+    cookies().set('admin_auth', getAdminAuthToken(), {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
@@ -42,19 +42,14 @@ export async function login(formData: FormData) {
     });
     return { success: true };
   } else {
+    // 600ms artificial delay to mitigate brute-force and timing attacks
+    await new Promise(resolve => setTimeout(resolve, 600));
     return { error: 'Invalid credentials' };
   }
 }
 
 export async function logout() {
   cookies().delete('admin_auth');
-}
-
-function verifyAuth() {
-  const isAuth = cookies().get('admin_auth')?.value === 'authenticated';
-  if (!isAuth) {
-    throw new Error('Unauthorized');
-  }
 }
 
 export async function refreshContactsData() {

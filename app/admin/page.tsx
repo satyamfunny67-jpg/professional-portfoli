@@ -1,6 +1,6 @@
-import { cookies } from 'next/headers';
 import { getBookingsFromSheet, getContactsFromSheet, getVisitorsFromSheet, getCouponsFromSheet } from '../../lib/google-sheets';
 import { CouponItem } from '../../lib/coupons';
+import { checkAdminAuth } from '../../lib/admin-auth';
 import AdminDashboard from './AdminDashboard';
 import LoginForm from './LoginForm';
 
@@ -10,8 +10,7 @@ export const metadata = {
 };
 
 export default async function AdminPage() {
-  const cookieStore = cookies();
-  const isAuthenticated = cookieStore.get('admin_auth')?.value === 'authenticated';
+  const isAuthenticated = checkAdminAuth();
 
   if (!isAuthenticated) {
     return <LoginForm />;

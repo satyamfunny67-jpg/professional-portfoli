@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { addVisitorToSheet, VisitorData } from '../../../lib/google-sheets';
+import { checkRateLimit } from '../../../lib/rate-limiter';
 
 // Parse user-agent string to extract browser, OS, and device type
 function parseUserAgent(ua: string): { browser: string; os: string; device: string } {
@@ -67,6 +68,12 @@ export async function POST(req: Request) {
     const forwarded = req.headers.get('x-forwarded-for');
     const realIp = req.headers.get('x-real-ip');
     const ip = forwarded?.split(',')[0]?.trim() || realIp || 'unknown';
+
+    // Rate limit: Max 20 tracking events per 5 minutes per IP
+    const limit = checkRateLimit(`track:${ip}`, 20, 5 * 60_000);
+    if (!limit.allowed) {
+      return NextResponse.json({ success: true, limited: true });
+    }
 
     // Extract User-Agent
     const userAgent = req.headers.get('user-agent') || '';
