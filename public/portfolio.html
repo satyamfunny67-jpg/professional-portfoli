@@ -1973,12 +1973,60 @@
       }
 
       .process-line {
-        grid-template-columns: 1fr 1fr;
-        row-gap: 45px
+        width: 100% !important;
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+        margin-top: 36px !important;
+        position: relative !important;
       }
 
       .process-line:before {
-        display: none
+        display: none !important;
+      }
+
+      .step {
+        width: 100% !important;
+        position: relative !important;
+        padding-left: 82px !important;
+        min-height: 64px !important;
+      }
+
+      .step-num {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 60px !important;
+        height: 60px !important;
+        font-size: 19px !important;
+      }
+
+      .step .scene-label {
+        margin-top: 2px !important;
+        margin-bottom: 4px !important;
+      }
+
+      .step h3 {
+        min-height: auto !important;
+        margin: 0 0 6px !important;
+        font-size: 21px !important;
+      }
+
+      .step p {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      .step:not(:last-child)::before {
+        content: '' !important;
+        position: absolute !important;
+        left: 30px !important;
+        top: 60px !important;
+        width: 2px !important;
+        height: calc(100% - 60px + 28px) !important;
+        background: var(--ink) !important;
+        z-index: 0 !important;
+        display: block !important;
+        pointer-events: none !important;
       }
 
       .section-head {
