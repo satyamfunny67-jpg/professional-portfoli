@@ -1850,19 +1850,19 @@ export default function AdminDashboard({
                       <span>
                         {quickType === 'percent' && Number(quickValue) === 100 ? (
                           <>
-                            <strong style={{ color: '#137333' }}>100% Free Consultation Waiver</strong> — Attendee pays <strong style={{ color: '#137333' }}>₹0</strong> on ₹999 consultation fee.
+                            <strong style={{ color: '#137333' }}>100% Free Consultation Waiver</strong> — Attendee pays <strong style={{ color: '#137333' }}>₹0</strong> on ₹2999 consultation fee.
                           </>
                         ) : quickType === 'percent' ? (
                           <>
-                            <strong>{quickValue}% Discount</strong> — Attendee saves <strong style={{ color: '#137333' }}>-₹{Math.min(999, Math.round((999 * Number(quickValue)) / 100))}</strong> (Attendee pays ₹{Math.max(0, 999 - Math.round((999 * Number(quickValue)) / 100))} on ₹999 fee).
+                            <strong>{quickValue}% Discount</strong> — Attendee saves <strong style={{ color: '#137333' }}>-₹{Math.min(2999, Math.round((2999 * Number(quickValue)) / 100))}</strong> (Attendee pays ₹{Math.max(0, 2999 - Math.round((2999 * Number(quickValue)) / 100))} on ₹2999 fee).
                           </>
-                        ) : Number(quickValue) >= 999 ? (
+                        ) : Number(quickValue) >= 2999 ? (
                           <>
-                            <strong style={{ color: '#137333' }}>Flat ₹{quickValue} Off</strong> — Covers entire ₹999 fee, Attendee pays <strong style={{ color: '#137333' }}>₹0</strong>.
+                            <strong style={{ color: '#137333' }}>Flat ₹{quickValue} Off</strong> — Covers entire ₹2999 fee, Attendee pays <strong style={{ color: '#137333' }}>₹0</strong>.
                           </>
                         ) : (
                           <>
-                            <strong>Flat ₹{quickValue} Off</strong> — Attendee saves <strong style={{ color: '#137333' }}>-₹{quickValue}</strong> (Attendee pays ₹{Math.max(0, 999 - Number(quickValue))} on ₹999 fee).
+                            <strong>Flat ₹{quickValue} Off</strong> — Attendee saves <strong style={{ color: '#137333' }}>-₹{quickValue}</strong> (Attendee pays ₹{Math.max(0, 2999 - Number(quickValue))} on ₹2999 fee).
                           </>
                         )}
                       </span>
