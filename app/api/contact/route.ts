@@ -66,6 +66,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true });
   } catch (error: any) {
     console.error(`[contact] Request failed after ${Date.now() - startedAt}ms`, error);
-    return NextResponse.json({ error: error.message || 'Failed to send message' }, { status: 500 });
+    return NextResponse.json({ error: 'We could not send your message right now. Please try again or reach out via email.' }, { status: 500 });
   }
 }

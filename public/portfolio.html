@@ -7328,19 +7328,22 @@
 
   <script>
     const nav = document.getElementById('nav');
-    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30));
-    document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && nav.classList.contains('open')) {
-        nav.classList.remove('open');
-      }
-    });
+    if (nav) {
+      addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30));
+      document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('open')) {
+          nav.classList.remove('open');
+        }
+      });
+    }
 
     const contactForm = document.getElementById('contact-form');
     const contactSentMessage = document.getElementById('sent-msg');
     let contactMessageTimer;
 
-    contactForm.addEventListener('submit', async e => {
+    if (contactForm && contactSentMessage) {
+      contactForm.addEventListener('submit', async e => {
       e.preventDefault();
       const form = e.currentTarget;
       const btn = form.querySelector('button[type="submit"]');
@@ -7394,6 +7397,7 @@
         }, 5000);
       }
     });
+  }
 
   </script>
 
@@ -7427,6 +7431,7 @@
       const modalChangeSlotBtn = document.getElementById('modal-change-slot-btn');
       const modalChosenBadge = document.getElementById('modal-chosen-badge');
       const modalChosenDatetime = document.getElementById('modal-chosen-datetime');
+      const modalChosenMeta = document.getElementById('modal-chosen-meta');
       const bookLaunchBtn = document.getElementById('book-launch-btn');
 
       // Step 3 Post-Payment Elements
