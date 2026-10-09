@@ -3058,20 +3058,16 @@
       }
 
       .hero-bg-img {
-        object-position: 68% center !important;
-      }
-
-      .cyber-image-backdrop::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.75) 60%, rgba(0, 0, 0, 0.92) 100%);
-        pointer-events: none;
+        object-position: 72% top !important;
       }
 
       #home .hero-ui {
-        padding: clamp(66px, 9vh, 80px) 14px clamp(34px, 4.5vh, 42px) !important;
-        justify-content: center !important;
+        padding: clamp(65px, 8vh, 75px) 14px 44px !important;
+        justify-content: flex-end !important;
+      }
+
+      .hero-badge-row {
+        margin-bottom: 8px !important;
       }
 
       .cyber-glitch-title {
@@ -3082,7 +3078,7 @@
 
       .cyber-mission-panel {
         padding: 10px 14px !important;
-        margin-bottom: 14px !important;
+        margin-bottom: 12px !important;
       }
 
       .cyber-mission-panel p {
@@ -3092,7 +3088,7 @@
 
       #home .hero-actions {
         gap: 10px !important;
-        margin-bottom: 14px !important;
+        margin-bottom: 12px !important;
       }
 
       .cyber-btn {
@@ -3114,7 +3110,8 @@
 
     @media (max-width: 480px) {
       #home .hero-ui {
-        padding: 60px 12px 34px !important;
+        padding: 60px 12px 38px !important;
+        justify-content: flex-end !important;
       }
 
       .hero-badge-row {
@@ -3127,20 +3124,31 @@
       }
 
       .cyber-glitch-title {
-        font-size: clamp(1.95rem, 8.5vw, 2.5rem) !important;
+        font-size: clamp(1.75rem, 7.8vw, 2.3rem) !important;
         margin-bottom: 8px !important;
       }
 
-      #home .hero-actions .cyber-btn {
-        flex: 1 1 calc(50% - 5px) !important;
-        min-width: 125px !important;
-        padding: 0 10px !important;
-        font-size: 10px !important;
+      .cyber-mission-panel {
+        padding: 8px 12px !important;
+        margin-bottom: 10px !important;
       }
 
-      .cyber-bottom-bar {
-        font-size: 8px !important;
-        padding: 5px 10px !important;
+      .cyber-mission-panel p {
+        font-size: 12.5px !important;
+        line-height: 1.5 !important;
+      }
+
+      #home .hero-actions {
+        margin-bottom: 10px !important;
+        gap: 8px !important;
+      }
+
+      #home .hero-actions .cyber-btn {
+        flex: 1 1 calc(50% - 4px) !important;
+        min-width: 120px !important;
+        padding: 0 10px !important;
+        font-size: 10px !important;
+        min-height: 40px !important;
       }
     }
   </style>
