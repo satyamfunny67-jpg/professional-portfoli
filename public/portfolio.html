@@ -2765,6 +2765,37 @@
       text-align: left;
     }
 
+    /* Eyebrow Badge - Clean & Sharp (NO CURVED CORNERS) */
+    .hero-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .cyber-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      background: rgba(10, 10, 14, 0.88);
+      border: 1px solid #ff1e42;
+      border-radius: 0px !important;
+      backdrop-filter: blur(10px);
+      font: 700 11px/1.2 'DM Mono', monospace;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .cyber-dot {
+      width: 7px;
+      height: 7px;
+      background: #ff1e42;
+      border-radius: 0px !important;
+    }
+
     /* Clean, Bold, Professional Heading (NO GLOWING TEXT) */
     .cyber-glitch-title {
       font-family: 'Baloo 2', 'Plus Jakarta Sans', sans-serif;
@@ -3084,6 +3115,15 @@
     @media (max-width: 480px) {
       #home .hero-ui {
         padding: 60px 12px 34px !important;
+      }
+
+      .hero-badge-row {
+        margin-bottom: 8px !important;
+      }
+
+      .cyber-tag {
+        font-size: 9.5px !important;
+        padding: 4px 9px !important;
       }
 
       .cyber-glitch-title {
@@ -5793,6 +5833,14 @@
       <!-- Main Professional UI Layer -->
       <div class="shell content hero-ui">
         <div class="hero-copy">
+
+          <!-- Eyebrow Badge (No curved corners) -->
+          <div class="hero-badge-row">
+            <div class="cyber-tag">
+              <span class="cyber-dot"></span>
+              <span>WEBSITES · APPS · AI AGENTS</span>
+            </div>
+          </div>
 
           <!-- Professional Heading (Solid, No Glow) -->
           <div class="hero-primary">
