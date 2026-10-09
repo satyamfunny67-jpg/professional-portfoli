@@ -203,7 +203,7 @@
       justify-content: space-between;
       padding: 12px 15px 12px 18px;
       border: 1px solid transparent;
-      border-radius: 20px;
+      border-radius: 0px !important;
       transition: .3s;
     }
 
@@ -212,6 +212,7 @@
       border-color: rgba(24, 33, 59, .1);
       box-shadow: 0 12px 40px rgba(24, 33, 59, .11);
       backdrop-filter: blur(14px);
+      border-radius: 0px !important;
     }
 
     .brand {
@@ -224,13 +225,13 @@
     .brand-mark {
       width: 29px;
       height: 29px;
-      border-radius: 10px 10px 10px 3px;
+      border-radius: 0px !important;
       background: var(--coral);
       display: grid;
       place-items: center;
       color: #fff;
       font: 800 17px 'Baloo 2';
-      transform: rotate(-8deg);
+      transform: none;
     }
 
     .nav-links {
@@ -252,7 +253,7 @@
       bottom: -6px;
       width: 0;
       height: 3px;
-      border-radius: 9px;
+      border-radius: 0px !important;
       background: var(--coral);
       transition: .2s;
     }
@@ -265,7 +266,7 @@
       background: var(--ink);
       color: #fff;
       padding: 11px 15px;
-      border-radius: 12px;
+      border-radius: 0px !important;
     }
 
     .menu {
@@ -2741,105 +2742,6 @@
       filter: none;
     }
 
-    /* Top Corner Metadata (Clean & Professional) */
-    .cyber-hud-frame {
-      position: absolute;
-      top: clamp(60px, 8vh, 80px);
-      left: clamp(16px, 6vw, 100px);
-      right: clamp(16px, 6vw, 100px);
-      z-index: 8;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-    }
-
-    .hud-corner {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font: 700 10.5px/1 'DM Mono', monospace;
-      color: #ff1e42;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .hud-bracket {
-      font-size: 16px;
-      color: #ff1e42;
-      font-weight: 800;
-      line-height: 1;
-    }
-
-    .hud-code {
-      background: rgba(10, 10, 14, 0.85);
-      border: 1px solid rgba(255, 30, 66, 0.6);
-      border-radius: 0px !important;
-      padding: 4px 8px;
-      backdrop-filter: blur(8px);
-      color: #ffffff;
-    }
-
-    /* Audio Toggle Button (Clean Red Accent) */
-    .hud-audio-toggle {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      background: rgba(10, 10, 14, 0.88);
-      border: 1px solid #ff1e42;
-      border-radius: 0px !important;
-      color: #ffffff;
-      font: 700 9.5px 'DM Mono', monospace;
-      letter-spacing: 0.12em;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .hud-audio-toggle:hover {
-      background: #ff1e42;
-      color: #ffffff;
-    }
-
-    .audio-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 10px;
-    }
-
-    .audio-bars i {
-      display: inline-block;
-      width: 2px;
-      height: 4px;
-      background: #ff1e42;
-      border-radius: 0px !important;
-      transition: height 0.2s ease;
-    }
-
-    .hud-audio-toggle:hover .audio-bars i {
-      background: #ffffff;
-    }
-
-    .hud-audio-toggle.unmuted .audio-bars i:nth-child(1) {
-      animation: audioWave 0.7s infinite alternate ease-in-out;
-    }
-    .hud-audio-toggle.unmuted .audio-bars i:nth-child(2) {
-      animation: audioWave 0.9s 0.15s infinite alternate ease-in-out;
-    }
-    .hud-audio-toggle.unmuted .audio-bars i:nth-child(3) {
-      animation: audioWave 0.6s 0.3s infinite alternate ease-in-out;
-    }
-    .hud-audio-toggle.unmuted .audio-bars i:nth-child(4) {
-      animation: audioWave 0.8s 0.1s infinite alternate ease-in-out;
-    }
-
-    @keyframes audioWave {
-      0% { height: 3px; }
-      100% { height: 10px; }
-    }
-
     /* Main Hero UI Container (Strict 100vh fitted) */
     #home .hero-ui {
       position: relative;
@@ -2852,7 +2754,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      padding: clamp(68px, 10vh, 90px) clamp(20px, 8vw, 120px) clamp(40px, 6vh, 55px);
+      padding: clamp(75px, 11vh, 95px) clamp(20px, 8vw, 120px) clamp(44px, 6vh, 55px);
       box-sizing: border-box;
     }
 
@@ -2870,7 +2772,7 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .cyber-tag {
@@ -2926,13 +2828,13 @@
     .cyber-glitch-title {
       font-family: 'Baloo 2', 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: clamp(2.8rem, 6.2vw, 6.4rem);
-      line-height: 0.95;
-      letter-spacing: -0.04em;
+      font-size: clamp(2.2rem, 4.6vw, 4.4rem);
+      line-height: 1.0;
+      letter-spacing: -0.035em;
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-      margin: 0 0 16px;
-      max-width: 1000px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      margin: 0 0 14px;
+      max-width: 900px;
     }
 
     .title-line {
@@ -2941,17 +2843,17 @@
 
     .title-line.title-gradient em {
       font-style: normal;
-      color: #ff1e42;
+      color: #ff2a55;
       background: none;
       -webkit-text-fill-color: initial;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
       filter: none;
     }
 
     /* Professional Mission Card (No curves, clean solid borders) */
     .cyber-mission-panel {
-      max-width: 620px;
-      padding: 13px 18px;
+      max-width: 600px;
+      padding: 12px 18px;
       background: rgba(10, 10, 14, 0.85);
       border-left: 3.5px solid #ff1e42;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -2959,12 +2861,12 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 0px !important;
       backdrop-filter: blur(12px);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .cyber-mission-panel p {
-      font-size: clamp(14.5px, 1.2vw, 16.5px);
-      line-height: 1.65;
+      font-size: clamp(14px, 1.15vw, 16px);
+      line-height: 1.6;
       color: #e2e8f0;
       margin: 0;
       font-weight: 500;
@@ -2976,7 +2878,7 @@
       display: flex;
       gap: 13px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       align-items: center;
     }
 
@@ -2986,8 +2888,8 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
-      min-height: 48px;
-      padding: 0 25px;
+      min-height: 46px;
+      padding: 0 24px;
       border-radius: 0px !important;
       font: 800 12px/1 'DM Mono', sans-serif;
       letter-spacing: 0.1em;
@@ -3045,7 +2947,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       background: rgba(10, 10, 14, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 0px !important;
@@ -3084,48 +2986,52 @@
       font-size: 9px;
     }
 
-    /* Bottom HUD Bar (Clean & Sharp) */
-    .cyber-bottom-bar {
+    /* Bottom Rotating Marquee Ticker Strip (Clean Red AAA Theme) */
+    .cyber-ticker {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 8;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px clamp(20px, 8vw, 120px);
-      background: rgba(10, 10, 14, 0.9);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      background: rgba(10, 10, 14, 0.92);
+      border-top: 1px solid rgba(255, 30, 66, 0.35);
       border-radius: 0px !important;
-      font: 600 10px 'DM Mono', monospace;
-      letter-spacing: 0.12em;
-      color: #94a3b8;
       backdrop-filter: blur(10px);
+      pointer-events: none;
+      box-sizing: border-box;
     }
 
-    .bottom-hud-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .cyber-ticker-track {
+      display: inline-block;
+      animation: heroTickerLoop 28s linear infinite;
+      font: 700 11px/1 'DM Mono', monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e2e8f0;
     }
 
-    .hud-indicator.live {
-      width: 6px;
-      height: 6px;
-      background: #ff1e42;
-      border-radius: 0px !important;
+    .cyber-ticker-track span {
+      display: inline-block;
     }
 
-    .hud-scroll-btn {
+    .cyber-ticker-track i {
+      font-style: normal;
+      margin: 0 16px;
       color: #ff1e42;
-      text-decoration: none;
-      transition: 0.2s ease;
-      font-weight: 700;
+      font-size: 9px;
+      vertical-align: middle;
     }
 
-    .hud-scroll-btn:hover {
-      color: #ffffff;
+    @keyframes heroTickerLoop {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
     }
 
     /* Navbar Red Glass over Hero */
@@ -3169,15 +3075,6 @@
     }
 
     /* Responsive Rules for Professional Hero (Strict 100vh) */
-    @media (max-width: 900px) {
-      .cyber-hud-frame {
-        top: 65px;
-      }
-      .cyber-bottom-bar .desktop-only {
-        display: none !important;
-      }
-    }
-
     @media (max-width: 768px) {
       #home {
         height: 100vh !important;
@@ -3189,34 +3086,34 @@
       }
 
       #home .hero-ui {
-        padding: clamp(64px, 8.5vh, 80px) 16px clamp(38px, 5.5vh, 48px) !important;
+        padding: clamp(66px, 9vh, 80px) 14px clamp(34px, 4.5vh, 42px) !important;
         justify-content: center !important;
       }
 
       .cyber-glitch-title {
-        font-size: clamp(2.2rem, 8.2vw, 3.2rem) !important;
-        line-height: 1.02 !important;
-        margin-bottom: 12px !important;
+        font-size: clamp(1.85rem, 7.2vw, 2.6rem) !important;
+        line-height: 1.05 !important;
+        margin-bottom: 10px !important;
       }
 
       .cyber-mission-panel {
         padding: 10px 14px !important;
-        margin-bottom: 15px !important;
+        margin-bottom: 14px !important;
       }
 
       .cyber-mission-panel p {
-        font-size: 13.5px !important;
+        font-size: 13px !important;
         line-height: 1.55 !important;
       }
 
       #home .hero-actions {
         gap: 10px !important;
-        margin-bottom: 15px !important;
+        margin-bottom: 14px !important;
       }
 
       .cyber-btn {
-        min-height: 44px !important;
-        padding: 0 18px !important;
+        min-height: 42px !important;
+        padding: 0 16px !important;
         font-size: 11px !important;
       }
 
@@ -3228,10 +3125,6 @@
       .flow-cell {
         font-size: 9px !important;
         padding: 3px 6px !important;
-      }
-
-      .cyber-hud-frame {
-        display: none !important;
       }
     }
 
@@ -5718,7 +5611,7 @@
       .nav {
         inset: 8px 8px auto !important;
         padding: 10px 14px !important;
-        border-radius: 14px !important;
+        border-radius: 0px !important;
         width: auto !important;
       }
 
@@ -5910,7 +5803,7 @@
       .nav {
         inset: 5px 5px auto !important;
         padding: 8px 11px !important;
-        border-radius: 12px !important;
+        border-radius: 0px !important;
       }
 
       .brand {
@@ -5969,21 +5862,6 @@
         </video>
       </div>
 
-      <!-- Top Corner Status Bar (Clean & Sharp) -->
-      <div class="cyber-hud-frame">
-        <div class="hud-corner hud-tl">
-          <span class="hud-bracket">┌</span>
-          <span class="hud-code">[ SYSTEM ACTIVE // V4.9 ]</span>
-        </div>
-        <div class="hud-corner hud-tr">
-          <span class="hud-code">[ CHITRAKOOT // WORLDWIDE ]</span>
-          <button id="hero-audio-btn" class="hud-audio-toggle" type="button" aria-label="Toggle Hero Audio">
-            <span class="audio-bars"><i></i><i></i><i></i><i></i></span>
-            <span class="audio-text">SOUND: MUTE</span>
-          </button>
-          <span class="hud-bracket">┐</span>
-        </div>
-      </div>
 
       <!-- Main Professional UI Layer -->
       <div class="shell content hero-ui">
@@ -6057,17 +5935,10 @@
         </div>
       </div>
 
-      <!-- Bottom Status Bar -->
-      <div class="cyber-bottom-bar">
-        <div class="bottom-hud-item">
-          <span class="hud-indicator live"></span>
-          <span>PRODUCTION-READY SYSTEMS // NEXT.JS · REACT · NODE.JS · AI</span>
-        </div>
-        <div class="bottom-hud-item desktop-only">
-          <span>AVAILABLE FOR NEW CLIENTS &amp; CONTRACTS</span>
-        </div>
-        <div class="bottom-hud-scroll">
-          <a href="#about" class="hud-scroll-btn">[ SCROLL DOWN // ▼ ]</a>
+      <!-- Bottom Rotating Marquee Ticker Strip (Clean Red AAA Theme) -->
+      <div class="cyber-ticker" aria-hidden="true">
+        <div class="cyber-ticker-track">
+          <span>NEXT.JS 14</span><i>✦</i><span>REACT NATIVE</span><i>✦</i><span>FULL-STACK ARCHITECTURE</span><i>✦</i><span>NODE.JS &amp; TYPESCRIPT</span><i>✦</i><span>AI AGENTS &amp; LLMS</span><i>✦</i><span>SYSTEM DESIGN</span><i>✦</i><span>POSTGRESQL &amp; MONGODB</span><i>✦</i><span>FAST &amp; SCALABLE BACKENDS</span><i>✦</i><span>ANDROID DEVELOPMENT</span><i>✦</i><span>REST APIS &amp; GRAPHQL</span><i>✦</i><span>NEXT.JS 14</span><i>✦</i><span>REACT NATIVE</span><i>✦</i><span>FULL-STACK ARCHITECTURE</span><i>✦</i><span>NODE.JS &amp; TYPESCRIPT</span><i>✦</i><span>AI AGENTS &amp; LLMS</span><i>✦</i><span>SYSTEM DESIGN</span><i>✦</i><span>POSTGRESQL &amp; MONGODB</span><i>✦</i><span>FAST &amp; SCALABLE BACKENDS</span><i>✦</i><span>ANDROID DEVELOPMENT</span><i>✦</i><span>REST APIS &amp; GRAPHQL</span><i>✦</i>
         </div>
       </div>
     </section>
