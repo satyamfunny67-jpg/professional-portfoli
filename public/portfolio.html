@@ -3742,31 +3742,32 @@
       align-items: stretch;
     }
 
-    /* Common Card Styling — Neo-Brutalist (matches .power, .project, .proof-stat) */
+    /* Common Card Styling — Clean Neo-Brutalist White Theme */
     .book-panel {
       border: 2px solid var(--ink);
       border-radius: 24px;
-      box-shadow: 7px 8px 0 var(--ink);
+      box-shadow: 6px 7px 0 var(--ink);
       padding: clamp(24px, 3vw, 32px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       width: 100%;
       min-width: 0;
-      transition: transform .3s, box-shadow .3s;
+      background: #ffffff;
+      transition: transform .3s ease, box-shadow .3s ease;
     }
 
     .book-panel:nth-child(1) {
-      background: #fff4ea;
+      background: #ffffff;
     }
 
     .book-panel:nth-child(2) {
-      background: #eaf4fd;
+      background: #ffffff;
     }
 
     .book-panel:hover {
       transform: translate(-3px, -4px);
-      box-shadow: 11px 13px 0 var(--ink);
+      box-shadow: 10px 12px 0 var(--ink);
     }
 
     /* ── LEFT CARD: Consultant & Agenda ─────────────────── */
@@ -3774,9 +3775,9 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-      border-bottom: 1.5px solid rgba(24, 33, 59, .15);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid rgba(24, 33, 59, .12);
     }
 
     .consultant-avatar {
@@ -3808,10 +3809,10 @@
     }
 
     .consult-lead-text {
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: 13.5px;
+      line-height: 1.55;
       color: #334155;
-      margin: 0 0 20px;
+      margin: 0 0 16px;
     }
 
     /* Compact Consultation Agenda Pillars */
@@ -3825,43 +3826,29 @@
     .agenda-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: #fffdfb;
-      border: 1.5px solid var(--ink);
+      gap: 11px;
+      background: #f8fafc;
+      border: 1.5px solid rgba(24, 33, 59, 0.14);
       border-radius: 12px;
       padding: 9px 12px;
-      box-shadow: 2.5px 2.5px 0 rgba(24, 33, 59, .7);
-      transition: transform .2s, box-shadow .2s;
+      box-shadow: 2px 2px 0 rgba(24, 33, 59, 0.08);
+      transition: transform .2s, border-color .2s, box-shadow .2s;
     }
 
     .agenda-item:hover {
       transform: translateY(-2px);
-      box-shadow: 2.5px 4px 0 rgba(24, 33, 59, .7);
-    }
-
-    .agenda-item:nth-child(1) {
-      background: #ffd2c4;
-    }
-
-    .agenda-item:nth-child(2) {
-      background: #aee2ff;
-    }
-
-    .agenda-item:nth-child(3) {
-      background: #d5f5e3;
-    }
-
-    .agenda-item:nth-child(4) {
-      background: #ebdfff;
+      border-color: var(--ink);
+      box-shadow: 2px 4px 0 rgba(24, 33, 59, 0.15);
+      background: #ffffff;
     }
 
     .agenda-icon {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: #fffdfb;
-      color: var(--ink);
-      border: 1.5px solid var(--ink);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #2563eb;
+      border: 1.5px solid #bfdbfe;
       display: grid;
       place-items: center;
       font-size: 11.5px;
@@ -3891,12 +3878,12 @@
 
     /* Investment & 100% Credit Guarantee */
     .consult-credit-card {
-      background: #1a2849;
+      background: #0f172a;
       border: 1.5px solid var(--ink);
       border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 18px;
-      box-shadow: 4px 4px 0 #ff6d61;
+      padding: 15px 18px;
+      margin-bottom: 16px;
+      box-shadow: 3px 3px 0 rgba(24, 33, 59, 0.6);
       color: #fff;
     }
 
@@ -3904,12 +3891,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed rgba(255, 255, 255, .2);
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(255, 255, 255, .15);
     }
 
     .ccc-label {
-      font: 600 11.5px 'DM Mono', monospace;
+      font: 600 11px 'DM Mono', monospace;
       text-transform: uppercase;
       color: #93c5fd;
       letter-spacing: .06em;
@@ -3930,7 +3917,7 @@
     }
 
     .ccc-body {
-      margin-top: 10px;
+      margin-top: 8px;
       line-height: 1.45;
     }
 
@@ -3938,19 +3925,19 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #15803d;
       background: #dcfce7;
       padding: 2px 8px;
       border-radius: 6px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .ccc-body p {
-      font-size: 12px;
-      color: #c5cee5;
-      line-height: 1.5;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
       margin: 0;
     }
 
@@ -3975,7 +3962,7 @@
     .ct-item svg {
       width: 14px;
       height: 14px;
-      color: #22c55e;
+      color: #16a34a;
       flex: none;
     }
 
@@ -3987,7 +3974,7 @@
       gap: 12px;
       padding-bottom: 16px;
       margin-bottom: 18px;
-      border-bottom: 1.5px solid rgba(24, 33, 59, .15);
+      border-bottom: 1.5px solid rgba(24, 33, 59, .12);
     }
 
     .bch-left h3 {
@@ -4006,76 +3993,77 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font: 600 11px 'DM Mono', monospace;
-      color: var(--ink);
-      background: #c8b7ff;
-      border: 1.5px solid var(--ink);
+      font: 700 11px 'DM Mono', monospace;
+      color: #166534;
+      background: #dcfce7;
+      border: 1.5px solid #86efac;
       padding: 5px 10px;
       border-radius: 8px;
       flex: none;
-      box-shadow: 2px 2px 0 var(--ink);
     }
 
     /* Booking Features / Deliverables List */
     .booking-features-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 18px;
     }
 
     .bfeat-item {
       display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 11px 13px;
-      border-radius: 14px;
-      background: #fffdfb;
-      border: 1.5px solid var(--ink);
-      box-shadow: 3px 3px 0 rgba(24, 33, 59, .65);
-      transition: transform .2s, box-shadow .2s;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1.5px solid rgba(24, 33, 59, 0.14);
+      box-shadow: 2px 2px 0 rgba(24, 33, 59, 0.08);
+      transition: transform .2s, border-color .2s, box-shadow .2s;
     }
 
     .bfeat-item:hover {
       transform: translateY(-2px);
-      box-shadow: 3px 5px 0 rgba(24, 33, 59, .65);
+      border-color: var(--ink);
+      box-shadow: 2px 4px 0 rgba(24, 33, 59, 0.15);
+      background: #ffffff;
     }
 
     .bfeat-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: #e8e2ff;
-      color: var(--ink);
-      border: 1.5px solid var(--ink);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f5f3ff;
+      color: #7c3aed;
+      border: 1.5px solid #ddd6fe;
       display: grid;
       place-items: center;
       flex: none;
     }
 
     .bfeat-icon svg {
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
     }
 
     .bfeat-text {
-      line-height: 1.4;
+      line-height: 1.35;
       min-width: 0;
     }
 
     .bfeat-text strong {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #0f172a;
       font-weight: 700;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .bfeat-text span {
       display: block;
-      font-size: 12px;
-      color: #64748b;
-      line-height: 1.45;
+      font-size: 11.5px;
+      color: #475569;
+      line-height: 1.35;
     }
 
 
