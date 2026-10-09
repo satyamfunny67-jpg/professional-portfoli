@@ -2692,21 +2692,26 @@
       }
     }
 
-    /* ==== AAA GAME CYBERPUNK & MARBLE CINEMATIC HERO ==== */
+    /* ==== AAA GAME CYBERPUNK RED THEME CINEMATIC HERO (100vh STRICT) ==== */
     #home {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      min-height: 100vh;
-      min-height: 100svh;
+      height: 100vh !important;
+      min-height: 100vh !important;
+      max-height: 100vh !important;
+      height: 100svh !important;
+      min-height: 100svh !important;
+      max-height: 100svh !important;
       width: 100%;
       padding: 0;
       margin: 0;
-      background: #050811;
-      color: #f8fafc;
+      background: #000000;
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-sizing: border-box;
     }
 
     #home::before,
@@ -2714,7 +2719,7 @@
       display: none !important;
     }
 
-    /* Video & Marble Cinematic Background */
+    /* Full-Bleed Clean Video Canvas (Zero dark overlay) */
     .cyber-video-backdrop {
       position: absolute;
       inset: 0;
@@ -2723,7 +2728,7 @@
       overflow: hidden;
       z-index: 1;
       pointer-events: none;
-      background: #050811;
+      background: #000000;
     }
 
     .hero-bg-video {
@@ -2732,56 +2737,16 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 38%;
-      filter: brightness(0.85) contrast(1.18) saturate(1.1);
-      transform: scale(1.02);
-      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+      object-position: center center;
+      filter: none;
     }
 
-    /* Dark Marble Obsidian Shading & Cyber Overlays */
-    .cyber-marble-grade {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 90% 80% at 50% 35%, rgba(5, 8, 17, 0.25) 0%, rgba(5, 8, 17, 0.72) 65%, #050811 100%),
-        linear-gradient(180deg, rgba(5, 8, 17, 0.85) 0%, transparent 20%, transparent 70%, #050811 100%),
-        linear-gradient(90deg, rgba(5, 8, 17, 0.9) 0%, rgba(5, 8, 17, 0.3) 40%, rgba(5, 8, 17, 0.7) 100%);
-      pointer-events: none;
-    }
-
-    .cyber-vignette {
-      position: absolute;
-      inset: 0;
-      box-shadow: inset 0 0 160px rgba(0, 0, 0, 0.9);
-      pointer-events: none;
-    }
-
-    .cyber-grid-scan {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
-      background-size: 44px 44px;
-      pointer-events: none;
-      opacity: 0.75;
-    }
-
-    .cyber-grid-scan::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0px, rgba(0, 0, 0, 0.2) 1px, transparent 2px, transparent 4px);
-      pointer-events: none;
-      opacity: 0.6;
-    }
-
-    /* Top / Corner HUD Telemetry */
+    /* Top Corner HUD Telemetry - RED THEME */
     .cyber-hud-frame {
       position: absolute;
-      top: 86px;
-      left: clamp(20px, 8vw, 120px);
-      right: clamp(20px, 8vw, 120px);
+      top: clamp(65px, 8.5vh, 85px);
+      left: clamp(16px, 6vw, 100px);
+      right: clamp(16px, 6vw, 100px);
       z-index: 8;
       display: flex;
       justify-content: space-between;
@@ -2793,50 +2758,53 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font: 600 10.5px/1 'DM Mono', 'Chakra Petch', monospace;
-      color: rgba(0, 240, 255, 0.85);
+      font: 700 10.5px/1 'DM Mono', 'Chakra Petch', monospace;
+      color: #ff003c;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+      text-shadow: 0 0 12px rgba(255, 0, 60, 0.85);
     }
 
     .hud-bracket {
-      font-size: 18px;
-      color: #00f0ff;
+      font-size: 19px;
+      color: #ff003c;
       font-weight: 800;
       line-height: 1;
+      text-shadow: 0 0 14px #ff003c;
     }
 
     .hud-code {
-      background: rgba(5, 10, 22, 0.75);
-      border: 1px solid rgba(0, 240, 255, 0.35);
+      background: rgba(15, 0, 4, 0.78);
+      border: 1px solid rgba(255, 0, 60, 0.65);
       border-radius: 0px !important;
       padding: 4px 9px;
       backdrop-filter: blur(8px);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(255, 0, 60, 0.35);
     }
 
-    /* Audio Mute / Unmute Button (No curve corners) */
+    /* Audio Mute / Unmute Button - RED THEME (No curve corners) */
     .hud-audio-toggle {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 5px 12px;
-      background: rgba(5, 10, 22, 0.85);
-      border: 1px solid rgba(0, 240, 255, 0.5);
+      background: rgba(15, 0, 4, 0.88);
+      border: 1px solid #ff003c;
       border-radius: 0px !important;
-      color: #00f0ff;
+      color: #ff003c;
       font: 700 9.5px 'DM Mono', monospace;
       letter-spacing: 0.14em;
       cursor: pointer;
       transition: all 0.2s ease;
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+      box-shadow: 0 0 16px rgba(255, 0, 60, 0.45);
     }
 
     .hud-audio-toggle:hover {
-      background: #00f0ff;
-      color: #050811;
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.7);
+      background: #ff003c;
+      color: #ffffff;
+      box-shadow: 0 0 25px rgba(255, 0, 60, 0.95);
     }
 
     .audio-bars {
@@ -2873,60 +2841,61 @@
       100% { height: 11px; }
     }
 
-    /* Main Hero UI Container */
+    /* Main Hero UI Container (Strict 100vh fitted) */
     #home .hero-ui {
       position: relative;
       z-index: 6;
       width: 100%;
-      min-height: 100vh;
-      min-height: 100svh;
+      height: 100%;
+      min-height: 100%;
+      max-height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      padding: clamp(110px, 16vh, 150px) clamp(20px, 8vw, 120px) clamp(70px, 10vh, 100px);
+      padding: clamp(72px, 11vh, 95px) clamp(20px, 8vw, 120px) clamp(45px, 7vh, 60px);
       box-sizing: border-box;
     }
 
     #home .hero-copy {
       position: relative;
       width: 100%;
-      max-width: 1100px;
+      max-width: 1050px;
       margin: 0;
       text-align: left;
     }
 
-    /* Eyebrow / Badges (NO CURVED CORNERS) */
+    /* Eyebrow / Badges - RED THEME (NO CURVED CORNERS) */
     .hero-badge-row {
       display: flex;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
 
     .cyber-tag {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 7px 14px;
-      background: rgba(5, 10, 22, 0.88);
-      border: 1px solid rgba(0, 240, 255, 0.55);
+      padding: 6px 14px;
+      background: rgba(15, 0, 4, 0.85);
+      border: 1px solid #ff003c;
       border-radius: 0px !important;
       backdrop-filter: blur(14px);
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.22), inset 0 0 10px rgba(0, 240, 255, 0.08);
+      box-shadow: 0 0 18px rgba(255, 0, 60, 0.38), inset 0 0 10px rgba(255, 0, 60, 0.18);
       font: 700 11px/1.2 'DM Mono', 'Chakra Petch', monospace;
       letter-spacing: 0.14em;
-      color: #00f0ff;
+      color: #ff003c;
       text-transform: uppercase;
     }
 
     .cyber-dot {
       width: 8px;
       height: 8px;
-      background: #00ff88;
+      background: #ff003c;
       border-radius: 0px !important;
-      box-shadow: 0 0 8px #00ff88, 0 0 16px #00ff88;
+      box-shadow: 0 0 8px #ff003c, 0 0 16px #ff003c;
       animation: cyberPulse 2s infinite ease-in-out;
     }
 
@@ -2936,42 +2905,42 @@
     }
 
     .cyber-tag-sep {
-      color: rgba(255, 255, 255, 0.3);
+      color: rgba(255, 255, 255, 0.35);
     }
 
     .cyber-tag-sub {
-      color: #e2e8f0;
-      font-weight: 500;
+      color: #ffffff;
+      font-weight: 600;
     }
 
     .cyber-fps-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 11px;
-      background: rgba(5, 10, 22, 0.7);
-      border: 1px solid rgba(255, 183, 3, 0.5);
+      padding: 6px 11px;
+      background: rgba(15, 0, 4, 0.8);
+      border: 1px solid rgba(255, 0, 60, 0.65);
       border-radius: 0px !important;
       font: 700 10.5px 'DM Mono', monospace;
       letter-spacing: 0.12em;
-      color: #ffd166;
+      color: #ff2a55;
     }
 
     .fps-lbl {
-      color: rgba(255, 255, 255, 0.5);
+      color: rgba(255, 255, 255, 0.6);
       font-size: 9px;
     }
 
-    /* Epic AAA Heading */
+    /* Epic AAA Heading - RED Glow */
     .cyber-glitch-title {
       font-family: 'Baloo 2', 'Chakra Petch', cursive, sans-serif;
       font-weight: 800;
-      font-size: clamp(3.2rem, 7.8vw, 7.8rem);
-      line-height: 0.92;
+      font-size: clamp(2.85rem, 6.8vw, 6.8rem);
+      line-height: 0.93;
       letter-spacing: -0.045em;
       color: #ffffff;
-      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.9), 0 0 25px rgba(0, 240, 255, 0.3);
-      margin: 0 0 24px;
+      text-shadow: 0 4px 25px rgba(0, 0, 0, 0.95), 0 0 32px rgba(255, 0, 60, 0.45);
+      margin: 0 0 18px;
       max-width: 1050px;
     }
 
@@ -2981,44 +2950,44 @@
 
     .title-line.title-gradient em {
       font-style: normal;
-      background: linear-gradient(125deg, #00f0ff 0%, #a855f7 45%, #ff0055 80%, #ffb703 100%);
+      background: linear-gradient(125deg, #ffffff 0%, #ff4d6d 40%, #ff003c 75%, #ff758f 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      filter: drop-shadow(0 0 28px rgba(0, 240, 255, 0.55));
+      filter: drop-shadow(0 0 28px rgba(255, 0, 60, 0.8));
       position: relative;
     }
 
-    /* Tactical Mission Statement Card (No curves!) */
+    /* Tactical Mission Statement Card - RED THEME (No curves!) */
     .cyber-mission-panel {
-      max-width: 650px;
-      padding: 16px 20px;
-      background: rgba(5, 10, 22, 0.72);
-      border-left: 3px solid #00f0ff;
-      border-top: 1px solid rgba(0, 240, 255, 0.2);
-      border-right: 1px solid rgba(0, 240, 255, 0.12);
-      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+      max-width: 630px;
+      padding: 13px 18px;
+      background: rgba(15, 0, 4, 0.82);
+      border-left: 3.5px solid #ff003c;
+      border-top: 1px solid rgba(255, 0, 60, 0.4);
+      border-right: 1px solid rgba(255, 0, 60, 0.2);
+      border-bottom: 1px solid rgba(255, 0, 60, 0.4);
       border-radius: 0px !important;
       backdrop-filter: blur(12px);
-      margin-bottom: 28px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6);
+      margin-bottom: 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 18px rgba(255, 0, 60, 0.18);
     }
 
     .cyber-mission-panel p {
-      font-size: clamp(15px, 1.28vw, 17.5px);
-      line-height: 1.7;
-      color: #cbd5e1;
+      font-size: clamp(14px, 1.22vw, 16.5px);
+      line-height: 1.65;
+      color: #f1f5f9;
       margin: 0;
       font-weight: 500;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
     }
 
-    /* Tactical CTA Buttons (Zero Curved Corners) */
+    /* Tactical CTA Buttons - RED THEME (Zero Curved Corners) */
     #home .hero-actions {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
       align-items: center;
     }
 
@@ -3028,10 +2997,10 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      min-height: 54px;
-      padding: 0 28px;
+      min-height: 50px;
+      padding: 0 26px;
       border-radius: 0px !important;
-      font: 800 12.5px/1 'DM Mono', 'Chakra Petch', monospace;
+      font: 800 12px/1 'DM Mono', 'Chakra Petch', monospace;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       cursor: pointer;
@@ -3041,34 +3010,34 @@
     }
 
     .cyber-btn-primary {
-      background: #00f0ff;
-      color: #050811;
-      border: 1px solid #00f0ff;
-      box-shadow: 0 0 25px rgba(0, 240, 255, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.4);
+      background: #ff003c;
+      color: #ffffff;
+      border: 1px solid #ff003c;
+      box-shadow: 0 0 28px rgba(255, 0, 60, 0.8), inset 0 0 15px rgba(255, 255, 255, 0.4);
       clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
     }
 
     .cyber-btn-primary:hover {
       background: #ffffff;
-      color: #050811;
+      color: #ff003c;
       transform: translateY(-3px);
-      box-shadow: 0 0 40px rgba(0, 240, 255, 0.9), inset 0 0 20px rgba(0, 240, 255, 0.6);
+      box-shadow: 0 0 42px rgba(255, 0, 60, 0.95), inset 0 0 20px rgba(255, 0, 60, 0.6);
     }
 
     .cyber-btn-secondary {
-      background: rgba(5, 10, 22, 0.85);
-      color: #ffd166;
-      border: 1px solid #ffb703;
-      box-shadow: 0 0 18px rgba(255, 183, 3, 0.28);
+      background: rgba(15, 0, 4, 0.85);
+      color: #ffffff;
+      border: 1.5px solid #ff003c;
+      box-shadow: 0 0 20px rgba(255, 0, 60, 0.35);
       clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
       backdrop-filter: blur(10px);
     }
 
     .cyber-btn-secondary:hover {
-      background: #ffb703;
-      color: #050811;
+      background: #ff003c;
+      color: #ffffff;
       transform: translateY(-3px);
-      box-shadow: 0 0 35px rgba(255, 183, 3, 0.8);
+      box-shadow: 0 0 35px rgba(255, 0, 60, 0.85);
     }
 
     .btn-icon {
@@ -3085,53 +3054,53 @@
       transform: translateX(4px);
     }
 
-    /* Cyber Flow Strip / Pipeline (No curves!) */
+    /* Cyber Flow Strip / Pipeline - RED THEME (No curves!) */
     .cyber-flow-hud {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 14px;
-      background: rgba(5, 10, 22, 0.82);
-      border: 1px solid rgba(0, 240, 255, 0.3);
+      padding: 6px 13px;
+      background: rgba(15, 0, 4, 0.85);
+      border: 1px solid rgba(255, 0, 60, 0.5);
       border-radius: 0px !important;
       backdrop-filter: blur(12px);
       flex-wrap: wrap;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
     }
 
     .flow-cell {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 9px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 0px !important;
-      font: 700 10.5px 'DM Mono', monospace;
+      font: 700 10px 'DM Mono', monospace;
       letter-spacing: 0.1em;
-      color: #94a3b8;
-      background: rgba(255, 255, 255, 0.03);
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
       transition: all 0.2s ease;
     }
 
     .flow-cell.active,
     .flow-cell:hover {
-      border-color: #00f0ff;
-      color: #00f0ff;
-      background: rgba(0, 240, 255, 0.12);
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+      border-color: #ff003c;
+      color: #ffffff;
+      background: rgba(255, 0, 60, 0.28);
+      box-shadow: 0 0 14px rgba(255, 0, 60, 0.55);
     }
 
     .cell-idx {
-      color: #ff0055;
+      color: #ff003c;
       font-weight: 800;
     }
 
     .flow-arrow {
-      color: #ff0055;
+      color: #ff003c;
       font-size: 9px;
     }
 
-    /* Bottom HUD Bar (No curves!) */
+    /* Bottom HUD Bar - RED THEME (No curves!) */
     .cyber-bottom-bar {
       position: absolute;
       bottom: 0;
@@ -3141,13 +3110,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px clamp(20px, 8vw, 120px);
-      background: rgba(5, 8, 17, 0.9);
-      border-top: 1px solid rgba(0, 240, 255, 0.22);
+      padding: 9px clamp(20px, 8vw, 120px);
+      background: rgba(10, 0, 3, 0.9);
+      border-top: 1px solid rgba(255, 0, 60, 0.4);
       border-radius: 0px !important;
       font: 600 10px 'DM Mono', monospace;
       letter-spacing: 0.14em;
-      color: #64748b;
+      color: #94a3b8;
       backdrop-filter: blur(12px);
     }
 
@@ -3160,13 +3129,13 @@
     .hud-indicator.live {
       width: 6px;
       height: 6px;
-      background: #00ff88;
+      background: #ff003c;
       border-radius: 0px !important;
-      box-shadow: 0 0 8px #00ff88;
+      box-shadow: 0 0 10px #ff003c;
     }
 
     .hud-scroll-btn {
-      color: #00f0ff;
+      color: #ff003c;
       text-decoration: none;
       transition: 0.2s ease;
       font-weight: 700;
@@ -3174,57 +3143,57 @@
 
     .hud-scroll-btn:hover {
       color: #ffffff;
-      text-shadow: 0 0 10px #00f0ff;
+      text-shadow: 0 0 12px #ff003c;
     }
 
-    /* Navbar Cyber Glass Adaptation over Hero */
+    /* Navbar Red Cyber Glass Adaptation over Hero */
     .nav:not(.scrolled) {
-      background: rgba(5, 10, 22, 0.82) !important;
-      border: 1px solid rgba(0, 240, 255, 0.32) !important;
+      background: rgba(15, 0, 4, 0.85) !important;
+      border: 1px solid rgba(255, 0, 60, 0.48) !important;
       border-radius: 0px !important;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 0 15px rgba(0, 240, 255, 0.08) !important;
-      color: #f8fafc !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), inset 0 0 15px rgba(255, 0, 60, 0.12) !important;
+      color: #ffffff !important;
       backdrop-filter: blur(16px) !important;
     }
 
     .nav:not(.scrolled) .brand {
       color: #ffffff !important;
-      text-shadow: 0 0 12px rgba(0, 240, 255, 0.5) !important;
+      text-shadow: 0 0 12px rgba(255, 0, 60, 0.65) !important;
     }
 
     .nav:not(.scrolled) .brand-mark {
       border-radius: 0px !important;
-      background: #00f0ff !important;
-      color: #050811 !important;
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.8) !important;
+      background: #ff003c !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 18px rgba(255, 0, 60, 0.95) !important;
     }
 
     .nav:not(.scrolled) .nav-links a {
-      color: #cbd5e1 !important;
+      color: #f1f5f9 !important;
     }
 
     .nav:not(.scrolled) .nav-links a:hover {
-      color: #00f0ff !important;
-      text-shadow: 0 0 8px #00f0ff !important;
+      color: #ff003c !important;
+      text-shadow: 0 0 10px #ff003c !important;
     }
 
     .nav:not(.scrolled) .nav-cta {
       border-radius: 0px !important;
-      background: #00f0ff !important;
-      color: #050811 !important;
-      border: 1px solid #00f0ff !important;
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.55) !important;
+      background: #ff003c !important;
+      color: #ffffff !important;
+      border: 1px solid #ff003c !important;
+      box-shadow: 0 0 20px rgba(255, 0, 60, 0.7) !important;
       font-weight: 800 !important;
     }
 
     .nav:not(.scrolled) .menu {
-      color: #00f0ff !important;
+      color: #ff003c !important;
     }
 
-    /* Responsive Rules for Cyber Hero */
+    /* Responsive Rules for Red Cyber Hero (Strict 100vh) */
     @media (max-width: 900px) {
       .cyber-hud-frame {
-        top: 74px;
+        top: 68px;
       }
       .cyber-bottom-bar .desktop-only {
         display: none !important;
@@ -3232,45 +3201,55 @@
     }
 
     @media (max-width: 768px) {
+      #home {
+        height: 100vh !important;
+        min-height: 100vh !important;
+        max-height: 100vh !important;
+        height: 100svh !important;
+        min-height: 100svh !important;
+        max-height: 100svh !important;
+      }
+
       #home .hero-ui {
-        padding: clamp(84px, 12vh, 100px) 16px clamp(60px, 8vh, 80px) !important;
+        padding: clamp(68px, 9vh, 84px) 16px clamp(42px, 6vh, 52px) !important;
         justify-content: center !important;
       }
 
       .cyber-glitch-title {
-        font-size: clamp(2.4rem, 9.2vw, 3.8rem) !important;
+        font-size: clamp(2.3rem, 8.5vw, 3.4rem) !important;
         line-height: 1.02 !important;
-        margin-bottom: 16px !important;
+        margin-bottom: 14px !important;
       }
 
       .cyber-mission-panel {
-        padding: 12px 16px !important;
-        margin-bottom: 20px !important;
+        padding: 10px 14px !important;
+        margin-bottom: 16px !important;
       }
 
       .cyber-mission-panel p {
-        font-size: 14.5px !important;
+        font-size: 13.5px !important;
+        line-height: 1.55 !important;
       }
 
       #home .hero-actions {
-        gap: 12px !important;
-        margin-bottom: 20px !important;
+        gap: 10px !important;
+        margin-bottom: 16px !important;
       }
 
       .cyber-btn {
-        min-height: 48px !important;
-        padding: 0 20px !important;
-        font-size: 11.5px !important;
+        min-height: 45px !important;
+        padding: 0 18px !important;
+        font-size: 11px !important;
       }
 
       .cyber-flow-hud {
-        gap: 5px !important;
-        padding: 5px 10px !important;
+        gap: 4px !important;
+        padding: 4px 8px !important;
       }
 
       .flow-cell {
-        font-size: 9.5px !important;
-        padding: 4px 7px !important;
+        font-size: 9px !important;
+        padding: 3px 6px !important;
       }
 
       .cyber-hud-frame {
@@ -3280,17 +3259,17 @@
 
     @media (max-width: 480px) {
       #home .hero-ui {
-        padding: 78px 12px 55px !important;
+        padding: 64px 12px 38px !important;
       }
 
       .hero-badge-row {
-        gap: 8px !important;
-        margin-bottom: 14px !important;
+        gap: 6px !important;
+        margin-bottom: 10px !important;
       }
 
       .cyber-tag {
-        font-size: 9.5px !important;
-        padding: 5px 10px !important;
+        font-size: 9px !important;
+        padding: 4px 8px !important;
       }
 
       .cyber-tag-sub {
@@ -3302,25 +3281,25 @@
       }
 
       .cyber-fps-tag {
-        font-size: 9px !important;
-        padding: 5px 8px !important;
+        font-size: 8.5px !important;
+        padding: 4px 7px !important;
       }
 
       .cyber-glitch-title {
-        font-size: clamp(2.1rem, 9.5vw, 2.85rem) !important;
-        margin-bottom: 12px !important;
+        font-size: clamp(2rem, 8.8vw, 2.65rem) !important;
+        margin-bottom: 10px !important;
       }
 
       #home .hero-actions .cyber-btn {
-        flex: 1 1 calc(50% - 6px) !important;
-        min-width: 135px !important;
-        padding: 0 12px !important;
-        font-size: 11px !important;
+        flex: 1 1 calc(50% - 5px) !important;
+        min-width: 130px !important;
+        padding: 0 10px !important;
+        font-size: 10.5px !important;
       }
 
       .cyber-bottom-bar {
-        font-size: 8.5px !important;
-        padding: 8px 12px !important;
+        font-size: 8px !important;
+        padding: 6px 10px !important;
       }
     }
   </style>
@@ -6005,14 +5984,11 @@
 
   <main>
     <section class="section hero-section" id="home" aria-label="Hero">
-      <!-- Background Video & Dark Marble Cinematic Overlays -->
+      <!-- Background Video Canvas (Clean, no dark overlays) -->
       <div class="cyber-video-backdrop" aria-hidden="true">
         <video id="hero-video" class="hero-bg-video" autoplay muted loop playsinline preload="auto">
           <source src="/videos/hero-bg.mp4" type="video/mp4" />
         </video>
-        <div class="cyber-marble-grade"></div>
-        <div class="cyber-vignette"></div>
-        <div class="cyber-grid-scan"></div>
       </div>
 
       <!-- Tactical Top Corner HUD Telemetry -->
