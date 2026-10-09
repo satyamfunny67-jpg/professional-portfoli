@@ -1750,13 +1750,40 @@
       }
     }
 
+    .sidebar-header {
+      display: none;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+    }
+
     @media(max-width:900px) {
-      .nav-links {
-        display: none;
+      .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 99998;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+
+      .nav.open .sidebar-backdrop {
+        opacity: 1;
+        pointer-events: auto;
       }
 
       .menu {
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         background: transparent;
         border: none;
         color: #ff1e42;
@@ -1764,55 +1791,142 @@
         cursor: pointer;
         padding: 4px 8px;
         line-height: 1;
+        border-radius: 0px !important;
+      }
+
+      /* Full Height Mobile & Tablet Sidebar Drawer */
+      .nav-links {
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: auto !important;
+        width: min(300px, 85vw) !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-height: 100vh !important;
+        max-height: 100dvh !important;
+        background: rgba(10, 10, 14, 0.98) !important;
+        border-left: 1px solid rgba(255, 30, 66, 0.45) !important;
+        border-top: none !important;
+        border-right: none !important;
+        border-bottom: none !important;
+        border-radius: 0px !important;
+        box-shadow: -12px 0 40px rgba(0, 0, 0, 0.9) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        padding: 24px 20px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+        z-index: 99999 !important;
+        transform: translateX(100%) !important;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        pointer-events: none !important;
+        visibility: hidden !important;
+        overflow-y: auto !important;
+        box-sizing: border-box !important;
       }
 
       .nav.open .nav-links {
-        position: absolute;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        left: auto !important;
-        right: 0 !important;
-        top: calc(100% + 8px) !important;
-        width: min(240px, calc(100vw - 24px)) !important;
-        padding: 12px !important;
-        background: rgba(10, 10, 14, 0.96) !important;
-        border: 1px solid rgba(255, 30, 66, 0.45) !important;
-        border-radius: 0px !important;
-        box-shadow: -8px 12px 36px rgba(0, 0, 0, 0.85) !important;
-        backdrop-filter: blur(16px) !important;
-        -webkit-backdrop-filter: blur(16px) !important;
-        z-index: 100 !important;
+        transform: translateX(0) !important;
+        pointer-events: auto !important;
+        visibility: visible !important;
       }
 
-      .nav.open .nav-links a {
-        padding: 10px 14px !important;
+      .sidebar-header {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding-bottom: 16px !important;
+        margin-bottom: 16px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        width: 100% !important;
+      }
+
+      .sidebar-title {
+        font-family: 'DM Mono', monospace !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.14em !important;
+        color: #ff1e42 !important;
+        text-transform: uppercase !important;
+      }
+
+      .sidebar-close {
+        background: transparent !important;
+        border: 1px solid rgba(255, 30, 66, 0.4) !important;
+        color: #ffffff !important;
+        width: 32px !important;
+        height: 32px !important;
+        display: grid !important;
+        place-items: center !important;
+        font-size: 15px !important;
+        cursor: pointer !important;
+        transition: all 0.2s ease !important;
+        border-radius: 0px !important;
+      }
+
+      .sidebar-close:hover {
+        background: #ff1e42 !important;
+        color: #ffffff !important;
+      }
+
+      .nav-links a {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 14px 12px !important;
         color: #e2e8f0 !important;
         font-family: 'DM Mono', monospace !important;
-        font-size: 12px !important;
+        font-size: 13px !important;
         font-weight: 700 !important;
         letter-spacing: 0.08em !important;
         text-transform: uppercase !important;
         border-radius: 0px !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
         transition: all 0.2s ease !important;
+        text-decoration: none !important;
       }
 
-      .nav.open .nav-links a:hover {
+      .nav-links a:hover {
         color: #ff1e42 !important;
         background: rgba(255, 30, 66, 0.12) !important;
+        padding-left: 16px !important;
       }
 
-      .nav.open .nav-links a.nav-cta {
+      .nav-links a.nav-cta,
+      .nav .nav-links .nav-cta,
+      .nav-cta {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
         background: #ff1e42 !important;
         color: #ffffff !important;
         border: 1px solid #ff1e42 !important;
-        margin-top: 6px !important;
+        border-radius: 0px !important;
+        margin-top: 24px !important;
+        padding: 14px 18px !important;
         border-bottom: none !important;
         text-align: center !important;
         font-weight: 800 !important;
+        font-size: 13px !important;
+        letter-spacing: 0.06em !important;
+        box-shadow: 0 4px 16px rgba(255, 30, 66, 0.35) !important;
+        visibility: visible !important;
+        opacity: 1 !important;
       }
-    }
+
+      .nav-links a.nav-cta:hover,
+      .nav .nav-links .nav-cta:hover,
+      .nav-cta:hover {
+        background: #ffffff !important;
+        color: #0a0a0e !important;
+        border-color: #ffffff !important;
+      }
 
       .hero-grid,
       .about-layout,
@@ -1967,10 +2081,6 @@
 
       .brand {
         font-size: 19px
-      }
-
-      .nav-cta {
-        display: none
       }
 
       .hero-copy h1 {
@@ -5687,13 +5797,6 @@
         width: auto !important;
       }
 
-      .nav.open .nav-links {
-        left: auto !important;
-        right: 0 !important;
-        top: calc(100% + 8px) !important;
-        width: min(240px, calc(100vw - 20px)) !important;
-      }
-
       .about-layout {
         width: 100% !important;
         gap: 22px !important;
@@ -5920,8 +6023,18 @@
 <body>
   <nav class="nav" id="nav">
     <a class="brand" href="#home" aria-label="Uttam Bhartiya home"><span class="brand-mark">U</span>Uttam</a>
-    <div class="nav-links"><a href="#about">About</a><a href="#work">Projects</a><a href="#expertise">Skills</a><a
-        href="#contact">Contact</a><a class="nav-cta" href="#book">Book Call <span>→</span></a></div>
+    <div class="sidebar-backdrop" onclick="document.getElementById('nav').classList.remove('open')" aria-hidden="true"></div>
+    <div class="nav-links" id="nav-links">
+      <div class="sidebar-header">
+        <span class="sidebar-title">// NAVIGATION</span>
+        <button class="sidebar-close" type="button" aria-label="Close navigation" onclick="document.getElementById('nav').classList.remove('open')">✕</button>
+      </div>
+      <a href="#about">About</a>
+      <a href="#work">Projects</a>
+      <a href="#expertise">Skills</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="#book">Book Call <span>→</span></a>
+    </div>
     <button class="menu" aria-label="Open navigation"
       onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
   </nav>
@@ -7274,6 +7387,11 @@
     const nav = document.getElementById('nav');
     addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30));
     document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+      }
+    });
 
     const contactForm = document.getElementById('contact-form');
     const contactSentMessage = document.getElementById('sent-msg');
