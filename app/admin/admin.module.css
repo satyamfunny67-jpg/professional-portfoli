@@ -894,6 +894,52 @@
   box-shadow: 3px 3px 0 #18213b;
 }
 
+.statusSelect {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1.5px solid #18213b;
+  background: #fff;
+  color: #18213b;
+  box-shadow: 2px 2px 0 #18213b;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.statusSelect:hover {
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #18213b;
+}
+
+.statusSelect:focus {
+  border-color: #8960f7;
+  box-shadow: 0 0 0 3px rgba(137, 96, 247, 0.2);
+}
+
+.bulkBtnPending {
+  background: #fdf2c2;
+  color: #8c6000;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.bulkBtnPending:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.95);
+}
+
 /* Modal Overlay & Card */
 .modalOverlay {
   position: fixed;

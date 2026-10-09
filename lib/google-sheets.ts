@@ -1,4 +1,12 @@
 import { getContactsMeta, getContactId } from './contacts-store';
+import {
+  getBookingsMeta,
+  getBookingId,
+  markBookingStatusServer,
+  markMultipleBookingsStatusServer,
+  deleteBookingsServer,
+  syncPreviouslyDeletedBookingsServer,
+} from './bookings-store';
 import { getGoogleSheetsWebhookUrl } from './google-sheets-config';
 
 export async function addContactToSheet(name: string, email: string, mobile: string, message: string) {
@@ -303,20 +311,45 @@ export async function getBookingsFromSheet() {
     }
 
     const rows = await response.json();
+    const meta = await getBookingsMeta();
+    const deletedSet = new Set(meta.deletedIds);
+
     if (Array.isArray(rows)) {
-      return rows.map((row: any, index: number) => {
+      const result: any[] = [];
+
+      rows.forEach((row: any, index: number) => {
+        const id = getBookingId(row, index);
+
+        // Filter out locally deleted meetings so they disappear immediately
+        if (deletedSet.has(id)) {
+          return;
+        }
+
+        const name = String(row.name || '').trim();
         const email = String(row.email || '').trim().toLowerCase();
         const start = String(row.start || '').trim();
         const bookedAt = String(row.bookedAt || '').trim();
-        const fallbackId = `bk_${email.replace(/[^a-z0-9]/g, '_')}_${start || bookedAt || index}`;
-        const id = String(row.id || '').trim() || fallbackId;
-        const status = String(row.status || '').trim().toLowerCase() === 'completed' ? 'completed' : 'pending';
 
-        return {
+        // Skip completely blank rows
+        if (!name && !email && !start && !bookedAt) {
+          return;
+        }
+
+        let status: 'pending' | 'completed' = 'pending';
+        if (meta.statusOverrides[id]) {
+          status = meta.statusOverrides[id];
+        } else if (
+          String(row.status || '').trim().toLowerCase() === 'completed' ||
+          String(row.status || '').trim().toLowerCase() === 'done'
+        ) {
+          status = 'completed';
+        }
+
+        result.push({
           id,
-          bookedAt: row.bookedAt || '',
-          name: row.name || '',
-          email: row.email || '',
+          bookedAt,
+          name,
+          email,
           phone: row.phone || row.mobile || '',
           businessCategory: row.businessCategory || '',
           businessName: row.businessName || '',
@@ -326,7 +359,7 @@ export async function getBookingsFromSheet() {
           targetStart: row.targetStart || '',
           topic: row.topic || '',
           notes: row.notes || '',
-          start: row.start || '',
+          start,
           end: row.end || '',
           localTime: row.localTime || row.start || '',
           timeZone: row.timeZone || '',
@@ -336,8 +369,10 @@ export async function getBookingsFromSheet() {
           paymentStatus: row.paymentStatus || '',
           paymentAmount: row.paymentAmount || '',
           status,
-        };
+        });
       });
+
+      return result;
     }
     return [];
   } catch (error) {
@@ -352,29 +387,9 @@ export async function updateBookingStatusInSheet(
   identifier?: { start?: string; email?: string; bookedAt?: string }
 ) {
   try {
-    const webhookUrl = getGoogleSheetsWebhookUrl();
-    const payload = {
-      action: 'updateBookingStatus',
-      sheetName: 'Bookings',
-      id,
-      status,
-      identifier,
-    };
-
-    const response = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Google Sheets webhook failed: ${response.status}`);
-    }
-
-    const res = await response.json().catch(() => ({}));
-    return res;
+    return await markBookingStatusServer(id, status, identifier);
   } catch (error) {
-    console.error('Error updating booking status in Google Sheet:', error);
+    console.error('Error updating booking status:', error);
     throw error;
   }
 }
@@ -384,55 +399,18 @@ export async function deleteBookingFromSheet(
   identifier?: { start?: string; email?: string; bookedAt?: string }
 ) {
   try {
-    const webhookUrl = getGoogleSheetsWebhookUrl();
-    const payload = {
-      action: 'deleteBooking',
-      sheetName: 'Bookings',
-      id,
-      identifier,
-    };
-
-    const response = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Google Sheets webhook failed: ${response.status}`);
-    }
-
-    const res = await response.json().catch(() => ({}));
-    return res;
+    return await deleteBookingsServer([id], identifier);
   } catch (error) {
-    console.error('Error deleting booking from Google Sheet:', error);
+    console.error('Error deleting booking:', error);
     throw error;
   }
 }
 
 export async function deleteMultipleBookingsFromSheet(ids: string[]) {
   try {
-    const webhookUrl = getGoogleSheetsWebhookUrl();
-    const payload = {
-      action: 'deleteBookings',
-      sheetName: 'Bookings',
-      ids,
-    };
-
-    const response = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Google Sheets webhook failed: ${response.status}`);
-    }
-
-    const res = await response.json().catch(() => ({}));
-    return res;
+    return await deleteBookingsServer(ids);
   } catch (error) {
-    console.error('Error deleting multiple bookings from Google Sheet:', error);
+    console.error('Error deleting multiple bookings:', error);
     throw error;
   }
 }

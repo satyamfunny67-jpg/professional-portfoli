@@ -74,7 +74,7 @@ function doPost(e) {
     if (data.action === "updateStatus" || data.action === "bulkUpdateStatus") {
       return handleContactAction(ss, data, "updateStatus");
     }
-    if (data.action === "updateBookingStatus" || data.action === "toggleBookingStatus") {
+    if (data.action === "updateBookingStatus" || data.action === "toggleBookingStatus" || data.action === "bulkUpdateBookingStatus") {
       return handleUpdateBookingStatus(ss, data);
     }
     if (data.action === "deleteBooking" || data.action === "deleteBookings") {
@@ -408,7 +408,7 @@ function handleUpdateBookingStatus(ss, data) {
   var lastColumn = sheet.getLastColumn();
   var values = sheet.getRange(2, 1, lastRow - 1, lastColumn).getValues();
 
-  var targetId = String(data.id || "").trim();
+  var ids = Array.isArray(data.ids) ? data.ids : (data.id ? [data.id] : []);
   var targetStart = String((data.identifier && data.identifier.start) || data.start || "").trim();
   var targetEmail = String((data.identifier && data.identifier.email) || data.email || "").trim().toLowerCase();
   var targetBookedAt = String((data.identifier && data.identifier.bookedAt) || data.bookedAt || "").trim();
@@ -430,14 +430,20 @@ function handleUpdateBookingStatus(ss, data) {
     var rowBookedAt = String(getCellByHeader(row, headerMap, "bookedAt") || "").trim();
 
     var isMatch = false;
-    if (targetId && rowId && targetId === rowId) {
+    if (ids.length > 0 && ids.indexOf(rowId) !== -1) {
       isMatch = true;
     } else if (targetStart && rowStart && targetStart === rowStart && (!targetEmail || targetEmail === rowEmail)) {
       isMatch = true;
     } else if (targetBookedAt && rowBookedAt && targetBookedAt === rowBookedAt && (!targetEmail || targetEmail === rowEmail)) {
       isMatch = true;
-    } else if (targetId && ((rowEmail && targetId.indexOf(rowEmail) !== -1) || (rowStart && targetId.indexOf(rowStart) !== -1))) {
-      isMatch = true;
+    } else if (ids.length > 0) {
+      for (var j = 0; j < ids.length; j++) {
+        var idCandidate = ids[j];
+        if (idCandidate && ((rowEmail && idCandidate.indexOf(rowEmail) !== -1) || (rowStart && idCandidate.indexOf(rowStart) !== -1))) {
+          isMatch = true;
+          break;
+        }
+      }
     }
 
     if (isMatch) {

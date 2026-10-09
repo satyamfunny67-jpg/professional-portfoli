@@ -14,7 +14,9 @@ import {
   toggleCouponActiveAction,
   deleteCouponAction,
   toggleMeetingStatusAction,
+  updateMultipleMeetingsStatusAction,
   deleteMeetingAction,
+  deleteMultipleMeetingsAction,
 } from './actions';
 import { CouponItem } from '../../lib/coupons';
 import styles from './admin.module.css';
@@ -57,6 +59,7 @@ interface Booking {
   bookedAt: string;
   name: string;
   email: string;
+  phone?: string;
   businessCategory: string;
   businessName: string;
   serviceNeed: string;
@@ -118,18 +121,19 @@ export default function AdminDashboard({
 
   // Meeting bookings state
   const [bookings, setBookings] = useState<Booking[]>(initialBookings || []);
+  const [selectedMeetingIds, setSelectedMeetingIds] = useState<string[]>([]);
   const [deleteMeetingModal, setDeleteMeetingModal] = useState<{
     open: boolean;
-    id: string;
-    name: string;
-    date: string;
+    ids: string[];
+    names: string[];
+    dates: string[];
     isDeleting: boolean;
     booking?: Booking;
   }>({
     open: false,
-    id: '',
-    name: '',
-    date: '',
+    ids: [],
+    names: [],
+    dates: [],
     isDeleting: false,
   });
 
@@ -373,6 +377,27 @@ export default function AdminDashboard({
 
   const handleToggleSelect = (id: string) => {
     setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  // Selection logic for meetings
+  const allMeetingsSelected =
+    processedBookings.length > 0 &&
+    processedBookings.every((b) => selectedMeetingIds.includes(b.id || `${b.email}-${b.start || b.bookedAt}`));
+
+  const handleSelectAllMeetings = () => {
+    if (allMeetingsSelected) {
+      const visibleIds = new Set(processedBookings.map((b) => b.id || `${b.email}-${b.start || b.bookedAt}`));
+      setSelectedMeetingIds((prev) => prev.filter((id) => !visibleIds.has(id)));
+    } else {
+      const visibleIds = processedBookings.map((b) => b.id || `${b.email}-${b.start || b.bookedAt}`);
+      setSelectedMeetingIds((prev) => Array.from(new Set([...prev, ...visibleIds])));
+    }
+  };
+
+  const handleToggleSelectMeeting = (id: string) => {
+    setSelectedMeetingIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
@@ -697,10 +722,7 @@ export default function AdminDashboard({
 
   /* ──────── Meeting Booking Handlers ──────── */
 
-  const handleToggleMeetingStatus = async (booking: Booking) => {
-    const currentStatus = (booking.status || 'pending').toLowerCase();
-    const newStatus: 'pending' | 'completed' = currentStatus === 'completed' ? 'pending' : 'completed';
-
+  const handleSetMeetingStatus = async (booking: Booking, newStatus: 'pending' | 'completed') => {
     // Optimistic state update
     setBookings((prev) =>
       prev.map((b) => {
@@ -711,7 +733,7 @@ export default function AdminDashboard({
       })
     );
 
-    showToast(newStatus === 'completed' ? 'Meeting marked as completed ✓' : 'Meeting marked as pending');
+    showToast(newStatus === 'completed' ? 'Meeting marked as Done ✓' : 'Meeting marked as Pending ⏳');
 
     try {
       const res = await toggleMeetingStatusAction(booking.id || '', newStatus, {
@@ -726,43 +748,100 @@ export default function AdminDashboard({
     }
   };
 
+  const handleToggleMeetingStatus = async (booking: Booking) => {
+    const currentStatus = (booking.status || 'pending').toLowerCase();
+    const newStatus: 'pending' | 'completed' = currentStatus === 'completed' ? 'pending' : 'completed';
+    return handleSetMeetingStatus(booking, newStatus);
+  };
+
+  const handleBulkMarkMeetingStatus = async (newStatus: 'pending' | 'completed') => {
+    if (selectedMeetingIds.length === 0) return;
+    const idsToUpdate = [...selectedMeetingIds];
+
+    setBookings((prev) =>
+      prev.map((b) => {
+        const bId = b.id || `${b.email}-${b.start || b.bookedAt}`;
+        return idsToUpdate.includes(bId) || (b.id && idsToUpdate.includes(b.id)) ? { ...b, status: newStatus } : b;
+      })
+    );
+
+    setSelectedMeetingIds([]);
+    showToast(`Marked ${idsToUpdate.length} meeting(s) as ${newStatus === 'completed' ? 'Done ✓' : 'Pending ⏳'}`);
+
+    try {
+      const res = await updateMultipleMeetingsStatusAction(idsToUpdate, newStatus);
+      if (!res.success) throw new Error(res.error);
+    } catch (err: any) {
+      showToast(err.message || 'Failed to update meetings status', 'error');
+      setBookings(initialBookings);
+    }
+  };
+
   const handleOpenDeleteMeetingModal = (booking: Booking) => {
     const bId = booking.id || `${booking.email}-${booking.start || booking.bookedAt}`;
     setDeleteMeetingModal({
       open: true,
-      id: bId,
-      name: booking.name || booking.email || 'Unnamed attendee',
-      date: formatMeetingDate(booking),
+      ids: [bId],
+      names: [booking.name || booking.email || 'Unnamed attendee'],
+      dates: [formatMeetingDate(booking)],
       isDeleting: false,
       booking,
     });
   };
 
+  const handleBulkDeleteMeetingsClick = () => {
+    if (selectedMeetingIds.length === 0) return;
+    const selectedList = bookings.filter((b) => {
+      const bId = b.id || `${b.email}-${b.start || b.bookedAt}`;
+      return selectedMeetingIds.includes(bId) || (b.id && selectedMeetingIds.includes(b.id));
+    });
+
+    setDeleteMeetingModal({
+      open: true,
+      ids: selectedMeetingIds,
+      names: selectedList.map((b) => b.name || b.email || 'Attendee'),
+      dates: selectedList.map((b) => formatMeetingDate(b)),
+      isDeleting: false,
+    });
+  };
+
   const handleConfirmDeleteMeeting = async () => {
-    if (!deleteMeetingModal.booking) return;
+    const idsToDelete = deleteMeetingModal.ids;
     const booking = deleteMeetingModal.booking;
     setDeleteMeetingModal((prev) => ({ ...prev, isDeleting: true }));
 
     // Optimistic state update
     setBookings((prev) =>
       prev.filter((b) => {
-        const match =
-          (b.id && booking.id && b.id === booking.id) ||
-          (b.email === booking.email && b.start === booking.start);
-        return !match;
+        const bId = b.id || `${b.email}-${b.start || b.bookedAt}`;
+        if (idsToDelete.includes(bId) || (b.id && idsToDelete.includes(b.id))) return false;
+        if (booking) {
+          const match =
+            (b.id && booking.id && b.id === booking.id) ||
+            (b.email === booking.email && b.start === booking.start);
+          if (match) return false;
+        }
+        return true;
       })
     );
 
-    try {
-      const res = await deleteMeetingAction(booking.id || '', {
-        start: booking.start,
-        email: booking.email,
-        bookedAt: booking.bookedAt,
-      });
-      if (!res.success) throw new Error(res.error);
+    setSelectedMeetingIds((prev) => prev.filter((id) => !idsToDelete.includes(id)));
 
-      setDeleteMeetingModal({ open: false, id: '', name: '', date: '', isDeleting: false });
-      showToast('Meeting deleted from Google Sheets');
+    try {
+      if (idsToDelete.length === 1 && booking) {
+        const res = await deleteMeetingAction(booking.id || idsToDelete[0], {
+          start: booking.start,
+          email: booking.email,
+          bookedAt: booking.bookedAt,
+        });
+        if (!res.success) throw new Error(res.error);
+      } else {
+        const res = await deleteMultipleMeetingsAction(idsToDelete);
+        if (!res.success) throw new Error(res.error);
+      }
+
+      setDeleteMeetingModal({ open: false, ids: [], names: [], dates: [], isDeleting: false });
+      showToast(idsToDelete.length === 1 ? 'Meeting deleted from Google Sheets' : `${idsToDelete.length} meetings deleted from Google Sheets`);
     } catch (err: any) {
       showToast(err.message || 'Failed to delete meeting', 'error');
       setBookings(initialBookings);
@@ -1264,6 +1343,49 @@ export default function AdminDashboard({
 
           {activeView === 'meetings' && (
             <div>
+              {/* Bulk Action Bar for Meetings */}
+              {selectedMeetingIds.length > 0 && (
+                <div className={styles.bulkBar}>
+                  <div className={styles.bulkBarInfo}>
+                    <span className={styles.bulkBarCount}>{selectedMeetingIds.length}</span>
+                    <span>meeting{selectedMeetingIds.length > 1 ? 's' : ''} selected</span>
+                  </div>
+                  <div className={styles.bulkActions}>
+                    <button
+                      type="button"
+                      onClick={() => handleBulkMarkMeetingStatus('completed')}
+                      className={styles.bulkBtnReplied}
+                      title="Mark selected meetings as Done"
+                    >
+                      <Check size={14} strokeWidth={2.5} /> Mark Done
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleBulkMarkMeetingStatus('pending')}
+                      className={styles.bulkBtnPending}
+                      title="Mark selected meetings as Pending"
+                    >
+                      <RotateCcw size={13} /> Mark Pending
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleBulkDeleteMeetingsClick}
+                      className={styles.bulkBtnDelete}
+                      title="Delete selected meetings"
+                    >
+                      <Trash2 size={14} /> Delete Selected
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedMeetingIds([])}
+                      className={styles.bulkBtnCancel}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              )}
+
               <div className={styles.toolbar}>
                 <div className={styles.filterTabs}>
                   <button
@@ -1285,7 +1407,7 @@ export default function AdminDashboard({
                     onClick={() => setMeetingStatusFilter('completed')}
                     className={`${styles.filterTab} ${meetingStatusFilter === 'completed' ? styles.filterTabActive : ''}`}
                   >
-                    ✓ Completed <span className={styles.filterCount}>{completedBookingsCount}</span>
+                    ✓ Done <span className={styles.filterCount}>{completedBookingsCount}</span>
                   </button>
                 </div>
 
@@ -1322,19 +1444,28 @@ export default function AdminDashboard({
                   <table className={styles.table}>
                     <thead>
                       <tr>
+                        <th style={{ width: '40px', textAlign: 'center' }}>
+                          <input
+                            type="checkbox"
+                            checked={allMeetingsSelected}
+                            onChange={handleSelectAllMeetings}
+                            className={styles.checkbox}
+                            aria-label="Select all meetings"
+                          />
+                        </th>
                         <th>Date &amp; time</th>
                         <th>Attendee</th>
                         <th>Meeting topic</th>
                         <th>Business details</th>
                         <th>Meeting links</th>
                         <th>Status</th>
-                        <th style={{ textAlign: 'center' }}>Actions</th>
+                        <th style={{ textAlign: 'center', minWidth: '190px' }}>Action</th>
                       </tr>
                     </thead>
                     <tbody>
                       {processedBookings.length === 0 ? (
                         <tr>
-                          <td colSpan={7}>
+                          <td colSpan={8}>
                             <div className={styles.emptyState}>
                               <CalendarDays size={48} />
                               <p>
@@ -1347,9 +1478,23 @@ export default function AdminDashboard({
                         </tr>
                       ) : (
                         processedBookings.map((booking, index) => {
-                          const isCompleted = (booking.status || '').toLowerCase() === 'completed';
+                          const bookingId = booking.id || `${booking.email}-${booking.start || booking.bookedAt}`;
+                          const isSelected = selectedMeetingIds.includes(bookingId) || (booking.id && selectedMeetingIds.includes(booking.id));
+                          const isCompleted = (booking.status || '').toLowerCase() === 'completed' || (booking.status || '').toLowerCase() === 'done';
                           return (
-                            <tr key={`${booking.id || booking.email}-${booking.start || booking.bookedAt}-${index}`}>
+                            <tr
+                              key={`${booking.id || booking.email}-${booking.start || booking.bookedAt}-${index}`}
+                              style={{ background: isSelected ? 'rgba(137, 96, 247, 0.06)' : undefined }}
+                            >
+                              <td style={{ textAlign: 'center', verticalAlign: 'middle' }}>
+                                <input
+                                  type="checkbox"
+                                  checked={Boolean(isSelected)}
+                                  onChange={() => handleToggleSelectMeeting(bookingId)}
+                                  className={styles.checkbox}
+                                  aria-label={`Select meeting with ${booking.name || 'attendee'}`}
+                                />
+                              </td>
                               <td style={{ minWidth: '210px' }}>
                                 <strong>{formatMeetingDate(booking)}</strong>
                                 {meetingDuration(booking) && (
@@ -1372,6 +1517,13 @@ export default function AdminDashboard({
                                     </a>
                                   ) : 'No email recorded'}
                                 </div>
+                                {booking.phone && (
+                                  <div style={{ marginTop: '3px' }}>
+                                    <a href={`tel:${booking.phone}`} style={{ color: '#596278', textDecoration: 'none', fontSize: '12px', fontFamily: '"DM Mono", monospace' }}>
+                                      📞 {booking.phone}
+                                    </a>
+                                  </div>
+                                )}
                                 {booking.paymentStatus?.includes('PAID') ? (
                                   <div style={{ marginTop: '6px' }}>
                                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 8px', borderRadius: '4px', background: '#e6f4ea', color: '#137333', fontSize: '11px', fontWeight: 600 }}>
@@ -1449,20 +1601,31 @@ export default function AdminDashboard({
                               </td>
                               <td style={{ minWidth: '120px', verticalAlign: 'middle' }}>
                                 {isCompleted ? (
-                                  <span className={styles.statusBadgeReplied}>✓ Completed</span>
+                                  <span className={styles.statusBadgeReplied}>
+                                    <Check size={12} strokeWidth={3} /> Done
+                                  </span>
                                 ) : (
                                   <span className={styles.statusBadgePending}>⏳ Pending</span>
                                 )}
                               </td>
                               <td className={styles.actionCell} style={{ verticalAlign: 'middle', textAlign: 'center' }}>
                                 <div className={styles.actionGroup} style={{ justifyContent: 'center' }}>
+                                  <select
+                                    className={styles.statusSelect}
+                                    value={isCompleted ? 'completed' : 'pending'}
+                                    onChange={(e) => handleSetMeetingStatus(booking, e.target.value as 'pending' | 'completed')}
+                                    title="Change meeting status"
+                                  >
+                                    <option value="pending">⏳ Pending</option>
+                                    <option value="completed">✓ Done</option>
+                                  </select>
                                   <button
                                     type="button"
                                     onClick={() => handleToggleMeetingStatus(booking)}
                                     className={`${styles.actionBtnReply} ${
                                       isCompleted ? styles.actionBtnRepliedActive : ''
                                     }`}
-                                    title={isCompleted ? 'Click to mark as pending' : 'Click to mark as completed'}
+                                    title={isCompleted ? 'Click to mark as Pending' : 'Click to mark as Done'}
                                   >
                                     {isCompleted ? (
                                       <>
@@ -1470,7 +1633,7 @@ export default function AdminDashboard({
                                       </>
                                     ) : (
                                       <>
-                                        <Check size={13} strokeWidth={2.5} /> Completed
+                                        <Check size={13} strokeWidth={2.5} /> Done
                                       </>
                                     )}
                                   </button>
@@ -1478,7 +1641,7 @@ export default function AdminDashboard({
                                     type="button"
                                     onClick={() => handleOpenDeleteMeetingModal(booking)}
                                     className={styles.actionBtnDelete}
-                                    title="Delete meeting from Google Sheets"
+                                    title="Delete meeting from admin panel and Google Sheets"
                                   >
                                     <Trash2 size={15} />
                                   </button>
@@ -2382,7 +2545,7 @@ export default function AdminDashboard({
       {deleteMeetingModal.open && (
         <div
           className={styles.modalOverlay}
-          onClick={() => !deleteMeetingModal.isDeleting && setDeleteMeetingModal((prev) => ({ ...prev, open: false }))}
+          onClick={() => !deleteMeetingModal.isDeleting && setDeleteMeetingModal({ open: false, ids: [], names: [], dates: [], isDeleting: false })}
         >
           <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
             <div className={styles.modalHeader}>
@@ -2390,20 +2553,32 @@ export default function AdminDashboard({
                 <Trash2 size={22} strokeWidth={2.5} />
               </div>
               <div>
-                <h3>Delete Meeting?</h3>
+                <h3>{deleteMeetingModal.ids.length === 1 ? 'Delete Meeting?' : 'Delete Multiple Meetings?'}</h3>
               </div>
             </div>
             <div className={styles.modalText}>
-              Are you sure you want to permanently delete the booked meeting with{' '}
-              <strong>"{deleteMeetingModal.name}"</strong> scheduled for{' '}
-              <strong>"{deleteMeetingModal.date}"</strong>? This will remove the record from Google Sheets.
+              {deleteMeetingModal.ids.length === 1 ? (
+                <>
+                  Are you sure you want to permanently delete the booked meeting with{' '}
+                  <strong>"{deleteMeetingModal.names[0] || 'this attendee'}"</strong> scheduled for{' '}
+                  <strong>"{deleteMeetingModal.dates[0] || 'scheduled date'}"</strong>? This will remove the record from your admin dashboard and Google Sheets.
+                </>
+              ) : (
+                <>
+                  Are you sure you want to permanently delete <strong>{deleteMeetingModal.ids.length} selected meetings</strong>? This will remove the records from your admin dashboard and Google Sheets.
+                  <div className={styles.modalListPreview}>
+                    {deleteMeetingModal.names.slice(0, 4).join(', ')}
+                    {deleteMeetingModal.names.length > 4 ? ` and ${deleteMeetingModal.names.length - 4} more...` : ''}
+                  </div>
+                </>
+              )}
             </div>
             <div className={styles.modalActions}>
               <button
                 type="button"
                 className={styles.modalBtnCancel}
                 disabled={deleteMeetingModal.isDeleting}
-                onClick={() => setDeleteMeetingModal({ open: false, id: '', name: '', date: '', isDeleting: false })}
+                onClick={() => setDeleteMeetingModal({ open: false, ids: [], names: [], dates: [], isDeleting: false })}
               >
                 Cancel
               </button>
@@ -2413,7 +2588,7 @@ export default function AdminDashboard({
                 disabled={deleteMeetingModal.isDeleting}
                 onClick={handleConfirmDeleteMeeting}
               >
-                {deleteMeetingModal.isDeleting ? 'Deleting...' : 'Yes, Delete Meeting'}
+                {deleteMeetingModal.isDeleting ? 'Deleting...' : 'Yes, Delete'}
               </button>
             </div>
           </div>

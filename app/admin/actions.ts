@@ -9,6 +9,10 @@ import {
   syncPreviouslyDeletedContactsServer,
 } from '../../lib/contacts-store';
 import {
+  syncPreviouslyDeletedBookingsServer,
+  markMultipleBookingsStatusServer,
+} from '../../lib/bookings-store';
+import {
   updateBookingStatusInSheet,
   deleteBookingFromSheet,
   deleteMultipleBookingsFromSheet,
@@ -57,6 +61,7 @@ export async function refreshContactsData() {
   verifyAuth();
   await Promise.allSettled([
     syncPreviouslyDeletedContactsServer(),
+    syncPreviouslyDeletedBookingsServer(),
     syncCouponsWithSheet(),
   ]);
   revalidateTag('sheet-contacts');
@@ -252,6 +257,18 @@ export async function deleteMultipleMeetingsAction(ids: string[]) {
     return { success: true, res };
   } catch (err: any) {
     return { success: false, error: err.message || 'Failed to delete meetings from Google Sheet' };
+  }
+}
+
+export async function updateMultipleMeetingsStatusAction(ids: string[], status: 'pending' | 'completed') {
+  verifyAuth();
+  try {
+    const res = await markMultipleBookingsStatusServer(ids, status);
+    revalidateTag('sheet-bookings');
+    revalidatePath('/admin');
+    return { success: true, res };
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Failed to update meetings status' };
   }
 }
 
