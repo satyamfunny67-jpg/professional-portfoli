@@ -2836,8 +2836,8 @@
     .cyber-glitch-title {
       font-family: 'Baloo 2', 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: clamp(2.2rem, 4.6vw, 4.4rem);
-      line-height: 1.0;
+      font-size: clamp(2.4rem, 4.8vw, 4.6rem);
+      line-height: 0.96;
       letter-spacing: -0.035em;
       color: #ffffff;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
@@ -3094,80 +3094,93 @@
       }
 
       .hero-bg-img {
-        object-position: 72% top !important;
+        object-position: 70% center !important;
       }
 
       #home .hero-ui,
       #home .hero-ui.shell {
         width: 100% !important;
         max-width: 100% !important;
-        padding: clamp(65px, 8vh, 75px) 14px 44px !important;
-        padding-left: 14px !important;
-        padding-right: 14px !important;
+        padding: clamp(70px, 10vh, 90px) clamp(16px, 5vw, 40px) clamp(40px, 6vh, 50px) !important;
         margin: 0 !important;
-        justify-content: flex-end !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: flex-start !important;
+        text-align: left !important;
       }
 
       #home .hero-copy {
         width: 100% !important;
-        max-width: 100% !important;
+        max-width: 680px !important;
         margin: 0 !important;
         padding: 0 !important;
+        text-align: left !important;
       }
 
       .hero-badge-row {
-        margin-bottom: 8px !important;
+        margin-bottom: 12px !important;
+        justify-content: flex-start !important;
+      }
+
+      .cyber-tag {
+        font-size: 10.5px !important;
+        padding: 5px 12px !important;
       }
 
       .cyber-glitch-title {
-        font-size: clamp(2.15rem, 8.2vw, 2.85rem) !important;
-        line-height: 1.02 !important;
-        margin-bottom: 10px !important;
+        font-size: clamp(2.3rem, 7.6vw, 3.4rem) !important;
+        line-height: 0.96 !important;
+        margin-bottom: 14px !important;
+        text-align: left !important;
       }
 
       .cyber-mission-panel {
         width: 100% !important;
-        max-width: 100% !important;
-        padding: 10px 14px !important;
-        margin-bottom: 12px !important;
+        max-width: 580px !important;
+        padding: 12px 16px !important;
+        margin-bottom: 14px !important;
       }
 
       .cyber-mission-panel p {
-        font-size: 14.5px !important;
+        font-size: clamp(14px, 3.6vw, 15.5px) !important;
         line-height: 1.6 !important;
+        text-align: left !important;
       }
 
       #home .hero-actions {
         width: 100% !important;
         display: flex !important;
         flex-direction: row !important;
-        gap: 8px !important;
-        margin: 0 0 12px 0 !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        margin: 0 0 14px 0 !important;
         padding: 0 !important;
         justify-content: flex-start !important;
-        align-items: stretch !important;
+        align-items: center !important;
       }
 
       #home .hero-actions .cyber-btn {
         margin: 0 !important;
-        flex: 1 1 calc(50% - 4px) !important;
-        min-width: 0 !important;
-        min-height: 42px !important;
-        padding: 0 10px !important;
-        font-size: 10.5px !important;
+        min-height: 44px !important;
+        padding: 0 20px !important;
+        font-size: 11.5px !important;
         white-space: nowrap !important;
-        letter-spacing: 0.04em !important;
+        letter-spacing: 0.06em !important;
         text-align: center !important;
       }
 
       .cyber-flow-hud {
-        gap: 4px !important;
-        padding: 4px 8px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 5px !important;
+        padding: 5px 10px !important;
         margin: 0 !important;
+        justify-content: flex-start !important;
       }
 
       .flow-cell {
-        font-size: 9px !important;
+        font-size: 9.5px !important;
         padding: 3px 6px !important;
       }
     }
@@ -3175,30 +3188,28 @@
     @media (max-width: 480px) {
       #home .hero-ui,
       #home .hero-ui.shell {
-        padding: 60px 12px 38px !important;
-        padding-left: 12px !important;
-        padding-right: 12px !important;
-        justify-content: flex-end !important;
+        padding: clamp(65px, 9vh, 75px) 14px clamp(36px, 5vh, 44px) !important;
+        justify-content: center !important;
       }
 
       .hero-badge-row {
-        margin-bottom: 6px !important;
+        margin-bottom: 10px !important;
       }
 
       .cyber-tag {
-        font-size: 9.5px !important;
-        padding: 4px 9px !important;
+        font-size: 10px !important;
+        padding: 4px 10px !important;
       }
 
       .cyber-glitch-title {
-        font-size: clamp(2.05rem, 8.8vw, 2.65rem) !important;
-        margin-bottom: 8px !important;
-        line-height: 1.02 !important;
+        font-size: clamp(2.15rem, 8.8vw, 2.75rem) !important;
+        margin-bottom: 12px !important;
+        line-height: 0.96 !important;
       }
 
       .cyber-mission-panel {
-        padding: 8px 12px !important;
-        margin-bottom: 10px !important;
+        padding: 10px 14px !important;
+        margin-bottom: 12px !important;
       }
 
       .cyber-mission-panel p {
@@ -3207,20 +3218,20 @@
       }
 
       #home .hero-actions {
-        margin: 0 0 10px 0 !important;
-        gap: 6px !important;
+        margin: 0 0 12px 0 !important;
+        gap: 8px !important;
         width: 100% !important;
         display: flex !important;
         flex-direction: row !important;
+        flex-wrap: wrap !important;
       }
 
       #home .hero-actions .cyber-btn {
-        flex: 1 1 calc(50% - 3px) !important;
-        min-width: 0 !important;
-        padding: 0 8px !important;
-        font-size: 9.8px !important;
-        min-height: 40px !important;
-        letter-spacing: 0.02em !important;
+        flex: 1 1 auto !important;
+        min-height: 42px !important;
+        padding: 0 14px !important;
+        font-size: 10.5px !important;
+        letter-spacing: 0.04em !important;
         white-space: nowrap !important;
       }
     }
@@ -5924,10 +5935,11 @@
             </div>
           </div>
 
-          <!-- Professional Heading (Solid, No Glow) -->
+          <!-- Professional Heading (3 Lines Across All Devices) -->
           <div class="hero-primary">
             <h1 class="cyber-glitch-title">
-              <span class="title-line">BUILD SOMETHING</span>
+              <span class="title-line">BUILD</span>
+              <span class="title-line">SOMETHING</span>
               <span class="title-line title-gradient"><em>WORTH BUILDING.</em></span>
             </h1>
           </div>
