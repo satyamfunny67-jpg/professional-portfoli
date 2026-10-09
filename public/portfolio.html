@@ -2692,7 +2692,7 @@
       }
     }
 
-    /* ==== AAA GAME CYBERPUNK RED THEME CINEMATIC HERO (100vh STRICT) ==== */
+    /* ==== PROFESSIONAL RED THEME HERO (100vh STRICT - CLEAN & NON-GLOWING) ==== */
     #home {
       position: relative;
       isolation: isolate;
@@ -2719,7 +2719,7 @@
       display: none !important;
     }
 
-    /* Full-Bleed Clean Video Canvas (Zero dark overlay) */
+    /* Video Background (Clean & Clear) */
     .cyber-video-backdrop {
       position: absolute;
       inset: 0;
@@ -2741,10 +2741,10 @@
       filter: none;
     }
 
-    /* Top Corner HUD Telemetry - RED THEME */
+    /* Top Corner Metadata (Clean & Professional) */
     .cyber-hud-frame {
       position: absolute;
-      top: clamp(65px, 8.5vh, 85px);
+      top: clamp(60px, 8vh, 80px);
       left: clamp(16px, 6vw, 100px);
       right: clamp(16px, 6vw, 100px);
       z-index: 8;
@@ -2757,70 +2757,69 @@
     .hud-corner {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font: 700 10.5px/1 'DM Mono', 'Chakra Petch', monospace;
-      color: #ff003c;
-      letter-spacing: 0.16em;
+      gap: 8px;
+      font: 700 10.5px/1 'DM Mono', monospace;
+      color: #ff1e42;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      text-shadow: 0 0 12px rgba(255, 0, 60, 0.85);
     }
 
     .hud-bracket {
-      font-size: 19px;
-      color: #ff003c;
+      font-size: 16px;
+      color: #ff1e42;
       font-weight: 800;
       line-height: 1;
-      text-shadow: 0 0 14px #ff003c;
     }
 
     .hud-code {
-      background: rgba(15, 0, 4, 0.78);
-      border: 1px solid rgba(255, 0, 60, 0.65);
+      background: rgba(10, 10, 14, 0.85);
+      border: 1px solid rgba(255, 30, 66, 0.6);
       border-radius: 0px !important;
-      padding: 4px 9px;
+      padding: 4px 8px;
       backdrop-filter: blur(8px);
       color: #ffffff;
-      box-shadow: 0 0 14px rgba(255, 0, 60, 0.35);
     }
 
-    /* Audio Mute / Unmute Button - RED THEME (No curve corners) */
+    /* Audio Toggle Button (Clean Red Accent) */
     .hud-audio-toggle {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       padding: 5px 12px;
-      background: rgba(15, 0, 4, 0.88);
-      border: 1px solid #ff003c;
+      background: rgba(10, 10, 14, 0.88);
+      border: 1px solid #ff1e42;
       border-radius: 0px !important;
-      color: #ff003c;
+      color: #ffffff;
       font: 700 9.5px 'DM Mono', monospace;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       cursor: pointer;
       transition: all 0.2s ease;
-      box-shadow: 0 0 16px rgba(255, 0, 60, 0.45);
     }
 
     .hud-audio-toggle:hover {
-      background: #ff003c;
+      background: #ff1e42;
       color: #ffffff;
-      box-shadow: 0 0 25px rgba(255, 0, 60, 0.95);
     }
 
     .audio-bars {
       display: inline-flex;
       align-items: flex-end;
       gap: 2px;
-      height: 11px;
+      height: 10px;
     }
 
     .audio-bars i {
       display: inline-block;
       width: 2px;
       height: 4px;
-      background: currentColor;
+      background: #ff1e42;
       border-radius: 0px !important;
       transition: height 0.2s ease;
+    }
+
+    .hud-audio-toggle:hover .audio-bars i {
+      background: #ffffff;
     }
 
     .hud-audio-toggle.unmuted .audio-bars i:nth-child(1) {
@@ -2838,7 +2837,7 @@
 
     @keyframes audioWave {
       0% { height: 3px; }
-      100% { height: 11px; }
+      100% { height: 10px; }
     }
 
     /* Main Hero UI Container (Strict 100vh fitted) */
@@ -2853,23 +2852,23 @@
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      padding: clamp(72px, 11vh, 95px) clamp(20px, 8vw, 120px) clamp(45px, 7vh, 60px);
+      padding: clamp(68px, 10vh, 90px) clamp(20px, 8vw, 120px) clamp(40px, 6vh, 55px);
       box-sizing: border-box;
     }
 
     #home .hero-copy {
       position: relative;
       width: 100%;
-      max-width: 1050px;
+      max-width: 1000px;
       margin: 0;
       text-align: left;
     }
 
-    /* Eyebrow / Badges - RED THEME (NO CURVED CORNERS) */
+    /* Eyebrow / Badges - Clean & Sharp (NO CURVED CORNERS) */
     .hero-badge-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 16px;
     }
@@ -2877,71 +2876,63 @@
     .cyber-tag {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 14px;
-      background: rgba(15, 0, 4, 0.85);
-      border: 1px solid #ff003c;
+      gap: 9px;
+      padding: 6px 13px;
+      background: rgba(10, 10, 14, 0.88);
+      border: 1px solid #ff1e42;
       border-radius: 0px !important;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 0 18px rgba(255, 0, 60, 0.38), inset 0 0 10px rgba(255, 0, 60, 0.18);
-      font: 700 11px/1.2 'DM Mono', 'Chakra Petch', monospace;
-      letter-spacing: 0.14em;
-      color: #ff003c;
+      backdrop-filter: blur(10px);
+      font: 700 11px/1.2 'DM Mono', monospace;
+      letter-spacing: 0.12em;
+      color: #ffffff;
       text-transform: uppercase;
     }
 
     .cyber-dot {
-      width: 8px;
-      height: 8px;
-      background: #ff003c;
+      width: 7px;
+      height: 7px;
+      background: #ff1e42;
       border-radius: 0px !important;
-      box-shadow: 0 0 8px #ff003c, 0 0 16px #ff003c;
-      animation: cyberPulse 2s infinite ease-in-out;
-    }
-
-    @keyframes cyberPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     .cyber-tag-sep {
-      color: rgba(255, 255, 255, 0.35);
+      color: rgba(255, 255, 255, 0.3);
     }
 
     .cyber-tag-sub {
-      color: #ffffff;
-      font-weight: 600;
+      color: #e2e8f0;
+      font-weight: 500;
     }
 
     .cyber-fps-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      background: rgba(15, 0, 4, 0.8);
-      border: 1px solid rgba(255, 0, 60, 0.65);
+      gap: 5px;
+      padding: 6px 10px;
+      background: rgba(10, 10, 14, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 0px !important;
       font: 700 10.5px 'DM Mono', monospace;
-      letter-spacing: 0.12em;
-      color: #ff2a55;
+      letter-spacing: 0.1em;
+      color: #cbd5e1;
     }
 
     .fps-lbl {
-      color: rgba(255, 255, 255, 0.6);
+      color: rgba(255, 255, 255, 0.5);
       font-size: 9px;
     }
 
-    /* Epic AAA Heading - RED Glow */
+    /* Clean, Bold, Professional Heading (NO GLOWING TEXT) */
     .cyber-glitch-title {
-      font-family: 'Baloo 2', 'Chakra Petch', cursive, sans-serif;
+      font-family: 'Baloo 2', 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: clamp(2.85rem, 6.8vw, 6.8rem);
-      line-height: 0.93;
-      letter-spacing: -0.045em;
+      font-size: clamp(2.8rem, 6.2vw, 6.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
       color: #ffffff;
-      text-shadow: 0 4px 25px rgba(0, 0, 0, 0.95), 0 0 32px rgba(255, 0, 60, 0.45);
-      margin: 0 0 18px;
-      max-width: 1050px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      margin: 0 0 16px;
+      max-width: 1000px;
     }
 
     .title-line {
@@ -2950,44 +2941,42 @@
 
     .title-line.title-gradient em {
       font-style: normal;
-      background: linear-gradient(125deg, #ffffff 0%, #ff4d6d 40%, #ff003c 75%, #ff758f 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      filter: drop-shadow(0 0 28px rgba(255, 0, 60, 0.8));
-      position: relative;
+      color: #ff1e42;
+      background: none;
+      -webkit-text-fill-color: initial;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      filter: none;
     }
 
-    /* Tactical Mission Statement Card - RED THEME (No curves!) */
+    /* Professional Mission Card (No curves, clean solid borders) */
     .cyber-mission-panel {
-      max-width: 630px;
+      max-width: 620px;
       padding: 13px 18px;
-      background: rgba(15, 0, 4, 0.82);
-      border-left: 3.5px solid #ff003c;
-      border-top: 1px solid rgba(255, 0, 60, 0.4);
-      border-right: 1px solid rgba(255, 0, 60, 0.2);
-      border-bottom: 1px solid rgba(255, 0, 60, 0.4);
+      background: rgba(10, 10, 14, 0.85);
+      border-left: 3.5px solid #ff1e42;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 0px !important;
       backdrop-filter: blur(12px);
-      margin-bottom: 22px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 18px rgba(255, 0, 60, 0.18);
+      margin-bottom: 20px;
     }
 
     .cyber-mission-panel p {
-      font-size: clamp(14px, 1.22vw, 16.5px);
+      font-size: clamp(14.5px, 1.2vw, 16.5px);
       line-height: 1.65;
-      color: #f1f5f9;
+      color: #e2e8f0;
       margin: 0;
       font-weight: 500;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
     }
 
-    /* Tactical CTA Buttons - RED THEME (Zero Curved Corners) */
+    /* Clean Action Buttons (Sharp, Solid, Professional) */
     #home .hero-actions {
       display: flex;
-      gap: 14px;
+      gap: 13px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       align-items: center;
     }
 
@@ -2996,48 +2985,45 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      min-height: 50px;
-      padding: 0 26px;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 25px;
       border-radius: 0px !important;
-      font: 800 12px/1 'DM Mono', 'Chakra Petch', monospace;
-      letter-spacing: 0.12em;
+      font: 800 12px/1 'DM Mono', sans-serif;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.2s ease;
       text-decoration: none;
       box-sizing: border-box;
     }
 
     .cyber-btn-primary {
-      background: #ff003c;
+      background: #ff1e42;
       color: #ffffff;
-      border: 1px solid #ff003c;
-      box-shadow: 0 0 28px rgba(255, 0, 60, 0.8), inset 0 0 15px rgba(255, 255, 255, 0.4);
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      border: 1px solid #ff1e42;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
 
     .cyber-btn-primary:hover {
       background: #ffffff;
-      color: #ff003c;
-      transform: translateY(-3px);
-      box-shadow: 0 0 42px rgba(255, 0, 60, 0.95), inset 0 0 20px rgba(255, 0, 60, 0.6);
+      color: #0c0d12;
+      border-color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
     }
 
     .cyber-btn-secondary {
-      background: rgba(15, 0, 4, 0.85);
+      background: rgba(10, 10, 14, 0.85);
       color: #ffffff;
-      border: 1.5px solid #ff003c;
-      box-shadow: 0 0 20px rgba(255, 0, 60, 0.35);
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      border: 1.5px solid #ff1e42;
       backdrop-filter: blur(10px);
     }
 
     .cyber-btn-secondary:hover {
-      background: #ff003c;
+      background: #ff1e42;
       color: #ffffff;
-      transform: translateY(-3px);
-      box-shadow: 0 0 35px rgba(255, 0, 60, 0.85);
+      transform: translateY(-2px);
     }
 
     .btn-icon {
@@ -3054,53 +3040,51 @@
       transform: translateX(4px);
     }
 
-    /* Cyber Flow Strip / Pipeline - RED THEME (No curves!) */
+    /* Clean Flow Strip / Pipeline (No curves!) */
     .cyber-flow-hud {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
-      background: rgba(15, 0, 4, 0.85);
-      border: 1px solid rgba(255, 0, 60, 0.5);
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(10, 10, 14, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 0px !important;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
       flex-wrap: wrap;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
     }
 
     .flow-cell {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 9px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      gap: 5px;
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 0px !important;
       font: 700 10px 'DM Mono', monospace;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.03);
       transition: all 0.2s ease;
     }
 
     .flow-cell.active,
     .flow-cell:hover {
-      border-color: #ff003c;
+      border-color: #ff1e42;
       color: #ffffff;
-      background: rgba(255, 0, 60, 0.28);
-      box-shadow: 0 0 14px rgba(255, 0, 60, 0.55);
+      background: rgba(255, 30, 66, 0.25);
     }
 
     .cell-idx {
-      color: #ff003c;
+      color: #ff1e42;
       font-weight: 800;
     }
 
     .flow-arrow {
-      color: #ff003c;
+      color: #ff1e42;
       font-size: 9px;
     }
 
-    /* Bottom HUD Bar - RED THEME (No curves!) */
+    /* Bottom HUD Bar (Clean & Sharp) */
     .cyber-bottom-bar {
       position: absolute;
       bottom: 0;
@@ -3110,14 +3094,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px clamp(20px, 8vw, 120px);
-      background: rgba(10, 0, 3, 0.9);
-      border-top: 1px solid rgba(255, 0, 60, 0.4);
+      padding: 8px clamp(20px, 8vw, 120px);
+      background: rgba(10, 10, 14, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 0px !important;
       font: 600 10px 'DM Mono', monospace;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: #94a3b8;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
     }
 
     .bottom-hud-item {
@@ -3129,13 +3113,12 @@
     .hud-indicator.live {
       width: 6px;
       height: 6px;
-      background: #ff003c;
+      background: #ff1e42;
       border-radius: 0px !important;
-      box-shadow: 0 0 10px #ff003c;
     }
 
     .hud-scroll-btn {
-      color: #ff003c;
+      color: #ff1e42;
       text-decoration: none;
       transition: 0.2s ease;
       font-weight: 700;
@@ -3143,57 +3126,52 @@
 
     .hud-scroll-btn:hover {
       color: #ffffff;
-      text-shadow: 0 0 12px #ff003c;
     }
 
-    /* Navbar Red Cyber Glass Adaptation over Hero */
+    /* Navbar Red Glass over Hero */
     .nav:not(.scrolled) {
-      background: rgba(15, 0, 4, 0.85) !important;
-      border: 1px solid rgba(255, 0, 60, 0.48) !important;
+      background: rgba(10, 10, 14, 0.88) !important;
+      border: 1px solid rgba(255, 30, 66, 0.4) !important;
       border-radius: 0px !important;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), inset 0 0 15px rgba(255, 0, 60, 0.12) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
       color: #ffffff !important;
-      backdrop-filter: blur(16px) !important;
+      backdrop-filter: blur(14px) !important;
     }
 
     .nav:not(.scrolled) .brand {
       color: #ffffff !important;
-      text-shadow: 0 0 12px rgba(255, 0, 60, 0.65) !important;
     }
 
     .nav:not(.scrolled) .brand-mark {
       border-radius: 0px !important;
-      background: #ff003c !important;
+      background: #ff1e42 !important;
       color: #ffffff !important;
-      box-shadow: 0 0 18px rgba(255, 0, 60, 0.95) !important;
     }
 
     .nav:not(.scrolled) .nav-links a {
-      color: #f1f5f9 !important;
+      color: #e2e8f0 !important;
     }
 
     .nav:not(.scrolled) .nav-links a:hover {
-      color: #ff003c !important;
-      text-shadow: 0 0 10px #ff003c !important;
+      color: #ff1e42 !important;
     }
 
     .nav:not(.scrolled) .nav-cta {
       border-radius: 0px !important;
-      background: #ff003c !important;
+      background: #ff1e42 !important;
       color: #ffffff !important;
-      border: 1px solid #ff003c !important;
-      box-shadow: 0 0 20px rgba(255, 0, 60, 0.7) !important;
+      border: 1px solid #ff1e42 !important;
       font-weight: 800 !important;
     }
 
     .nav:not(.scrolled) .menu {
-      color: #ff003c !important;
+      color: #ff1e42 !important;
     }
 
-    /* Responsive Rules for Red Cyber Hero (Strict 100vh) */
+    /* Responsive Rules for Professional Hero (Strict 100vh) */
     @media (max-width: 900px) {
       .cyber-hud-frame {
-        top: 68px;
+        top: 65px;
       }
       .cyber-bottom-bar .desktop-only {
         display: none !important;
@@ -3211,19 +3189,19 @@
       }
 
       #home .hero-ui {
-        padding: clamp(68px, 9vh, 84px) 16px clamp(42px, 6vh, 52px) !important;
+        padding: clamp(64px, 8.5vh, 80px) 16px clamp(38px, 5.5vh, 48px) !important;
         justify-content: center !important;
       }
 
       .cyber-glitch-title {
-        font-size: clamp(2.3rem, 8.5vw, 3.4rem) !important;
+        font-size: clamp(2.2rem, 8.2vw, 3.2rem) !important;
         line-height: 1.02 !important;
-        margin-bottom: 14px !important;
+        margin-bottom: 12px !important;
       }
 
       .cyber-mission-panel {
         padding: 10px 14px !important;
-        margin-bottom: 16px !important;
+        margin-bottom: 15px !important;
       }
 
       .cyber-mission-panel p {
@@ -3233,11 +3211,11 @@
 
       #home .hero-actions {
         gap: 10px !important;
-        margin-bottom: 16px !important;
+        margin-bottom: 15px !important;
       }
 
       .cyber-btn {
-        min-height: 45px !important;
+        min-height: 44px !important;
         padding: 0 18px !important;
         font-size: 11px !important;
       }
@@ -3259,12 +3237,12 @@
 
     @media (max-width: 480px) {
       #home .hero-ui {
-        padding: 64px 12px 38px !important;
+        padding: 60px 12px 34px !important;
       }
 
       .hero-badge-row {
         gap: 6px !important;
-        margin-bottom: 10px !important;
+        margin-bottom: 8px !important;
       }
 
       .cyber-tag {
@@ -3286,20 +3264,20 @@
       }
 
       .cyber-glitch-title {
-        font-size: clamp(2rem, 8.8vw, 2.65rem) !important;
-        margin-bottom: 10px !important;
+        font-size: clamp(1.95rem, 8.5vw, 2.5rem) !important;
+        margin-bottom: 8px !important;
       }
 
       #home .hero-actions .cyber-btn {
         flex: 1 1 calc(50% - 5px) !important;
-        min-width: 130px !important;
+        min-width: 125px !important;
         padding: 0 10px !important;
-        font-size: 10.5px !important;
+        font-size: 10px !important;
       }
 
       .cyber-bottom-bar {
         font-size: 8px !important;
-        padding: 6px 10px !important;
+        padding: 5px 10px !important;
       }
     }
   </style>
@@ -5991,41 +5969,41 @@
         </video>
       </div>
 
-      <!-- Tactical Top Corner HUD Telemetry -->
+      <!-- Top Corner Status Bar (Clean & Sharp) -->
       <div class="cyber-hud-frame">
         <div class="hud-corner hud-tl">
           <span class="hud-bracket">┌</span>
-          <span class="hud-code">[ SYS_CORE // V4.9.2 ]</span>
+          <span class="hud-code">[ SYSTEM ACTIVE // V4.9 ]</span>
         </div>
         <div class="hud-corner hud-tr">
-          <span class="hud-code">[ LOC: 25.1764°N 80.8667°E ]</span>
+          <span class="hud-code">[ CHITRAKOOT // WORLDWIDE ]</span>
           <button id="hero-audio-btn" class="hud-audio-toggle" type="button" aria-label="Toggle Hero Audio">
             <span class="audio-bars"><i></i><i></i><i></i><i></i></span>
-            <span class="audio-text">SOUND // MUTE</span>
+            <span class="audio-text">SOUND: MUTE</span>
           </button>
           <span class="hud-bracket">┐</span>
         </div>
       </div>
 
-      <!-- Main Tactical UI Layer -->
+      <!-- Main Professional UI Layer -->
       <div class="shell content hero-ui">
         <div class="hero-copy">
           
-          <!-- Tactical Eyebrow Badges (No curved corners) -->
+          <!-- Professional Eyebrow Badges (No curved corners) -->
           <div class="hero-badge-row">
             <div class="cyber-tag">
               <span class="cyber-dot"></span>
-              <span>SYS // MISSION_READY</span>
+              <span>FULL-STACK &amp; SYSTEM ARCHITECTURE</span>
               <span class="cyber-tag-sep">|</span>
-              <span class="cyber-tag-sub">WEBSITES · AI AGENTS · NEXT-GEN ARCHITECTURE</span>
+              <span class="cyber-tag-sub">WEBSITES · APPS · AI AGENTS</span>
             </div>
             <div class="cyber-fps-tag">
               <span class="fps-val">60 FPS</span>
-              <span class="fps-lbl">ULTRA_HD</span>
+              <span class="fps-lbl">LIVE</span>
             </div>
           </div>
 
-          <!-- Epic AAA Heading -->
+          <!-- Professional Heading (Solid, No Glow) -->
           <div class="hero-primary">
             <h1 class="cyber-glitch-title">
               <span class="title-line">BUILD SOMETHING</span>
@@ -6033,28 +6011,26 @@
             </h1>
           </div>
 
-          <!-- Secondary Tactical Content -->
+          <!-- Description & CTA Panel -->
           <div class="hero-secondary">
             <div class="cyber-mission-panel">
-              <p>You bring the vision. We engineer the architecture, solve the bottleneck, and turn complex ideas into high-octane production web apps, Android systems, and autonomous AI agents.</p>
+              <p>You bring the vision. We design the architecture, engineer the solution, and build high-performance web applications, Android systems, and AI automation.</p>
             </div>
 
-            <!-- Tactical Cyberpunk CTA Buttons (Zero Curved Corners) -->
+            <!-- Professional CTA Buttons (Sharp, Solid, No Glow) -->
             <div class="hero-actions">
               <a class="cyber-btn cyber-btn-primary" href="#work">
-                <span class="btn-icon">▲</span>
-                <span>EXPLORE MISSIONS // 01—08</span>
+                <span>EXPLORE MY WORK</span>
                 <span class="btn-arrow">→</span>
               </a>
 
               <a class="cyber-btn cyber-btn-secondary" href="#book">
-                <span class="btn-icon">⚡</span>
                 <span>BOOK CONSULTATION</span>
                 <span class="btn-arrow">→</span>
               </a>
             </div>
 
-            <!-- Tactical Flow Strip / Pipeline (No Curves) -->
+            <!-- Pipeline Flow Strip (Clean & Sharp) -->
             <div class="cyber-flow-hud">
               <div class="flow-cell active">
                 <span class="cell-idx">01</span>
@@ -6063,7 +6039,7 @@
               <span class="flow-arrow">▶</span>
               <div class="flow-cell">
                 <span class="cell-idx">02</span>
-                <span class="cell-name">ARCHITECT</span>
+                <span class="cell-name">PLAN</span>
               </div>
               <span class="flow-arrow">▶</span>
               <div class="flow-cell">
@@ -6081,17 +6057,17 @@
         </div>
       </div>
 
-      <!-- Bottom Tactical HUD Ticker / Indicators -->
+      <!-- Bottom Status Bar -->
       <div class="cyber-bottom-bar">
         <div class="bottom-hud-item">
           <span class="hud-indicator live"></span>
-          <span>LIVE CORE // FULL STACK &amp; SYSTEM DESIGN</span>
+          <span>PRODUCTION-READY SYSTEMS // NEXT.JS · REACT · NODE.JS · AI</span>
         </div>
         <div class="bottom-hud-item desktop-only">
-          <span>● STACK: MERN · NEXT.JS · REACT NATIVE · POSTGRES · AI AGENTS</span>
+          <span>AVAILABLE FOR NEW CLIENTS &amp; CONTRACTS</span>
         </div>
         <div class="bottom-hud-scroll">
-          <a href="#about" class="hud-scroll-btn">[ SCROLL_DOWN // ▼ ]</a>
+          <a href="#about" class="hud-scroll-btn">[ SCROLL DOWN // ▼ ]</a>
         </div>
       </div>
     </section>
@@ -7390,11 +7366,11 @@
             video.muted = false;
             video.volume = 0.85;
             audioBtn.classList.add('unmuted');
-            if (txt) txt.textContent = 'SOUND // LIVE';
+            if (txt) txt.textContent = 'SOUND: LIVE';
           } else {
             video.muted = true;
             audioBtn.classList.remove('unmuted');
-            if (txt) txt.textContent = 'SOUND // MUTE';
+            if (txt) txt.textContent = 'SOUND: MUTE';
           }
         });
       }
