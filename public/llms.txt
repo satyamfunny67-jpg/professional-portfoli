@@ -30,6 +30,7 @@ Representative work & client platforms:
 - Luma Market Wholesale & Retail E-Commerce: https://demo-wholesale-ecommerce-nine.vercel.app/
 - Harit Organics Herbal Wellness Landing Page: https://uttamongithb.github.io/harit-organic-landing-page/
 - Vriksha Plywood Industries B2B Landing Page: https://uttamongithb.github.io/VRIKSHA-plywood-landingpage/
+- Aangan Private Real Estate Landing Page: https://uttamongithb.github.io/aangan-real-estate-landingpage/
 - Uttam Bhartiya portfolio & mission control: https://www.uttambhartiya.in/
 
 Core capabilities:
