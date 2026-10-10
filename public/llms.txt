@@ -20,6 +20,7 @@ Representative work & client platforms:
 - Red Brigade Lucknow website: https://redbrigade-lucknow.org/
 - Shishu Vidya Niketan website: https://www.shishuvidyaniketan.in/
 - Paramount Coaching website: https://www.paramountcoaching.co.in/
+- Luma Market Wholesale & Retail E-Commerce: https://demo-wholesale-ecommerce-nine.vercel.app/
 - Bean & Brew Artisan Cafe (Light Theme): https://uttamongithb.github.io/coffee-light-theme-landing-page/
 - Bean & Brew Roastery (Dark Theme): https://uttamongithb.github.io/coffee-dark-theme-landing-page-/
 - AURUM Cinematic Dining: https://restaurant-demo-kappa-ten.vercel.app/
@@ -27,7 +28,6 @@ Representative work & client platforms:
 - SamMegh Technologies Agency Redesign: https://sammegh-redesign.vercel.app/
 - Aster Grove School Modern Landing Page: https://uttamongithb.github.io/school-website-landing-page/
 - Brightwood Public School CBSE Landing Page: https://uttamongithb.github.io/school-website-landing-page-1/
-- Luma Market Wholesale & Retail E-Commerce: https://demo-wholesale-ecommerce-nine.vercel.app/
 - Harit Organics Herbal Wellness Landing Page: https://uttamongithb.github.io/harit-organic-landing-page/
 - Vriksha Plywood Industries B2B Landing Page: https://uttamongithb.github.io/VRIKSHA-plywood-landingpage/
 - Aangan Private Real Estate Landing Page: https://uttamongithb.github.io/aangan-real-estate-landingpage/
