@@ -25,6 +25,9 @@ Representative work & client platforms:
 - AURUM Cinematic Dining: https://restaurant-demo-kappa-ten.vercel.app/
 - Kuncha Studio Ethnic Fashion Store: https://kuncha-studio.vercel.app/
 - SamMegh Technologies Agency Redesign: https://sammegh-redesign.vercel.app/
+- Aster Grove School Modern Landing Page: https://uttamongithb.github.io/school-website-landing-page/
+- Aster Grove School Learning & Campus Portal: https://uttamongithb.github.io/school-website-landing-page-1/
+- Luma Market Wholesale & Retail E-Commerce: https://demo-wholesale-ecommerce-nine.vercel.app/
 - Uttam Bhartiya portfolio & mission control: https://www.uttambhartiya.in/
 
 Core capabilities:
