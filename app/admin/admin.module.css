@@ -1555,6 +1555,422 @@
   box-shadow: 2px 2px 0 rgba(24, 33, 59, 0.2);
 }
 
+/* ──────── Meeting Table Actions & Dropdown Menu ──────── */
+.actionBtnView {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  border: 1.5px solid #18213b;
+  background: #4d78ff;
+  color: #fff;
+  box-shadow: 2px 2px 0 #18213b;
+  text-decoration: none;
+}
+
+.actionBtnView:hover {
+  background: #3964f0;
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #18213b;
+}
+
+.actionMenuWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.actionBtnMore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1.5px solid #18213b;
+  background: #fff;
+  color: #18213b;
+  box-shadow: 2px 2px 0 #18213b;
+  padding: 0;
+}
+
+.actionBtnMore:hover,
+.actionBtnMoreActive {
+  background: #f0f3ff;
+  color: #4d78ff;
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #18213b;
+}
+
+.actionDropdownMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: #fffdfb;
+  border: 2px solid #18213b;
+  border-radius: 12px;
+  box-shadow: 4px 6px 0 #18213b;
+  padding: 6px;
+  min-width: 195px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.dropdownMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #18213b;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  text-decoration: none;
+  width: 100%;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.dropdownMenuItem:hover {
+  background: #f0f3ff;
+  color: #4d78ff;
+}
+
+.dropdownMenuItemDanger {
+  color: #ff4d4f;
+}
+
+.dropdownMenuItemDanger:hover {
+  background: #fff0f0;
+  color: #d84538;
+}
+
+.dropdownMenuDivider {
+  height: 1px;
+  background: rgba(24, 33, 59, 0.1);
+  margin: 4px 0;
+}
+
+/* ──────── Meeting Details Popup Modal ──────── */
+.meetingModalCard {
+  max-width: 680px;
+  width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+.meetingModalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px dashed rgba(24, 33, 59, 0.12);
+}
+
+.meetingModalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.meetingDetailCardPrimary {
+  background: #f4f0ff;
+  border: 2px solid #8960f7;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.meetingDetailCardRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.meetingScheduleIcon {
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  border: 2px solid #8960f7;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 2px 2px 0 #8960f7;
+}
+
+.meetingActionLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(137, 96, 247, 0.3);
+}
+
+.joinMeetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #4d78ff;
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid #18213b;
+  box-shadow: 2px 2px 0 #18213b;
+  transition: all 0.2s ease;
+}
+
+.joinMeetBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #18213b;
+  background: #3964f0;
+}
+
+.calendarEventBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: #18213b;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid #18213b;
+  box-shadow: 2px 2px 0 #18213b;
+  transition: all 0.2s ease;
+}
+
+.calendarEventBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #18213b;
+  background: #f4f5f8;
+}
+
+.meetingDetailsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .meetingDetailsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.meetingDetailBox {
+  background: #fff;
+  border: 1.5px solid #18213b;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 2px 2px 0 #18213b;
+}
+
+.meetingDetailBox label {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #737b91;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.paymentPaidPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #e6f4ea;
+  color: #137333;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.paymentFreePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #fdf2c2;
+  color: #8c6000;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.meetingBusinessSection {
+  background: #fffdf5;
+  border: 1.5px solid #18213b;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 2px 2px 0 #18213b;
+}
+
+.meetingBusinessGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .meetingBusinessGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.businessDetailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.businessDetailItem span {
+  font-size: 11px;
+  color: #737b91;
+  font-weight: 600;
+}
+
+.businessDetailItem strong {
+  color: #18213b;
+  font-weight: 700;
+}
+
+.meetingNotesBox {
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid rgba(24, 33, 59, 0.15);
+  border-radius: 8px;
+  font-size: 13px;
+  color: #18213b;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.meetingModalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 2px dashed rgba(24, 33, 59, 0.12);
+}
+
+.btnMarkDone {
+  background: #e8f9f1;
+  color: #1d7e52;
+  border: 1.5px solid #1d7e52;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 2px 2px 0 #1d7e52;
+  transition: all 0.2s ease;
+}
+
+.btnMarkDone:hover {
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #1d7e52;
+}
+
+.btnMarkPending {
+  background: #fdf2c2;
+  color: #8c6000;
+  border: 1.5px solid #8c6000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 2px 2px 0 #8c6000;
+  transition: all 0.2s ease;
+}
+
+.btnMarkPending:hover {
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #8c6000;
+}
+
+.btnDeleteMeeting {
+  background: #fff0f0;
+  color: #d84538;
+  border: 1.5px solid #d84538;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 2px 2px 0 #d84538;
+  transition: all 0.2s ease;
+}
+
+.btnDeleteMeeting:hover {
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #d84538;
+}
+
+.btnCloseModal {
+  background: #fff;
+  color: #18213b;
+  border: 1.5px solid #18213b;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #18213b;
+  transition: all 0.2s ease;
+}
+
+.btnCloseModal:hover {
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #18213b;
+  background: #f4f5f8;
+}
+
 
 
 

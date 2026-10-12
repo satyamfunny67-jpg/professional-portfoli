@@ -1,5 +1,5 @@
-import { getBookingsFromSheet, getContactsFromSheet, getVisitorsFromSheet, getCouponsFromSheet } from '../../lib/google-sheets';
-import { CouponItem } from '../../lib/coupons';
+import { getBookingsFromSheet, getContactsFromSheet, getVisitorsFromSheet } from '../../lib/google-sheets';
+import { CouponItem, getCouponsList, ensureCouponsFile } from '../../lib/coupons';
 import { checkAdminAuth } from '../../lib/admin-auth';
 import AdminDashboard from './AdminDashboard';
 import LoginForm from './LoginForm';
@@ -23,23 +23,39 @@ export default async function AdminPage() {
   let error: string | null = null;
 
   try {
-    const [contactsData, visitorsData, bookingsData, couponsData] = await Promise.all([
+    const [contactsRes, visitorsRes, bookingsRes, couponsRes] = await Promise.allSettled([
       getContactsFromSheet(),
       getVisitorsFromSheet(),
       getBookingsFromSheet(),
-      getCouponsFromSheet(),
+      getCouponsList(),
     ]);
-    contacts = contactsData;
-    visitors = visitorsData;
-    bookings = bookingsData;
-    coupons = couponsData;
+
+    if (contactsRes.status === 'fulfilled') {
+      contacts = contactsRes.value;
+    } else {
+      console.warn('[admin] Contacts fetch warning:', contactsRes.reason);
+    }
+
+    if (visitorsRes.status === 'fulfilled') {
+      visitors = visitorsRes.value;
+    } else {
+      console.warn('[admin] Visitors fetch warning:', visitorsRes.reason);
+    }
+
+    if (bookingsRes.status === 'fulfilled') {
+      bookings = bookingsRes.value;
+    } else {
+      console.warn('[admin] Bookings fetch warning:', bookingsRes.reason);
+    }
+
+    if (couponsRes.status === 'fulfilled') {
+      coupons = couponsRes.value;
+    } else {
+      coupons = ensureCouponsFile();
+    }
   } catch (err: any) {
     error = err.message || 'Failed to fetch data';
-    try {
-      coupons = await getCouponsFromSheet();
-    } catch {
-      coupons = [];
-    }
+    coupons = ensureCouponsFile();
   }
 
   return (

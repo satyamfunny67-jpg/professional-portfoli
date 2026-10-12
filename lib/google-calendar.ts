@@ -55,10 +55,12 @@ interface CachedFreeBusy {
 }
 
 let freeBusyCache: CachedFreeBusy | null = null;
-const FREEBUSY_CACHE_TTL_MS = 60 * 1000; // 60 seconds
+const FREEBUSY_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes (auto-cleared on booking)
+let inFlightFreeBusyPromise: Promise<BusyInterval[]> | null = null;
 
 export function clearFreeBusyCache() {
   freeBusyCache = null;
+  inFlightFreeBusyPromise = null;
 }
 
 /** Busy blocks on the host calendar between two instants. */
@@ -78,6 +80,16 @@ export async function getBusyIntervals(timeMin: Date, timeMax: Date): Promise<Bu
     return freeBusyCache.busy.filter((b) => b.start < reqMaxMs && b.end > reqMinMs);
   }
 
+  // Deduplication: if another query for the calendar horizon is already in progress, await it
+  if (inFlightFreeBusyPromise) {
+    try {
+      const allBusy = await inFlightFreeBusyPromise;
+      return allBusy.filter((b) => b.start < reqMaxMs && b.end > reqMinMs);
+    } catch (_) {
+      // If the in-flight query fails, continue to execute a fresh one below
+    }
+  }
+
   // Google Calendar's freebusy endpoint strictly enforces a maximum time range
   // of ~3 months (approx 90 days). If timeMax - timeMin exceeds this, Google returns:
   // "400 Bad Request: The requested time range is too long."
@@ -88,48 +100,58 @@ export async function getBusyIntervals(timeMin: Date, timeMax: Date): Promise<Bu
   const queryMinMs = Math.min(reqMinMs, now - 12 * 60 * 60 * 1000);
   const queryMaxMs = Math.max(reqMaxMs, now + (horizonDays + 2) * 24 * 60 * 60 * 1000);
 
-  const MAX_CHUNK_MS = 45 * 24 * 60 * 60 * 1000; // 45 days per request
-  const chunks: { min: Date; max: Date }[] = [];
-  let curStart = queryMinMs;
-  while (curStart < queryMaxMs) {
-    const curEnd = Math.min(curStart + MAX_CHUNK_MS, queryMaxMs);
-    chunks.push({ min: new Date(curStart), max: new Date(curEnd) });
-    curStart = curEnd;
-  }
+  const executeFetch = async (): Promise<BusyInterval[]> => {
+    const MAX_CHUNK_MS = 45 * 24 * 60 * 60 * 1000; // 45 days per request
+    const chunks: { min: Date; max: Date }[] = [];
+    let curStart = queryMinMs;
+    while (curStart < queryMaxMs) {
+      const curEnd = Math.min(curStart + MAX_CHUNK_MS, queryMaxMs);
+      chunks.push({ min: new Date(curStart), max: new Date(curEnd) });
+      curStart = curEnd;
+    }
 
-  const calendar = getCalendarClient();
-  const chunkResponses = await Promise.all(
-    chunks.map(async ({ min, max }) => {
-      const res = await calendar.freebusy.query({
-        requestBody: {
-          timeMin: min.toISOString(),
-          timeMax: max.toISOString(),
-          timeZone: bookingConfig.timeZone,
-          items: [{ id: bookingConfig.calendarId }],
-        },
-      });
-      const calendars = res.data.calendars || {};
-      const entry = calendars[bookingConfig.calendarId] || Object.values(calendars)[0];
-      return entry?.busy || [];
-    })
-  );
+    const calendar = getCalendarClient();
+    const chunkResponses = await Promise.all(
+      chunks.map(async ({ min, max }) => {
+        const res = await calendar.freebusy.query({
+          requestBody: {
+            timeMin: min.toISOString(),
+            timeMax: max.toISOString(),
+            timeZone: bookingConfig.timeZone,
+            items: [{ id: bookingConfig.calendarId }],
+          },
+        });
+        const calendars = res.data.calendars || {};
+        const entry = calendars[bookingConfig.calendarId] || Object.values(calendars)[0];
+        return entry?.busy || [];
+      })
+    );
 
-  const allBusy: BusyInterval[] = chunkResponses
-    .flat()
-    .filter((b) => b.start && b.end)
-    .map((b) => ({
-      start: new Date(b.start as string).getTime(),
-      end: new Date(b.end as string).getTime(),
-    }));
+    const allBusy: BusyInterval[] = chunkResponses
+      .flat()
+      .filter((b) => b.start && b.end)
+      .map((b) => ({
+        start: new Date(b.start as string).getTime(),
+        end: new Date(b.end as string).getTime(),
+      }));
 
-  freeBusyCache = {
-    timestamp: Date.now(),
-    timeMin: queryMinMs,
-    timeMax: queryMaxMs,
-    busy: allBusy,
+    freeBusyCache = {
+      timestamp: Date.now(),
+      timeMin: queryMinMs,
+      timeMax: queryMaxMs,
+      busy: allBusy,
+    };
+
+    return allBusy;
   };
 
-  return allBusy.filter((b) => b.start < reqMaxMs && b.end > reqMinMs);
+  inFlightFreeBusyPromise = executeFetch();
+  try {
+    const allBusy = await inFlightFreeBusyPromise;
+    return allBusy.filter((b) => b.start < reqMaxMs && b.end > reqMinMs);
+  } finally {
+    inFlightFreeBusyPromise = null;
+  }
 }
 
 export interface CreateMeetingInput {

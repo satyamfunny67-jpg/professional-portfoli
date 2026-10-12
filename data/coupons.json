@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "cpn_72f0aa22ac",
+    "code": "UTTAM2998",
+    "type": "flat",
+    "value": 2998,
+    "description": "for testing",
+    "isActive": true,
+    "expiresAt": null,
+    "maxUses": null,
+    "usedCount": 1,
+    "createdAt": "2026-10-11T10:46:31.749Z",
+    "updatedAt": "2026-10-11T12:02:01.651Z"
+  }
+]

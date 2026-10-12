@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   logout,
@@ -50,6 +50,9 @@ import {
   Calendar,
   AlertCircle,
   Clock,
+  Eye,
+  MoreVertical,
+  Video,
 } from 'lucide-react';
 
 type AdminView = 'dashboard' | 'messages' | 'meetings' | 'coupons' | 'visitors';
@@ -122,6 +125,16 @@ export default function AdminDashboard({
   // Meeting bookings state
   const [bookings, setBookings] = useState<Booking[]>(initialBookings || []);
   const [selectedMeetingIds, setSelectedMeetingIds] = useState<string[]>([]);
+  const [viewMeetingModal, setViewMeetingModal] = useState<Booking | null>(null);
+  const [activeMeetingMenuId, setActiveMeetingMenuId] = useState<string | null>(null);
+
+  // Close three-dot action menu when clicking anywhere outside
+  useEffect(() => {
+    const handleGlobalClick = () => setActiveMeetingMenuId(null);
+    window.addEventListener('click', handleGlobalClick);
+    return () => window.removeEventListener('click', handleGlobalClick);
+  }, []);
+
   const [deleteMeetingModal, setDeleteMeetingModal] = useState<{
     open: boolean;
     ids: string[];
@@ -291,6 +304,7 @@ export default function AdminDashboard({
       const status = c.status || c[5] || 'pending';
       const name = (c.name || c[1] || '').toLowerCase();
       const email = (c.email || c[2] || '').toLowerCase();
+      const subject = (c.subject || '').toLowerCase();
       const message = (c.message || c[4] || '').toLowerCase();
 
       if (filterStatus !== 'all' && status !== filterStatus) {
@@ -298,7 +312,7 @@ export default function AdminDashboard({
       }
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
-        return name.includes(q) || email.includes(q) || message.includes(q);
+        return name.includes(q) || email.includes(q) || message.includes(q) || subject.includes(q);
       }
       return true;
     });
@@ -1276,10 +1290,24 @@ export default function AdminDashboard({
                               </td>
                               <td>{contact[3] || '-'}</td>
                               <td style={{ maxWidth: '340px', lineHeight: '1.6', whiteSpace: 'pre-wrap' }}>
+                                {contact.subject && contact.subject !== 'New Message from Portfolio NextJS' && (
+                                  <div style={{ marginBottom: '6px' }}>
+                                    <span className={styles.badge} style={{ fontSize: '11px', padding: '2px 8px' }}>
+                                      {contact.subject}
+                                    </span>
+                                  </div>
+                                )}
                                 {contact[4] ? (
-                                  contact[4].startsWith('[Project:') ? (
+                                  contact[4].startsWith('[Subject:') ? (
                                     <div>
-                                      <span className={styles.badge} style={{ marginBottom: '8px' }}>
+                                      <span className={styles.badge} style={{ marginBottom: '6px', fontSize: '11px', padding: '2px 8px' }}>
+                                        {contact[4].split(']')[0].replace('[Subject:', '').trim()}
+                                      </span>
+                                      <div>{contact[4].split(']').slice(1).join(']').trim()}</div>
+                                    </div>
+                                  ) : contact[4].startsWith('[Project:') ? (
+                                    <div>
+                                      <span className={styles.badge} style={{ marginBottom: '6px', fontSize: '11px', padding: '2px 8px' }}>
                                         {contact[4].split(']')[0].replace('[Project:', '').trim()}
                                       </span>
                                       <div>{contact[4].split(']').slice(1).join(']').trim()}</div>
@@ -1440,8 +1468,8 @@ export default function AdminDashboard({
                   </span>
                 </div>
 
-                <div style={{ overflowX: 'auto' }}>
-                  <table className={styles.table}>
+                <div className={styles.tableResponsiveNoScroll}>
+                  <table className={styles.table} style={{ width: '100%', tableLayout: 'auto' }}>
                     <thead>
                       <tr>
                         <th style={{ width: '40px', textAlign: 'center' }}>
@@ -1453,19 +1481,17 @@ export default function AdminDashboard({
                             aria-label="Select all meetings"
                           />
                         </th>
-                        <th>Date &amp; time</th>
-                        <th>Attendee</th>
-                        <th>Meeting topic</th>
-                        <th>Business details</th>
-                        <th>Meeting links</th>
-                        <th>Status</th>
-                        <th style={{ textAlign: 'center', minWidth: '190px' }}>Action</th>
+                        <th style={{ minWidth: '150px' }}>Date &amp; time</th>
+                        <th style={{ minWidth: '180px' }}>Attendee</th>
+                        <th style={{ minWidth: '150px' }}>Topic</th>
+                        <th style={{ width: '100px', textAlign: 'center' }}>Status</th>
+                        <th style={{ width: '140px', textAlign: 'center' }}>Action</th>
                       </tr>
                     </thead>
                     <tbody>
                       {processedBookings.length === 0 ? (
                         <tr>
-                          <td colSpan={8}>
+                          <td colSpan={6}>
                             <div className={styles.emptyState}>
                               <CalendarDays size={48} />
                               <p>
@@ -1481,6 +1507,8 @@ export default function AdminDashboard({
                           const bookingId = booking.id || `${booking.email}-${booking.start || booking.bookedAt}`;
                           const isSelected = selectedMeetingIds.includes(bookingId) || (booking.id && selectedMeetingIds.includes(booking.id));
                           const isCompleted = (booking.status || '').toLowerCase() === 'completed' || (booking.status || '').toLowerCase() === 'done';
+                          const isMenuOpen = activeMeetingMenuId === bookingId;
+
                           return (
                             <tr
                               key={`${booking.id || booking.email}-${booking.start || booking.bookedAt}-${index}`}
@@ -1495,114 +1523,63 @@ export default function AdminDashboard({
                                   aria-label={`Select meeting with ${booking.name || 'attendee'}`}
                                 />
                               </td>
-                              <td style={{ minWidth: '210px' }}>
-                                <strong>{formatMeetingDate(booking)}</strong>
+                              <td style={{ verticalAlign: 'middle' }}>
+                                <strong style={{ color: '#18213b', fontSize: '13px' }}>{formatMeetingDate(booking)}</strong>
                                 {meetingDuration(booking) && (
-                                  <div style={{ fontSize: '12px', color: '#596278', marginTop: '5px' }}>
-                                    {meetingDuration(booking)}
+                                  <div style={{ fontSize: '11px', color: '#596278', marginTop: '3px' }}>
+                                    ⏱ {meetingDuration(booking)}
                                   </div>
                                 )}
                                 {booking.bookedAt && (
-                                  <div style={{ fontSize: '11px', color: '#737b91', marginTop: '8px' }}>
+                                  <div style={{ fontSize: '10px', color: '#737b91', marginTop: '4px' }}>
                                     Booked {formatDate(booking.bookedAt)}
                                   </div>
                                 )}
                               </td>
-                              <td style={{ minWidth: '190px' }}>
-                                <strong>{booking.name || 'Unnamed attendee'}</strong>
-                                <div style={{ marginTop: '5px' }}>
+                              <td style={{ verticalAlign: 'middle' }}>
+                                <strong style={{ fontSize: '13px', color: '#18213b' }}>{booking.name || 'Unnamed attendee'}</strong>
+                                <div style={{ marginTop: '3px' }}>
                                   {booking.email ? (
-                                    <a href={`mailto:${booking.email}`} style={{ color: '#4d78ff', textDecoration: 'none', fontWeight: 600 }}>
+                                    <a href={`mailto:${booking.email}`} style={{ color: '#4d78ff', textDecoration: 'none', fontWeight: 600, fontSize: '12px' }}>
                                       {booking.email}
                                     </a>
                                   ) : 'No email recorded'}
                                 </div>
                                 {booking.phone && (
-                                  <div style={{ marginTop: '3px' }}>
-                                    <a href={`tel:${booking.phone}`} style={{ color: '#596278', textDecoration: 'none', fontSize: '12px', fontFamily: '"DM Mono", monospace' }}>
+                                  <div style={{ marginTop: '2px' }}>
+                                    <a href={`tel:${booking.phone}`} style={{ color: '#596278', textDecoration: 'none', fontSize: '11px', fontFamily: '"DM Mono", monospace' }}>
                                       📞 {booking.phone}
                                     </a>
                                   </div>
                                 )}
                                 {booking.paymentStatus?.includes('PAID') ? (
-                                  <div style={{ marginTop: '6px' }}>
-                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 8px', borderRadius: '4px', background: '#e6f4ea', color: '#137333', fontSize: '11px', fontWeight: 600 }}>
+                                  <div style={{ marginTop: '5px' }}>
+                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', padding: '1px 7px', borderRadius: '4px', background: '#e6f4ea', color: '#137333', fontSize: '10px', fontWeight: 700 }}>
                                       ✓ Paid {booking.paymentAmount ? `₹${booking.paymentAmount}` : ''}
                                     </span>
-                                    {booking.paymentId && (
-                                      <div style={{ fontSize: '10px', color: '#737b91', marginTop: '2px', fontFamily: 'monospace' }}>
-                                        {booking.paymentId}
-                                      </div>
-                                    )}
                                   </div>
                                 ) : booking.paymentStatus?.includes('FREE') ? (
-                                  <div style={{ marginTop: '6px' }}>
-                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 8px', borderRadius: '4px', background: '#fdf2c2', color: '#8c6000', fontSize: '11px', fontWeight: 700 }}>
-                                      ✨ 100% Free Coupon
-                                    </span>
-                                  </div>
-                                ) : booking.paymentStatus ? (
-                                  <div style={{ marginTop: '6px' }}>
-                                    <span style={{ display: 'inline-block', padding: '2px 8px', borderRadius: '4px', background: '#fef7e0', color: '#b06000', fontSize: '11px', fontWeight: 600 }}>
-                                      {booking.paymentStatus}
+                                  <div style={{ marginTop: '5px' }}>
+                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', padding: '1px 7px', borderRadius: '4px', background: '#fdf2c2', color: '#8c6000', fontSize: '10px', fontWeight: 700 }}>
+                                      ✨ Free Coupon
                                     </span>
                                   </div>
                                 ) : null}
                               </td>
-                              <td style={{ minWidth: '150px' }}>{booking.serviceNeed || booking.topic || '-'}</td>
-                              <td style={{ minWidth: '280px', maxWidth: '460px', lineHeight: '1.65' }}>
-                                {[
-                                  ['Business category', booking.businessCategory],
-                                  ['Business name', booking.businessName],
-                                  ['Goal', booking.businessGoal],
-                                  ['Budget', booking.budgetRange],
-                                  ['Target start', booking.targetStart],
-                                ].some(([, value]) => Boolean(value)) ? (
-                                  <div style={{ display: 'grid', gap: '5px' }}>
-                                    {[
-                                      ['Business category', booking.businessCategory],
-                                      ['Business name', booking.businessName],
-                                      ['Goal', booking.businessGoal],
-                                      ['Budget', booking.budgetRange],
-                                      ['Target start', booking.targetStart],
-                                    ].filter(([, value]) => Boolean(value)).map(([label, value]) => (
-                                      <div key={label}>
-                                        <strong>{label}: </strong>{value}
-                                      </div>
-                                    ))}
+                              <td style={{ verticalAlign: 'middle' }}>
+                                <div style={{ fontWeight: 600, fontSize: '13px', color: '#18213b' }}>
+                                  {booking.serviceNeed || booking.topic || '-'}
+                                </div>
+                                {booking.businessName && (
+                                  <div style={{ fontSize: '11px', color: '#596278', marginTop: '3px' }}>
+                                    🏢 {booking.businessName}
                                   </div>
-                                ) : (
-                                  booking.notes || 'No additional business details recorded.'
                                 )}
                               </td>
-                              <td style={{ minWidth: '160px' }}>
-                                <div style={{ display: 'grid', gap: '9px' }}>
-                                  {booking.meetLink ? (
-                                    <a
-                                      href={booking.meetLink}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: '#4d78ff', fontWeight: 700, textDecoration: 'none' }}
-                                    >
-                                      Google Meet <ExternalLink size={14} />
-                                    </a>
-                                  ) : <span>No Meet link recorded</span>}
-                                  {booking.calendarLink && (
-                                    <a
-                                      href={booking.calendarLink}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: '#596278', fontWeight: 700, textDecoration: 'none' }}
-                                    >
-                                      Calendar event <ExternalLink size={14} />
-                                    </a>
-                                  )}
-                                </div>
-                              </td>
-                              <td style={{ minWidth: '120px', verticalAlign: 'middle' }}>
+                              <td style={{ verticalAlign: 'middle', textAlign: 'center' }}>
                                 {isCompleted ? (
                                   <span className={styles.statusBadgeReplied}>
-                                    <Check size={12} strokeWidth={3} /> Done
+                                    <Check size={11} strokeWidth={3} /> Done
                                   </span>
                                 ) : (
                                   <span className={styles.statusBadgePending}>⏳ Pending</span>
@@ -1610,41 +1587,103 @@ export default function AdminDashboard({
                               </td>
                               <td className={styles.actionCell} style={{ verticalAlign: 'middle', textAlign: 'center' }}>
                                 <div className={styles.actionGroup} style={{ justifyContent: 'center' }}>
-                                  <select
-                                    className={styles.statusSelect}
-                                    value={isCompleted ? 'completed' : 'pending'}
-                                    onChange={(e) => handleSetMeetingStatus(booking, e.target.value as 'pending' | 'completed')}
-                                    title="Change meeting status"
-                                  >
-                                    <option value="pending">⏳ Pending</option>
-                                    <option value="completed">✓ Done</option>
-                                  </select>
                                   <button
                                     type="button"
-                                    onClick={() => handleToggleMeetingStatus(booking)}
-                                    className={`${styles.actionBtnReply} ${
-                                      isCompleted ? styles.actionBtnRepliedActive : ''
-                                    }`}
-                                    title={isCompleted ? 'Click to mark as Pending' : 'Click to mark as Done'}
+                                    onClick={() => setViewMeetingModal(booking)}
+                                    className={styles.actionBtnView}
+                                    title="View complete meeting details"
                                   >
-                                    {isCompleted ? (
-                                      <>
-                                        <RotateCcw size={12} /> Pending
-                                      </>
-                                    ) : (
-                                      <>
-                                        <Check size={13} strokeWidth={2.5} /> Done
-                                      </>
+                                    <Eye size={13} /> View
+                                  </button>
+
+                                  <div className={styles.actionMenuWrapper}>
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setActiveMeetingMenuId(isMenuOpen ? null : bookingId);
+                                      }}
+                                      className={`${styles.actionBtnMore} ${isMenuOpen ? styles.actionBtnMoreActive : ''}`}
+                                      title="More actions"
+                                      aria-expanded={isMenuOpen}
+                                    >
+                                      <MoreVertical size={15} />
+                                    </button>
+
+                                    {isMenuOpen && (
+                                      <div
+                                        className={styles.actionDropdownMenu}
+                                        onClick={(e) => e.stopPropagation()}
+                                      >
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            setActiveMeetingMenuId(null);
+                                            setViewMeetingModal(booking);
+                                          }}
+                                          className={styles.dropdownMenuItem}
+                                        >
+                                          <Eye size={14} color="#4d78ff" /> View full details
+                                        </button>
+
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            setActiveMeetingMenuId(null);
+                                            handleToggleMeetingStatus(booking);
+                                          }}
+                                          className={styles.dropdownMenuItem}
+                                        >
+                                          {isCompleted ? (
+                                            <>
+                                              <RotateCcw size={14} color="#d88900" /> Mark as Pending
+                                            </>
+                                          ) : (
+                                            <>
+                                              <Check size={14} strokeWidth={2.5} color="#1d7e52" /> Mark as Done
+                                            </>
+                                          )}
+                                        </button>
+
+                                        {booking.meetLink && (
+                                          <a
+                                            href={booking.meetLink}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={() => setActiveMeetingMenuId(null)}
+                                            className={styles.dropdownMenuItem}
+                                          >
+                                            <Video size={14} color="#4d78ff" /> Join Google Meet
+                                          </a>
+                                        )}
+
+                                        {booking.calendarLink && (
+                                          <a
+                                            href={booking.calendarLink}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={() => setActiveMeetingMenuId(null)}
+                                            className={styles.dropdownMenuItem}
+                                          >
+                                            <CalendarDays size={14} color="#596278" /> Open in Calendar
+                                          </a>
+                                        )}
+
+                                        <div className={styles.dropdownMenuDivider} />
+
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            setActiveMeetingMenuId(null);
+                                            handleOpenDeleteMeetingModal(booking);
+                                          }}
+                                          className={`${styles.dropdownMenuItem} ${styles.dropdownMenuItemDanger}`}
+                                        >
+                                          <Trash2 size={14} color="#ff4d4f" /> Delete meeting
+                                        </button>
+                                      </div>
                                     )}
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleOpenDeleteMeetingModal(booking)}
-                                    className={styles.actionBtnDelete}
-                                    title="Delete meeting from admin panel and Google Sheets"
-                                  >
-                                    <Trash2 size={15} />
-                                  </button>
+                                  </div>
                                 </div>
                               </td>
                             </tr>
@@ -2531,6 +2570,236 @@ export default function AdminDashboard({
                 onClick={handleConfirmDeleteCoupon}
               >
                 {deleteCouponModal.isDeleting ? 'Deleting...' : 'Yes, Delete Coupon'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Meeting Details Popup Modal */}
+      {viewMeetingModal && (
+        <div className={styles.modalOverlay} onClick={() => setViewMeetingModal(null)}>
+          <div
+            className={`${styles.modalCard} ${styles.meetingModalCard}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className={styles.meetingModalHeader}>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
+                  <h2 style={{ margin: 0, fontSize: '22px', fontWeight: 800 }}>Meeting Details ✦</h2>
+                  {viewMeetingModal.status === 'completed' ? (
+                    <span className={styles.statusBadgeReplied}>
+                      <Check size={12} strokeWidth={3} /> Done
+                    </span>
+                  ) : (
+                    <span className={styles.statusBadgePending}>⏳ Pending</span>
+                  )}
+                </div>
+                <p style={{ margin: 0, fontSize: '13px', color: '#596278' }}>
+                  {viewMeetingModal.bookedAt ? `Booked on ${formatDate(viewMeetingModal.bookedAt)}` : 'Confirmed Booking'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setViewMeetingModal(null)}
+                className={styles.actionBtnDelete}
+                style={{ width: '36px', height: '36px', borderColor: 'transparent', color: '#596278' }}
+                aria-label="Close details modal"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className={styles.meetingModalBody}>
+              {/* Schedule & Meeting Links Card */}
+              <div className={styles.meetingDetailCardPrimary}>
+                <div className={styles.meetingDetailCardRow}>
+                  <div className={styles.meetingScheduleIcon}>
+                    <Calendar size={22} color="#8960f7" />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '11px', color: '#737b91', fontWeight: 700, textTransform: 'uppercase' }}>
+                      Scheduled Time
+                    </div>
+                    <div style={{ fontSize: '17px', fontWeight: 800, color: '#18213b', marginTop: '2px' }}>
+                      {formatMeetingDate(viewMeetingModal)}
+                    </div>
+                    <div style={{ fontSize: '13px', color: '#596278', marginTop: '4px' }}>
+                      {meetingDuration(viewMeetingModal) ? `${meetingDuration(viewMeetingModal)} • ` : ''}
+                      Timezone: {viewMeetingModal.timeZone || 'Asia/Kolkata'}
+                    </div>
+                  </div>
+                </div>
+
+                <div className={styles.meetingActionLinks}>
+                  {viewMeetingModal.meetLink ? (
+                    <a
+                      href={viewMeetingModal.meetLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.joinMeetBtn}
+                    >
+                      <Video size={16} /> Join Google Meet <ExternalLink size={14} />
+                    </a>
+                  ) : null}
+                  {viewMeetingModal.calendarLink ? (
+                    <a
+                      href={viewMeetingModal.calendarLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.calendarEventBtn}
+                    >
+                      <CalendarDays size={16} /> View in Calendar <ExternalLink size={14} />
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+
+              {/* Attendee Info Grid */}
+              <div className={styles.meetingDetailsGrid}>
+                <div className={styles.meetingDetailBox}>
+                  <label>Attendee Name</label>
+                  <div style={{ fontWeight: 800, fontSize: '15px', color: '#18213b' }}>
+                    {viewMeetingModal.name || 'Unnamed attendee'}
+                  </div>
+                </div>
+
+                <div className={styles.meetingDetailBox}>
+                  <label>Email Address</label>
+                  <div>
+                    {viewMeetingModal.email ? (
+                      <a
+                        href={`mailto:${viewMeetingModal.email}`}
+                        style={{ color: '#4d78ff', fontWeight: 700, textDecoration: 'none' }}
+                      >
+                        {viewMeetingModal.email}
+                      </a>
+                    ) : '-'}
+                  </div>
+                </div>
+
+                <div className={styles.meetingDetailBox}>
+                  <label>Phone / WhatsApp</label>
+                  <div>
+                    {viewMeetingModal.phone ? (
+                      <a
+                        href={`tel:${viewMeetingModal.phone}`}
+                        style={{ color: '#18213b', fontWeight: 700, textDecoration: 'none', fontFamily: 'monospace' }}
+                      >
+                        📞 {viewMeetingModal.phone}
+                      </a>
+                    ) : 'Not provided'}
+                  </div>
+                </div>
+
+                <div className={styles.meetingDetailBox}>
+                  <label>Payment / Consultation Fee</label>
+                  <div>
+                    {viewMeetingModal.paymentStatus?.includes('PAID') ? (
+                      <span className={styles.paymentPaidPill}>
+                        ✓ Paid {viewMeetingModal.paymentAmount ? `₹${viewMeetingModal.paymentAmount}` : ''}
+                        {viewMeetingModal.paymentId ? ` (${viewMeetingModal.paymentId})` : ''}
+                      </span>
+                    ) : viewMeetingModal.paymentStatus?.includes('FREE') ? (
+                      <span className={styles.paymentFreePill}>
+                        ✨ 100% Free Consultation
+                      </span>
+                    ) : (
+                      <span style={{ fontWeight: 700, color: '#18213b' }}>{viewMeetingModal.paymentStatus || 'Free'}</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Business Requirements */}
+              <div className={styles.meetingBusinessSection}>
+                <h4 style={{ margin: '0 0 12px 0', fontSize: '14px', fontWeight: 800, color: '#18213b' }}>
+                  Business &amp; Project Requirements
+                </h4>
+                <div className={styles.meetingBusinessGrid}>
+                  <div className={styles.businessDetailItem}>
+                    <span>Business Category:</span>
+                    <strong>{viewMeetingModal.businessCategory || '-'}</strong>
+                  </div>
+                  <div className={styles.businessDetailItem}>
+                    <span>Business Name:</span>
+                    <strong>{viewMeetingModal.businessName || '-'}</strong>
+                  </div>
+                  <div className={styles.businessDetailItem}>
+                    <span>Topic / Service Need:</span>
+                    <strong>{viewMeetingModal.serviceNeed || viewMeetingModal.topic || '-'}</strong>
+                  </div>
+                  <div className={styles.businessDetailItem}>
+                    <span>Primary Goal / Outcome:</span>
+                    <strong>{viewMeetingModal.businessGoal || '-'}</strong>
+                  </div>
+                  <div className={styles.businessDetailItem}>
+                    <span>Budget Range:</span>
+                    <strong>{viewMeetingModal.budgetRange || '-'}</strong>
+                  </div>
+                  <div className={styles.businessDetailItem}>
+                    <span>Target Start Timeline:</span>
+                    <strong>{viewMeetingModal.targetStart || '-'}</strong>
+                  </div>
+                </div>
+
+                {viewMeetingModal.notes && (
+                  <div style={{ marginTop: '14px' }}>
+                    <span style={{ fontSize: '11px', color: '#737b91', fontWeight: 700, textTransform: 'uppercase' }}>
+                      Additional Notes
+                    </span>
+                    <div className={styles.meetingNotesBox}>
+                      {viewMeetingModal.notes}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className={styles.meetingModalFooter}>
+              <button
+                type="button"
+                onClick={() => {
+                  handleToggleMeetingStatus(viewMeetingModal);
+                  setViewMeetingModal((prev) => prev ? {
+                    ...prev,
+                    status: (prev.status || '').toLowerCase() === 'completed' ? 'pending' : 'completed'
+                  } : null);
+                }}
+                className={(viewMeetingModal.status || '').toLowerCase() === 'completed' ? styles.btnMarkPending : styles.btnMarkDone}
+              >
+                {(viewMeetingModal.status || '').toLowerCase() === 'completed' ? (
+                  <>
+                    <RotateCcw size={14} /> Mark as Pending
+                  </>
+                ) : (
+                  <>
+                    <Check size={14} strokeWidth={2.5} /> Mark as Done
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const b = viewMeetingModal;
+                  setViewMeetingModal(null);
+                  handleOpenDeleteMeetingModal(b);
+                }}
+                className={styles.btnDeleteMeeting}
+              >
+                <Trash2 size={14} /> Delete Meeting
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setViewMeetingModal(null)}
+                className={styles.btnCloseModal}
+              >
+                Close
               </button>
             </div>
           </div>

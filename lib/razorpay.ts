@@ -60,12 +60,19 @@ export function verifyPaymentSignature({
   signature: string;
 }): boolean {
   const secret = process.env.RAZORPAY_KEY_SECRET;
-  if (!secret) return false;
+  if (!secret || !signature) return false;
 
   const generatedSignature = crypto
     .createHmac('sha256', secret)
     .update(`${orderId}|${paymentId}`)
     .digest('hex');
 
-  return generatedSignature === signature;
+  const generatedBuf = Buffer.from(generatedSignature, 'utf8');
+  const signatureBuf = Buffer.from(signature, 'utf8');
+
+  if (generatedBuf.length !== signatureBuf.length) {
+    return false;
+  }
+
+  return crypto.timingSafeEqual(generatedBuf, signatureBuf);
 }

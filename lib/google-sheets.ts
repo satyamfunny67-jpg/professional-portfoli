@@ -9,18 +9,61 @@ import {
 } from './bookings-store';
 import { getGoogleSheetsWebhookUrl } from './google-sheets-config';
 
-export async function addContactToSheet(name: string, email: string, mobile: string, message: string) {
+/**
+ * Neutralizes potential CSV / Spreadsheet formula injection attacks (CWE-1236).
+ * Any cell value starting with =, +, -, @, or tab/CR is prefixed with a single quote (').
+ */
+export function sanitizeForSheet(value: any): string {
+  if (value === null || value === undefined) return '';
+  const str = String(value).trim();
+  if (/^[=+\-@\t\r]/.test(str)) {
+    return `'${str}`;
+  }
+  return str;
+}
+
+interface CacheRecord<T> {
+  data: T;
+  timestamp: number;
+}
+const MEMORY_CACHE = new Map<string, CacheRecord<any>>();
+
+export function getMemoryCached<T>(key: string, ttlMs: number): T | null {
+  const entry = MEMORY_CACHE.get(key);
+  if (!entry) return null;
+  if (Date.now() - entry.timestamp > ttlMs) {
+    MEMORY_CACHE.delete(key);
+    return null;
+  }
+  return entry.data;
+}
+
+export function setMemoryCached<T>(key: string, data: T): void {
+  MEMORY_CACHE.set(key, { data, timestamp: Date.now() });
+}
+
+export function invalidateMemoryCache(key?: string): void {
+  if (key) {
+    MEMORY_CACHE.delete(key);
+  } else {
+    MEMORY_CACHE.clear();
+  }
+}
+
+export async function addContactToSheet(name: string, email: string, mobile: string, message: string, subject?: string) {
   try {
     const webhookUrl = getGoogleSheetsWebhookUrl();
+
+    const cleanSubject = subject && subject.trim() ? sanitizeForSheet(subject.trim()) : 'General Inquiry';
 
     const payload = {
       sheetName: 'Sheet1',
       source: 'portfolio-nextjs-contact-form',
-      name,
-      email,
-      number: mobile && mobile.startsWith('+') ? "'" + mobile : mobile,
-      subject: 'New Message from Portfolio NextJS',
-      message,
+      name: sanitizeForSheet(name),
+      email: sanitizeForSheet(email),
+      number: mobile && mobile.startsWith('+') ? "'" + mobile : sanitizeForSheet(mobile),
+      subject: cleanSubject,
+      message: sanitizeForSheet(message),
       submittedAt: new Date().toISOString(),
     };
 
@@ -47,6 +90,7 @@ export async function addContactToSheet(name: string, email: string, mobile: str
     }
 
     console.info(`[contact] Apps Script webhook round trip completed in ${Date.now() - webhookStartedAt}ms`);
+    invalidateMemoryCache('sheet-contacts');
     return result;
   } catch (error) {
     console.error('Error adding to Google Sheet:', error);
@@ -54,8 +98,13 @@ export async function addContactToSheet(name: string, email: string, mobile: str
   }
 }
 
-export async function getContactsFromSheet() {
+export async function getContactsFromSheet(forceRefresh = false) {
   try {
+    if (!forceRefresh) {
+      const cached = getMemoryCached<any[]>('sheet-contacts', 45_000);
+      if (cached) return cached;
+    }
+
     const webhookUrl = getGoogleSheetsWebhookUrl();
 
     // Append sheetName query param if required by the webhook GET handler
@@ -85,10 +134,11 @@ export async function getContactsFromSheet() {
         const name = row.name || row.firstName || '';
         const email = row.email || '';
         const mobile = row.number || row.mobile || '';
-        const message = row.message || row.subject || '';
+        const subject = row.subject || '';
+        const message = row.message || '';
 
         // Filter out empty rows (e.g. artifact logs from webhooks or blank submissions)
-        if (!name && !email && !mobile && !message) {
+        if (!name && !email && !mobile && !message && !subject) {
           return;
         }
 
@@ -108,24 +158,33 @@ export async function getContactsFromSheet() {
         contactItem.name = name;
         contactItem.email = email;
         contactItem.mobile = mobile;
+        contactItem.subject = subject;
         contactItem.message = message;
         contactItem.status = status;
 
         result.push(contactItem);
       });
 
+      setMemoryCached('sheet-contacts', result);
       return result;
     }
 
     return [];
   } catch (error) {
     console.error('Error fetching from Google Sheet:', error);
+    const cached = getMemoryCached<any[]>('sheet-contacts', 300_000);
+    if (cached) return cached;
     throw error;
   }
 }
 
-export async function getVisitorsFromSheet() {
+export async function getVisitorsFromSheet(forceRefresh = false) {
   try {
+    if (!forceRefresh) {
+      const cached = getMemoryCached<any[]>('sheet-visitors', 45_000);
+      if (cached) return cached;
+    }
+
     const webhookUrl = getGoogleSheetsWebhookUrl();
 
     const readUrl = new URL(webhookUrl);
@@ -143,25 +202,30 @@ export async function getVisitorsFromSheet() {
     const rows = await response.json();
 
     if (Array.isArray(rows)) {
-      return rows
+      const mapped = rows
         .filter((row: any) => row.ip || row.city || row.country || row.timestamp)
         .map((row: any) => ({
           timestamp: row.timestamp || '',
           ip: row.ip || '',
-        city: row.city || '',
-        region: row.region || '',
-        country: row.country || '',
-        browser: row.browser || '',
-        os: row.os || '',
-        device: row.device || '',
-        page: row.page || '',
-        referrer: row.referrer || '',
-      }));
+          city: row.city || '',
+          region: row.region || '',
+          country: row.country || '',
+          browser: row.browser || '',
+          os: row.os || '',
+          device: row.device || '',
+          page: row.page || '',
+          referrer: row.referrer || '',
+        }));
+
+      setMemoryCached('sheet-visitors', mapped);
+      return mapped;
     }
 
     return [];
   } catch (error) {
     console.error('Error fetching visitors from Google Sheet:', error);
+    const cached = getMemoryCached<any[]>('sheet-visitors', 300_000);
+    if (cached) return cached;
     return []; // Don't throw — visitors failing shouldn't break the admin panel
   }
 }
@@ -186,15 +250,15 @@ export async function addVisitorToSheet(visitor: VisitorData) {
       sheetName: 'Visitors',
       source: 'portfolio-visitor-tracking',
       timestamp: new Date().toISOString(),
-      ip: visitor.ip,
-      city: visitor.city,
-      region: visitor.region,
-      country: visitor.country,
-      browser: visitor.browser,
-      os: visitor.os,
-      device: visitor.device,
-      page: visitor.page,
-      referrer: visitor.referrer,
+      ip: sanitizeForSheet(visitor.ip),
+      city: sanitizeForSheet(visitor.city),
+      region: sanitizeForSheet(visitor.region),
+      country: sanitizeForSheet(visitor.country),
+      browser: sanitizeForSheet(visitor.browser),
+      os: sanitizeForSheet(visitor.os),
+      device: sanitizeForSheet(visitor.device),
+      page: sanitizeForSheet(visitor.page),
+      referrer: sanitizeForSheet(visitor.referrer),
     };
 
     const response = await fetch(webhookUrl, {
@@ -252,29 +316,30 @@ export async function addBookingToSheet(booking: BookingRecord) {
     const bookingId = booking.id || `bk_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
 
     const payload = {
+      action: 'addBooking',
       sheetName: 'Bookings',
       source: 'portfolio-booking-google-meet',
       id: bookingId,
       bookedAt: new Date().toISOString(),
-      name: booking.name,
-      email: booking.email,
-      phone: booking.phone || '',
-      businessCategory: booking.businessCategory || '',
-      businessName: booking.businessName || '',
-      serviceNeed: booking.serviceNeed || booking.topic || '',
-      businessGoal: booking.businessGoal || '',
-      budgetRange: booking.budgetRange || '',
-      targetStart: booking.targetStart || '',
-      topic: booking.topic || '',
-      notes: booking.notes || '',
+      name: sanitizeForSheet(booking.name),
+      email: sanitizeForSheet(booking.email),
+      phone: sanitizeForSheet(booking.phone || ''),
+      businessCategory: sanitizeForSheet(booking.businessCategory || ''),
+      businessName: sanitizeForSheet(booking.businessName || ''),
+      serviceNeed: sanitizeForSheet(booking.serviceNeed || booking.topic || ''),
+      businessGoal: sanitizeForSheet(booking.businessGoal || ''),
+      budgetRange: sanitizeForSheet(booking.budgetRange || ''),
+      targetStart: sanitizeForSheet(booking.targetStart || ''),
+      topic: sanitizeForSheet(booking.topic || ''),
+      notes: sanitizeForSheet(booking.notes || ''),
       start: booking.startIso,
       end: booking.endIso,
       localTime: `${readable} (${booking.timeZone})`,
       timeZone: booking.timeZone,
       meetLink: booking.meetLink,
       calendarLink: booking.calendarLink || '',
-      paymentId: booking.paymentId || '',
-      paymentStatus: booking.paymentStatus || '',
+      paymentId: sanitizeForSheet(booking.paymentId || ''),
+      paymentStatus: sanitizeForSheet(booking.paymentStatus || ''),
       paymentAmount: booking.paymentAmount ? String(booking.paymentAmount) : '',
       status: booking.status || 'pending',
     };
@@ -289,15 +354,32 @@ export async function addBookingToSheet(booking: BookingRecord) {
       throw new Error(`Google Sheets webhook failed: ${response.status}`);
     }
 
-    return await response.text();
+    const responseText = await response.text();
+    let result: any;
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      // non-JSON response is permitted
+    }
+    if (result && result.status !== 'success') {
+      throw new Error(result.message || 'Google Sheets did not confirm the booking was saved.');
+    }
+
+    invalidateMemoryCache('sheet-bookings');
+    return result || responseText;
   } catch (error) {
     console.error('Error logging booking to Google Sheet:', error);
     throw error;
   }
 }
 
-export async function getBookingsFromSheet() {
+export async function getBookingsFromSheet(forceRefresh = false) {
   try {
+    if (!forceRefresh) {
+      const cached = getMemoryCached<any[]>('sheet-bookings', 30_000);
+      if (cached) return cached;
+    }
+
     const webhookUrl = getGoogleSheetsWebhookUrl();
 
     const readUrl = new URL(webhookUrl);
@@ -372,11 +454,14 @@ export async function getBookingsFromSheet() {
         });
       });
 
+      setMemoryCached('sheet-bookings', result);
       return result;
     }
     return [];
   } catch (error) {
     console.error('Error fetching bookings from Google Sheet:', error);
+    const cached = getMemoryCached<any[]>('sheet-bookings', 300_000);
+    if (cached) return cached;
     return [];
   }
 }
@@ -387,6 +472,7 @@ export async function updateBookingStatusInSheet(
   identifier?: { start?: string; email?: string; bookedAt?: string }
 ) {
   try {
+    invalidateMemoryCache('sheet-bookings');
     return await markBookingStatusServer(id, status, identifier);
   } catch (error) {
     console.error('Error updating booking status:', error);
@@ -399,6 +485,7 @@ export async function deleteBookingFromSheet(
   identifier?: { start?: string; email?: string; bookedAt?: string }
 ) {
   try {
+    invalidateMemoryCache('sheet-bookings');
     return await deleteBookingsServer([id], identifier);
   } catch (error) {
     console.error('Error deleting booking:', error);
@@ -408,6 +495,7 @@ export async function deleteBookingFromSheet(
 
 export async function deleteMultipleBookingsFromSheet(ids: string[]) {
   try {
+    invalidateMemoryCache('sheet-bookings');
     return await deleteBookingsServer(ids);
   } catch (error) {
     console.error('Error deleting multiple bookings:', error);
@@ -431,8 +519,13 @@ export interface SheetCoupon {
   updatedAt?: string;
 }
 
-export async function getCouponsFromSheet(): Promise<SheetCoupon[]> {
+export async function getCouponsFromSheet(forceRefresh = false): Promise<SheetCoupon[]> {
   try {
+    if (!forceRefresh) {
+      const cached = getMemoryCached<SheetCoupon[]>('sheet-coupons', 45_000);
+      if (cached) return cached;
+    }
+
     const webhookUrl = getGoogleSheetsWebhookUrl();
     const readUrl = new URL(webhookUrl);
     readUrl.searchParams.set('sheetName', 'Coupons');
@@ -447,12 +540,12 @@ export async function getCouponsFromSheet(): Promise<SheetCoupon[]> {
 
     const rows = await response.json();
     if (Array.isArray(rows)) {
-      return rows
+      const mapped = rows
         .filter((row: any) => row.code)
         .map((row: any) => ({
           id: String(row.id || '').trim(),
           code: String(row.code || '').trim().toUpperCase(),
-          type: row.type === 'flat' ? 'flat' : 'percent',
+          type: (row.type === 'flat' ? 'flat' : 'percent') as 'flat' | 'percent',
           value: Number(row.value) || 0,
           description: String(row.description || ''),
           isActive: String(row.isActive).toLowerCase() !== 'false',
@@ -462,10 +555,14 @@ export async function getCouponsFromSheet(): Promise<SheetCoupon[]> {
           createdAt: row.createdAt || new Date().toISOString(),
           updatedAt: row.updatedAt || undefined,
         }));
+      setMemoryCached('sheet-coupons', mapped);
+      return mapped;
     }
     return [];
   } catch (error) {
     console.error('Error fetching coupons from Google Sheet:', error);
+    const cached = getMemoryCached<SheetCoupon[]>('sheet-coupons', 300_000);
+    if (cached) return cached;
     return [];
   }
 }
@@ -502,6 +599,7 @@ export async function syncCouponToSheet(coupon: SheetCoupon) {
     }
 
     const res = await response.json();
+    invalidateMemoryCache('sheet-coupons');
     return res;
   } catch (error) {
     console.error('Error syncing coupon to Google Sheet:', error);
@@ -529,6 +627,7 @@ export async function deleteCouponFromSheet(id: string, code?: string) {
       throw new Error(`Google Sheets webhook failed: ${response.status}`);
     }
 
+    invalidateMemoryCache('sheet-coupons');
     return await response.json();
   } catch (error) {
     console.error('Error deleting coupon from Google Sheet:', error);

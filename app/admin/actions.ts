@@ -1,6 +1,7 @@
 'use server';
 
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
+import crypto from 'node:crypto';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import {
   markContactRepliedServer,
@@ -16,6 +17,7 @@ import {
   updateBookingStatusInSheet,
   deleteBookingFromSheet,
   deleteMultipleBookingsFromSheet,
+  invalidateMemoryCache,
 } from '../../lib/google-sheets';
 import {
   getCouponsList,
@@ -27,12 +29,43 @@ import {
   CouponItem,
 } from '../../lib/coupons';
 import { getAdminAuthToken, verifyAuth } from '../../lib/admin-auth';
+import { checkRateLimit } from '../../lib/rate-limiter';
 
 export async function login(formData: FormData) {
-  const email = formData.get('email');
-  const password = formData.get('password');
+  const reqHeaders = headers();
+  const forwarded = reqHeaders.get('x-forwarded-for');
+  const realIp = reqHeaders.get('x-real-ip');
+  const ip = forwarded?.split(',')[0]?.trim() || realIp || 'admin-client';
 
-  if (email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD) {
+  // Rate limit: Max 5 login attempts per 15 minutes per IP
+  const rateLimit = checkRateLimit(`admin_login:${ip}`, 5, 15 * 60_000);
+  if (!rateLimit.allowed) {
+    return {
+      error: `Too many failed attempts. Please wait ${rateLimit.resetSeconds} seconds before trying again.`,
+    };
+  }
+
+  const emailInput = String(formData.get('email') || '').trim();
+  const passwordInput = String(formData.get('password') || '');
+
+  const envEmail = process.env.ADMIN_EMAIL?.trim();
+  const envPassword = process.env.ADMIN_PASSWORD;
+
+  if (!envEmail || !envPassword) {
+    console.error('[admin] ADMIN_EMAIL or ADMIN_PASSWORD is missing in server environment.');
+    return { error: 'Authentication is not configured on this server.' };
+  }
+
+  // Constant-time comparison using fixed-length SHA-256 hashes
+  const inputEmailHash = crypto.createHash('sha256').update(emailInput).digest();
+  const targetEmailHash = crypto.createHash('sha256').update(envEmail).digest();
+  const emailValid = crypto.timingSafeEqual(inputEmailHash, targetEmailHash);
+
+  const inputPassHash = crypto.createHash('sha256').update(passwordInput).digest();
+  const targetPassHash = crypto.createHash('sha256').update(envPassword).digest();
+  const passValid = crypto.timingSafeEqual(inputPassHash, targetPassHash);
+
+  if (emailValid && passValid) {
     cookies().set('admin_auth', getAdminAuthToken(), {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
@@ -42,9 +75,9 @@ export async function login(formData: FormData) {
     });
     return { success: true };
   } else {
-    // 600ms artificial delay to mitigate brute-force and timing attacks
-    await new Promise(resolve => setTimeout(resolve, 600));
-    return { error: 'Invalid credentials' };
+    // Artificial 600ms jitter to prevent timing leaks
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    return { error: 'Invalid credentials.' };
   }
 }
 
@@ -54,6 +87,7 @@ export async function logout() {
 
 export async function refreshContactsData() {
   verifyAuth();
+  invalidateMemoryCache();
   await Promise.allSettled([
     syncPreviouslyDeletedContactsServer(),
     syncPreviouslyDeletedBookingsServer(),

@@ -1,26 +1,33 @@
 import { NextResponse } from 'next/server';
 import { google } from 'googleapis';
 
+import crypto from 'node:crypto';
+
 export const dynamic = 'force-dynamic';
 
 /**
  * One-time helper to mint a Google OAuth refresh token for the booking calendar.
- *
- *   1. Set GOOGLE_OAUTH_CLIENT_ID / GOOGLE_OAUTH_CLIENT_SECRET / GOOGLE_OAUTH_REDIRECT_URI
- *      and BOOKING_SETUP_SECRET in .env.local
- *   2. Visit /api/booking/oauth?secret=YOUR_SECRET and approve access
- *   3. Copy the refresh token it prints into GOOGLE_OAUTH_REFRESH_TOKEN, then restart
- *
- * Remove BOOKING_SETUP_SECRET afterwards to disable this route.
+ * Strictly disabled in production for security.
  */
 export async function GET(req: Request) {
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json({ error: 'OAuth setup route is disabled in production.' }, { status: 403 });
+  }
+
   const { searchParams } = new URL(req.url);
   const secret = process.env.BOOKING_SETUP_SECRET;
 
   if (!secret) {
     return NextResponse.json({ error: 'Setup route disabled.' }, { status: 404 });
   }
-  if (searchParams.get('secret') !== secret) {
+
+  const suppliedSecret = searchParams.get('secret') || '';
+  const isSecretValid = crypto.timingSafeEqual(
+    crypto.createHash('sha256').update(suppliedSecret).digest(),
+    crypto.createHash('sha256').update(secret).digest()
+  );
+
+  if (!isSecretValid) {
     return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
   }
   if (!process.env.GOOGLE_OAUTH_CLIENT_ID || !process.env.GOOGLE_OAUTH_CLIENT_SECRET) {

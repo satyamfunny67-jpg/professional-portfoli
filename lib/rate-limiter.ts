@@ -4,6 +4,33 @@ type RateLimitBucket = {
 };
 
 const rateLimitStore = new Map<string, RateLimitBucket>();
+const MAX_ENTRIES = 5000;
+let lastCleanup = Date.now();
+
+function purgeExpiredBuckets() {
+  const now = Date.now();
+  if (now - lastCleanup < 60_000 && rateLimitStore.size < MAX_ENTRIES) {
+    return;
+  }
+  lastCleanup = now;
+
+  for (const [key, bucket] of rateLimitStore.entries()) {
+    // If older than 15 minutes, safely delete
+    if (now - bucket.windowStartedAt > 15 * 60_000) {
+      rateLimitStore.delete(key);
+    }
+  }
+
+  // If still too large, delete oldest entries
+  if (rateLimitStore.size > MAX_ENTRIES) {
+    const toDelete = rateLimitStore.size - MAX_ENTRIES;
+    let count = 0;
+    for (const key of rateLimitStore.keys()) {
+      if (count++ >= toDelete) break;
+      rateLimitStore.delete(key);
+    }
+  }
+}
 
 /**
  * Checks whether an identifier (e.g. IP + endpoint) has exceeded the rate limit.
@@ -16,6 +43,8 @@ export function checkRateLimit(
   maxRequests: number,
   windowMs: number
 ): { allowed: boolean; remaining: number; resetSeconds: number } {
+  purgeExpiredBuckets();
+
   const now = Date.now();
   const bucket = rateLimitStore.get(identifier);
 
@@ -34,14 +63,22 @@ export function checkRateLimit(
   return { allowed: true, remaining: maxRequests - bucket.count, resetSeconds };
 }
 
+const IP_FORMAT = /^[a-fA-F0-9:.]+$/;
+
 export function getClientIp(req: Request): string {
   const forwardedFor = req.headers.get('x-forwarded-for');
   if (forwardedFor) {
-    return forwardedFor.split(',')[0].trim();
+    const candidate = forwardedFor.split(',')[0].trim();
+    if (IP_FORMAT.test(candidate) && candidate.length <= 45) {
+      return candidate;
+    }
   }
   const realIp = req.headers.get('x-real-ip');
   if (realIp) {
-    return realIp.trim();
+    const candidate = realIp.trim();
+    if (IP_FORMAT.test(candidate) && candidate.length <= 45) {
+      return candidate;
+    }
   }
   return 'unknown-ip';
 }

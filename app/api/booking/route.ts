@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import { createMeeting } from '../../../lib/google-calendar';
 import { isSlotBookable } from '../../../lib/slots';
 import { bookingConfig, isCalendarConfigured, formatTimeLabel } from '../../../lib/booking-config';
 import { addBookingToSheet } from '../../../lib/google-sheets';
 import { getConsultationConfig, verifyPaymentSignature } from '../../../lib/razorpay';
 import { notifyTelegramBooking } from '../../../lib/telegram';
+import { checkRateLimit, getClientIp } from '../../../lib/rate-limiter';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,21 +15,37 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** POST /api/booking — books a Google Meet at the chosen slot. */
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const name = String(body.name || '').trim();
-    const email = String(body.email || '').trim().toLowerCase();
-    const phone = String(body.phone || body.mobile || '').trim();
-    const businessCategory = String(body.businessCategory || '').trim();
-    const businessName = String(body.businessName || '').trim();
-    const topic = String(body.serviceNeed || '').trim();
-    const outcome = String(body.outcome || '').trim();
-    const budget = String(body.budget || '').trim();
-    const timeline = String(body.timeline || '').trim();
-    const start = String(body.start || '').trim();
+    const ip = getClientIp(req);
+    // Rate limit: Max 5 booking attempts per 10 minutes per IP
+    const limit = checkRateLimit(`booking:${ip}`, 5, 10 * 60_000);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: `Too many booking attempts. Please wait ${limit.resetSeconds} seconds before trying again.` },
+        { status: 429 }
+      );
+    }
 
-    const razorpayPaymentId = String(body.razorpay_payment_id || '').trim();
-    const razorpayOrderId = String(body.razorpay_order_id || '').trim();
-    const razorpaySignature = String(body.razorpay_signature || '').trim();
+    const body = await req.json().catch(() => ({}));
+
+    // Honeypot bot protection
+    if (body.website_url || body._hp) {
+      return NextResponse.json({ success: true, meetLink: 'https://meet.google.com/xyz-fake-room' });
+    }
+
+    const name = String(body.name || '').trim().slice(0, 100);
+    const email = String(body.email || '').trim().toLowerCase().slice(0, 120);
+    const phone = String(body.phone || body.mobile || '').trim().slice(0, 30);
+    const businessCategory = String(body.businessCategory || '').trim().slice(0, 80);
+    const businessName = String(body.businessName || '').trim().slice(0, 100);
+    const topic = String(body.serviceNeed || '').trim().slice(0, 200);
+    const outcome = String(body.outcome || '').trim().slice(0, 500);
+    const budget = String(body.budget || '').trim().slice(0, 80);
+    const timeline = String(body.timeline || '').trim().slice(0, 80);
+    const start = String(body.start || '').trim().slice(0, 50);
+
+    const razorpayPaymentId = String(body.razorpay_payment_id || '').trim().slice(0, 80);
+    const razorpayOrderId = String(body.razorpay_order_id || '').trim().slice(0, 80);
+    const razorpaySignature = String(body.razorpay_signature || '').trim().slice(0, 128);
 
     if (!name || !email || !businessCategory || !businessName || !topic || !outcome || !budget || !timeline || !start) {
       return NextResponse.json({ error: 'Please complete all required booking questions.' }, { status: 400 });
@@ -176,6 +194,11 @@ export async function POST(req: NextRequest) {
         paymentStatus,
         paymentAmount,
       });
+      try {
+        revalidateTag('sheet-bookings');
+      } catch (revalErr) {
+        console.warn('[booking] Cache revalidation tag warning:', revalErr);
+      }
     } catch (e) {
       console.error('[booking] Booking sheet log failed:', e);
     }

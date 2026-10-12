@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSlotsForDate, getBookableDates } from '../../../../lib/slots';
 import { bookingConfig, isCalendarConfigured } from '../../../../lib/booking-config';
+import { checkRateLimit, getClientIp } from '../../../../lib/rate-limiter';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,6 +11,16 @@ export const dynamic = 'force-dynamic';
  */
 export async function GET(req: Request) {
   try {
+    const ip = getClientIp(req);
+    // Rate limit: Max 60 slot requests per minute per IP
+    const limit = checkRateLimit(`slots:${ip}`, 60, 60_000);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: `Too many requests. Please wait ${limit.resetSeconds} seconds.` },
+        { status: 429 }
+      );
+    }
+
     const { searchParams } = new URL(req.url);
     const date = searchParams.get('date');
 

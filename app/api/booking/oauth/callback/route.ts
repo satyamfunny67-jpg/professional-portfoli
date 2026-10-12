@@ -1,16 +1,29 @@
 import { NextResponse } from 'next/server';
 import { google } from 'googleapis';
 
+import crypto from 'node:crypto';
+
 export const dynamic = 'force-dynamic';
 
-/** Receives the Google consent redirect and prints the refresh token to paste into .env.local. */
+/** Receives the Google consent redirect and prints the refresh token. Strictly disabled in production. */
 export async function GET(req: Request) {
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json({ error: 'OAuth callback route is disabled in production.' }, { status: 403 });
+  }
+
   const { searchParams } = new URL(req.url);
   const secret = process.env.BOOKING_SETUP_SECRET;
   const code = searchParams.get('code');
 
   if (!secret) return NextResponse.json({ error: 'Setup route disabled.' }, { status: 404 });
-  if (searchParams.get('state') !== secret) return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
+
+  const suppliedState = searchParams.get('state') || '';
+  const isStateValid = crypto.timingSafeEqual(
+    crypto.createHash('sha256').update(suppliedState).digest(),
+    crypto.createHash('sha256').update(secret).digest()
+  );
+
+  if (!isStateValid) return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
   if (!code) return NextResponse.json({ error: 'Missing authorization code.' }, { status: 400 });
 
   try {

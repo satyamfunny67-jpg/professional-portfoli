@@ -5338,69 +5338,109 @@
       line-height: 1.5;
     }
 
-    /* STEP 3: Post-Payment Confirmation & Booking Launcher */
+    /* STEP 3: Post-Payment Confirmation & Booking Launcher (Red Action View) */
     .book-step3 {
-      padding: 16px 4px;
+      padding: 10px 2px;
       animation: fadeIn .3s ease;
     }
 
-    .book-step3-badge {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(16, 185, 129, 0.06));
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 16px 18px;
-      border-radius: 12px;
-      margin-bottom: 20px;
+    .step3-red-card {
+      background: #fef2f2;
+      border: 2px solid #ef4444;
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 24px rgba(239, 68, 68, 0.14);
     }
 
-    .step3-icon {
-      width: 38px;
-      height: 38px;
-      background: #22c55e;
-      color: #fff;
+    .step3-red-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+    }
+
+    .step3-red-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid #ffffff;
+      color: #ffffff;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      font-size: 20px;
-      font-weight: 800;
+      font-size: 18px;
+      font-weight: 900;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
     }
 
-    .step3-title {
+    .step3-red-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 16px;
-      color: #0f172a;
+      color: #ffffff;
       line-height: 1.25;
+      letter-spacing: -0.01em;
     }
 
-    .step3-sub {
+    .step3-red-sub {
       font-size: 12px;
-      color: #475569;
+      color: #fee2e2;
       margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .step3-urgent-box {
+      background: #ffffff;
+      border: 1.5px solid #f87171;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .step3-urgent-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #b91c1c;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .step3-urgent-msg {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #991b1b;
+      line-height: 1.45;
     }
 
     .step3-payment-pill {
       font-family: ui-monospace, monospace;
-      font-weight: 600;
-      background: #f1f5f9;
-      padding: 2px 6px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 2px 7px;
       border-radius: 4px;
-      color: #0f172a;
+      color: #ffffff;
     }
 
     .step3-summary-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 20px;
+      background: #ffffff;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .step3-row {
@@ -5408,7 +5448,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
     .step3-label {
@@ -5419,31 +5459,48 @@
 
     .step3-val {
       color: #0f172a;
-      font-weight: 600;
+      font-weight: 700;
       text-align: right;
       word-break: break-word;
     }
 
     .step3-confirm-btn {
       width: 100%;
-      height: 48px;
+      min-height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14.5px;
-      font-weight: 700;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #18213b 0%, #2563eb 100%);
-      color: #fff;
-      border: none;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff !important;
+      border: 2px solid #ef4444;
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 4px 18px rgba(220, 38, 38, 0.4);
       transition: all .2s ease;
+      animation: redPulse 2s infinite;
+      text-transform: uppercase;
+      padding: 12px 16px;
     }
 
     .step3-confirm-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.55);
+    }
+
+    @keyframes redPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6), 0 4px 18px rgba(220, 38, 38, 0.35);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(220, 38, 38, 0), 0 6px 22px rgba(220, 38, 38, 0.45);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0), 0 4px 18px rgba(220, 38, 38, 0.35);
+      }
     }
 
     .step3-loading {
@@ -6965,13 +7022,6 @@
               </div>
             </div>
 
-            <!-- Features Pill Strip -->
-            <div class="csc-features">
-              <span class="csc-feature-pill">🎯 Architecture &amp; MVP Review</span>
-              <span class="csc-feature-pill">💡 Tech-Stack Guidance</span>
-              <span class="csc-feature-pill">📋 Actionable Roadmap</span>
-            </div>
-
             <!-- Coupon Input Box -->
             <div class="csc-coupon-box">
               <div class="csc-coupon-row">
@@ -7008,51 +7058,27 @@
               </div>
             </div>
 
-            <!-- 100% Project Credit Assurance Guarantee -->
-            <div class="csc-guarantee-banner">
-              <div class="csc-guarantee-icon">🛡️</div>
-              <div class="csc-guarantee-text">
-                <strong>100% Project Credit Assurance:</strong> If you hire me for development within 30 days, this full
-                fee is <strong>100% credited as an instant discount</strong> on your project invoice.
-              </div>
-            </div>
-
-            <!-- Policy Agreement Checkbox -->
+            <!-- Policy Agreement Checkbox (100% credited if hired) -->
             <label class="csc-agree-label">
               <input type="checkbox" required name="agreePolicy" id="agreePolicy" />
-              <span>I understand this fee covers preparation &amp; is non-refundable, and will be <strong>100%
-                  credited</strong> if I hire Uttam within 30 days.</span>
+              <span>I understand this fee covers consultation preparation &amp; will be <strong>100% credited as an instant discount</strong> if I hire Uttam for development within 30 days.</span>
             </label>
 
-            <!-- Trust & Payment Security Footer -->
+            <!-- Consolidated Clean Trust & Payment Security Footer -->
             <div class="csc-security-footer">
               <div class="csc-security-item">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                   <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
-                <span>256-Bit SSL Encrypted</span>
+                <span>256-Bit SSL Encrypted · RBI Authorized</span>
               </div>
               <div class="csc-security-item">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                 </svg>
-                <span>RBI Authorized Gateway</span>
+                <span>UPI, Cards &amp; NetBanking</span>
               </div>
-              <div class="csc-security-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-                <span>Instant Calendar Invite</span>
-              </div>
-            </div>
-
-            <!-- Payment Methods Pill Strip -->
-            <div class="csc-methods-strip">
-              <span class="csc-method-pill">⚡ UPI (GPay / PhonePe / Paytm / BHIM)</span>
-              <span class="csc-method-pill">💳 All Debit &amp; Credit Cards</span>
-              <span class="csc-method-pill">🏦 NetBanking</span>
             </div>
           </div>
 
@@ -7064,61 +7090,69 @@
             </svg>
             Pay ₹2999 &amp; Confirm Booking <span class="arrow">→</span>
           </button>
-          <div class="book-note" style="text-align:center;margin-top:8px;font-size:11px;color:#64748b">
-            ⚡ Instant Google Meet invite with calendar event link will be sent to your email inbox.
-          </div>
         </form>
       </div>
 
-      <!-- STEP 3: POST-PAYMENT CONFIRMATION VIEW (INSIDE MODAL) -->
+      <!-- STEP 3: POST-PAYMENT RED CONFIRMATION VIEW (NO CLOSE BUTTON ALLOWED) -->
       <div class="book-step3" id="book-step3" hidden>
-        <div class="book-step3-badge">
-          <span class="step3-icon">✓</span>
-          <div>
-            <div class="step3-title">Payment Confirmed Successfully!</div>
-            <div class="step3-sub" id="step3-payment-info">Transaction ID: <span class="step3-payment-pill" id="step3-payment-id"></span></div>
+        <div class="step3-red-card">
+          <div class="step3-red-banner">
+            <div class="step3-red-icon">✓</div>
+            <div>
+              <div class="step3-red-title">Payment Completed Successfully!</div>
+              <div class="step3-red-sub" id="step3-payment-info">Transaction ID: <span class="step3-payment-pill" id="step3-payment-id"></span></div>
+            </div>
           </div>
-        </div>
 
-        <div class="step3-summary-card">
-          <div class="step3-row">
-            <span class="step3-label">Attendee:</span>
-            <span class="step3-val" id="step3-name"></span>
+          <div class="step3-urgent-box">
+            <div class="step3-urgent-badge">
+              <span>⚠️ ACTION REQUIRED — FINAL STEP</span>
+            </div>
+            <div class="step3-urgent-msg">
+              Your payment is done! But your meeting is <strong>NOT YET BOOKED</strong> on Google Calendar. You <strong>MUST click the red button below</strong> to generate your Google Meet link and confirm your calendar invite.
+            </div>
           </div>
-          <div class="step3-row">
-            <span class="step3-label">Email Address:</span>
-            <span class="step3-val" id="step3-email"></span>
+
+          <div class="step3-summary-card">
+            <div class="step3-row">
+              <span class="step3-label">Attendee:</span>
+              <span class="step3-val" id="step3-name"></span>
+            </div>
+            <div class="step3-row">
+              <span class="step3-label">Email Address:</span>
+              <span class="step3-val" id="step3-email"></span>
+            </div>
+            <div class="step3-row">
+              <span class="step3-label">Selected Slot:</span>
+              <span class="step3-val" id="step3-time" style="color:#dc2626;font-weight:700"></span>
+            </div>
+            <div class="step3-row">
+              <span class="step3-label">Consultation Topic:</span>
+              <span class="step3-val" id="step3-topic"></span>
+            </div>
           </div>
-          <div class="step3-row">
-            <span class="step3-label">Scheduled Slot:</span>
-            <span class="step3-val" id="step3-time" style="color:#2563eb;font-weight:700"></span>
+
+          <button type="button" class="btn step3-confirm-btn" id="step3-confirm-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            🔴 Click Here to Book Meeting &amp; Generate Google Meet →
+          </button>
+
+          <div class="step3-loading" id="step3-loading" hidden>
+            <div class="step3-spinner"></div>
+            <div class="step3-loading-text" id="step3-loading-text">Securing your Google Meet slot...</div>
+            <div class="step3-loading-sub" id="step3-loading-sub">Connecting to Google Calendar &amp; generating your direct meeting link</div>
           </div>
-          <div class="step3-row">
-            <span class="step3-label">Consultation Topic:</span>
-            <span class="step3-val" id="step3-topic"></span>
+
+          <div class="book-error" id="step3-error" hidden style="margin-top:14px"></div>
+
+          <div class="book-note" style="margin-top:12px;color:#991b1b;font-weight:600">
+            🔒 Do not close this page. Click the red button above to finalize your Google Meet invite.
           </div>
-        </div>
-
-        <button type="button" class="btn primary step3-confirm-btn" id="step3-confirm-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
-          Book Meeting &amp; Generate Google Meet <span class="arrow">→</span>
-        </button>
-
-        <div class="step3-loading" id="step3-loading" hidden>
-          <div class="step3-spinner"></div>
-          <div class="step3-loading-text" id="step3-loading-text">Securing your Google Meet slot...</div>
-          <div class="step3-loading-sub" id="step3-loading-sub">Connecting to Google Calendar &amp; generating your direct meeting link</div>
-        </div>
-
-        <div class="book-error" id="step3-error" hidden style="margin-top:14px"></div>
-
-        <div class="book-note" style="margin-top:12px">
-          🔒 Official Google Meet calendar invitation will be dispatched to your inbox upon booking.
         </div>
       </div>
 
@@ -7619,6 +7653,7 @@
 
       if (!calGrid || !form) return;
 
+      let isPostPaymentLocked = false;
       let meta = { timeZone: 'Asia/Kolkata', slotMinutes: 60 };
       let bookableDatesMap = new Map();
       let selectedDate = null;
@@ -7649,6 +7684,10 @@
       }
 
       function closeModal() {
+        if (isPostPaymentLocked) {
+          // Guard: User must not close modal after paying without finalizing booking!
+          return;
+        }
         if (modalOverlay) {
           modalOverlay.classList.remove('active');
           modalOverlay.setAttribute('aria-hidden', 'true');
@@ -7859,18 +7898,22 @@
             selectDay(firstAvailableKey);
           }
 
-          // Background prefetch next 5 working days in parallel so user clicks are instant 0ms!
-          (data.dates || [])
-            .filter((d) => d.isWorkingDay && d.date !== firstAvailableKey)
-            .slice(0, 5)
-            .forEach((d) => {
-              fetch(`/api/booking/slots?date=${d.date}`)
-                .then((r) => r.json())
-                .then((s) => {
-                  if (s.slots) slotsCache.set(d.date, s.slots);
-                })
-                .catch(() => { });
-            });
+          // Background prefetch next 5 working days staggered so initial UI is instant & smooth
+          setTimeout(() => {
+            (data.dates || [])
+              .filter((d) => d.isWorkingDay && d.date !== firstAvailableKey)
+              .slice(0, 5)
+              .forEach((d, idx) => {
+                setTimeout(() => {
+                  fetch(`/api/booking/slots?date=${d.date}`)
+                    .then((r) => r.json())
+                    .then((s) => {
+                      if (s.slots) slotsCache.set(d.date, s.slots);
+                    })
+                    .catch(() => { });
+                }, idx * 100);
+              });
+          }, 200);
         } catch (e) {
           calGrid.innerHTML = '<div class="book-empty" style="grid-column:span 7">Could not load dates.</div>';
         }
@@ -7892,6 +7935,8 @@
 
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
+          isPostPaymentLocked = false;
+          if (modalClose) modalClose.style.display = '';
           form.reset();
           selectedSlot = null;
           appliedCoupon = null;
@@ -8100,12 +8145,19 @@
           btn.disabled = false;
           btn.innerHTML = original;
 
+          // Lock modal and hide close button so user cannot accidentally exit after paying!
+          isPostPaymentLocked = true;
+          if (modalClose) modalClose.style.display = 'none';
+
           if (!step3) {
             return launchBooking(payload);
           }
 
           if (modalFlow) modalFlow.hidden = true;
           step3.hidden = false;
+
+          const bookModal = document.getElementById('book-modal');
+          if (bookModal) bookModal.scrollTop = 0;
 
           if (step3PaymentId) {
             if (payload.razorpay_payment_id) {
@@ -8127,13 +8179,13 @@
             step3ConfirmBtn.style.display = 'flex';
             step3ConfirmBtn.disabled = false;
             step3ConfirmBtn.innerHTML = `
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                 <line x1="16" y1="2" x2="16" y2="6"></line>
                 <line x1="8" y1="2" x2="8" y2="6"></line>
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
-              Book Meeting &amp; Generate Google Meet <span class="arrow">→</span>
+              🔴 Click Here to Book Meeting &amp; Generate Google Meet →
             `;
             step3ConfirmBtn.onclick = () => launchBooking(payload);
           }
@@ -8178,7 +8230,7 @@
               if (step3ConfirmBtn) {
                 step3ConfirmBtn.style.display = 'flex';
                 step3ConfirmBtn.disabled = false;
-                step3ConfirmBtn.innerHTML = `Retry Booking Meeting <span class="arrow">→</span>`;
+                step3ConfirmBtn.innerHTML = `🔴 Retry Booking Meeting <span class="arrow">→</span>`;
               }
               if (step3Error) {
                 step3Error.hidden = false;
@@ -8203,13 +8255,17 @@
             if (step3) step3.hidden = true;
             if (modalFlow) modalFlow.hidden = true;
             done.hidden = false;
+
+            // Success! Meeting confirmed in Google Calendar. Restore modal close button & unlock
+            isPostPaymentLocked = false;
+            if (modalClose) modalClose.style.display = '';
           } catch (err) {
             clearInterval(progressTimer);
             if (step3Loading) step3Loading.hidden = true;
             if (step3ConfirmBtn) {
               step3ConfirmBtn.style.display = 'flex';
               step3ConfirmBtn.disabled = false;
-              step3ConfirmBtn.innerHTML = `Retry Booking Meeting <span class="arrow">→</span>`;
+              step3ConfirmBtn.innerHTML = `🔴 Retry Booking Meeting <span class="arrow">→</span>`;
             }
             if (step3Error) {
               step3Error.hidden = false;

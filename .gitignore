@@ -5,3 +5,4 @@ out/
 !.env.example
 .build/
 dev-server.log
+data/
