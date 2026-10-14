@@ -260,7 +260,7 @@
       transition: .2s;
     }
 
-    .nav-links a:hover:after {
+    .nav-links a:not(.nav-cta):hover:after {
       width: 100%;
     }
 
@@ -269,6 +269,12 @@
       color: #fff;
       padding: 11px 15px;
       border-radius: 0px !important;
+      transition: all .2s ease;
+    }
+
+    .nav-cta:hover {
+      background: #ff1e42;
+      color: #ffffff;
     }
 
     .menu {
@@ -1929,7 +1935,7 @@
         text-decoration: none !important;
       }
 
-      .nav-links a:hover {
+      .nav-links a:not(.nav-cta):hover {
         color: #ff1e42 !important;
         background: rgba(255, 30, 66, 0.12) !important;
         padding-left: 16px !important;
@@ -3281,7 +3287,7 @@
       color: #e2e8f0 !important;
     }
 
-    .nav:not(.scrolled) .nav-links a:hover {
+    .nav:not(.scrolled) .nav-links a:not(.nav-cta):hover {
       color: #ff1e42 !important;
     }
 
@@ -3291,6 +3297,14 @@
       color: #ffffff !important;
       border: 1px solid #ff1e42 !important;
       font-weight: 800 !important;
+      transition: all 0.2s ease !important;
+    }
+
+    .nav:not(.scrolled) .nav-cta:hover {
+      background: #ffffff !important;
+      color: #0a0a0e !important;
+      border-color: #ffffff !important;
+      box-shadow: 0 4px 16px rgba(255, 30, 66, 0.35) !important;
     }
 
     .nav:not(.scrolled) .menu {
