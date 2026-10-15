@@ -5352,117 +5352,265 @@
       line-height: 1.5;
     }
 
-    /* STEP 3: Post-Payment Confirmation & Booking Launcher (Red Action View) */
+    /* STEP 3: Post-Payment Confirmation & Booking Launcher (Modern High-Trust Flow) */
     .book-step3 {
-      padding: 10px 2px;
+      padding: 6px 2px;
       animation: fadeIn .3s ease;
     }
 
-    .step3-red-card {
-      background: #fef2f2;
-      border: 2px solid #ef4444;
-      border-radius: 14px;
-      padding: 18px 16px;
+    .step3-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 18px;
       margin-bottom: 16px;
-      box-shadow: 0 4px 24px rgba(239, 68, 68, 0.14);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 6px -2px rgba(15, 23, 42, 0.03);
     }
 
-    .step3-red-banner {
+    .step3-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      gap: 14px;
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
       color: #ffffff;
-      padding: 14px 16px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
     }
 
-    .step3-red-icon {
-      width: 36px;
-      height: 36px;
+    .step3-success-icon-wrap {
+      flex-shrink: 0;
+    }
+
+    .step3-success-icon {
+      width: 44px;
+      height: 44px;
       background: rgba(255, 255, 255, 0.2);
-      border: 2px solid #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.7);
       color: #ffffff;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      font-size: 18px;
-      font-weight: 900;
-      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
-    .step3-red-title {
+    .step3-header-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step3-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #a7f3d0;
+      margin-bottom: 2px;
+    }
+
+    .step3-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulseGreen 2s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      }
+      70% {
+        box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+      }
+    }
+
+    .step3-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 16.5px;
       color: #ffffff;
       line-height: 1.25;
       letter-spacing: -0.01em;
+      margin: 0 0 4px;
     }
 
-    .step3-red-sub {
+    .step3-sub {
       font-size: 12px;
-      color: #fee2e2;
-      margin-top: 3px;
+      color: #d1fae5;
       font-weight: 500;
+      word-break: break-all;
     }
 
-    .step3-urgent-box {
-      background: #ffffff;
-      border: 1.5px solid #f87171;
+    .step3-payment-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 7px;
+      border-radius: 5px;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+    }
+
+    /* Multi-Step Journey Tracker */
+    .step3-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .step3-step-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .step3-step-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step3-step-item.completed .step3-step-icon {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    .step3-step-item.active .step3-step-icon {
+      background: #eff6ff;
+      border: 2px solid #2563eb;
+      color: #2563eb;
+    }
+
+    .step3-micro-spinner {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid rgba(37, 99, 235, 0.25);
+      border-top-color: #2563eb;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .step3-step-info {
+      min-width: 0;
+    }
+
+    .step3-step-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .step3-step-desc {
+      font-size: 10.5px;
+      color: #64748b;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step3-step-divider {
+      width: 28px;
+      height: 2px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    /* Friendly Status Box */
+    .step3-status-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
       border-radius: 10px;
       padding: 12px 14px;
       margin-bottom: 14px;
     }
 
-    .step3-urgent-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #b91c1c;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
+    .step3-status-icon {
+      color: #16a34a;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    .step3-urgent-msg {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #991b1b;
+    .step3-status-content {
+      font-size: 12px;
       line-height: 1.45;
+      color: #166534;
     }
 
-    .step3-payment-pill {
-      font-family: ui-monospace, monospace;
+    .step3-status-content strong {
+      display: block;
+      color: #14532d;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      padding: 2px 7px;
-      border-radius: 4px;
-      color: #ffffff;
+      margin-bottom: 2px;
     }
 
+    /* Summary Card */
     .step3-summary-card {
       background: #ffffff;
-      border: 1px solid #fecaca;
-      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
       padding: 14px 16px;
       margin-bottom: 16px;
+    }
+
+    .step3-summary-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 9px;
+      margin-bottom: 11px;
+    }
+
+    .step3-summary-grid {
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
 
-    .step3-row {
+    .step3-summary-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
       font-size: 12.5px;
+    }
+
+    .step3-summary-row.highlight {
+      background: #f0f7ff;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border-left: 3px solid #2563eb;
     }
 
     .step3-label {
@@ -5478,74 +5626,110 @@
       word-break: break-word;
     }
 
+    .step3-val.highlight {
+      color: #1d4ed8 !important;
+      font-weight: 800;
+    }
+
+    /* Primary Action CTA Button */
     .step3-confirm-btn {
       width: 100%;
-      min-height: 52px;
+      min-height: 50px;
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       border-radius: 12px;
-      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
       color: #ffffff !important;
-      border: 2px solid #ef4444;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       cursor: pointer;
-      box-shadow: 0 4px 18px rgba(220, 38, 38, 0.4);
+      box-shadow: 0 4px 18px rgba(37, 99, 235, 0.28);
       transition: all .2s ease;
-      animation: redPulse 2s infinite;
-      text-transform: uppercase;
-      padding: 12px 16px;
+      padding: 12px 18px;
     }
 
     .step3-confirm-btn:hover {
-      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+      background: linear-gradient(135deg, #1e293b 0%, #1d4ed8 50%, #1e40af 100%);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.55);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42);
     }
 
-    @keyframes redPulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6), 0 4px 18px rgba(220, 38, 38, 0.35);
-      }
-      70% {
-        box-shadow: 0 0 0 10px rgba(220, 38, 38, 0), 0 6px 22px rgba(220, 38, 38, 0.45);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0), 0 4px 18px rgba(220, 38, 38, 0.35);
-      }
+    .step3-confirm-btn:disabled {
+      opacity: 0.8;
+      cursor: wait;
+      transform: none;
     }
 
+    /* Loading State */
     .step3-loading {
       text-align: center;
-      padding: 24px 12px;
+      padding: 16px 12px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-top: 12px;
+    }
+
+    .step3-spinner-ring {
+      display: inline-block;
+      margin-bottom: 10px;
     }
 
     .step3-spinner {
-      width: 44px;
-      height: 44px;
+      width: 36px;
+      height: 36px;
       border: 3.5px solid rgba(37, 99, 235, 0.15);
       border-top-color: #2563eb;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
-      margin: 0 auto 16px;
     }
 
     .step3-loading-text {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 15px;
       color: #0f172a;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .step3-loading-sub {
-      font-size: 12.5px;
+      font-size: 12px;
       color: #64748b;
-      max-width: 320px;
+      max-width: 340px;
       margin: 0 auto;
-      line-height: 1.5;
+      line-height: 1.45;
+    }
+
+    .step3-error-alert {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #b91c1c;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .step3-security-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .step3-security-footer svg {
+      color: #059669;
+      flex-shrink: 0;
     }
 
     /* Booking Done Screen (Inside Modal) */
@@ -7107,65 +7291,130 @@
         </form>
       </div>
 
-      <!-- STEP 3: POST-PAYMENT RED CONFIRMATION VIEW (NO CLOSE BUTTON ALLOWED) -->
+      <!-- STEP 3: POST-PAYMENT CONFIRMATION & SEAMLESS MEETING SCHEDULING VIEW -->
       <div class="book-step3" id="book-step3" hidden>
-        <div class="step3-red-card">
-          <div class="step3-red-banner">
-            <div class="step3-red-icon">✓</div>
-            <div>
-              <div class="step3-red-title">Payment Completed Successfully!</div>
-              <div class="step3-red-sub" id="step3-payment-info">Transaction ID: <span class="step3-payment-pill" id="step3-payment-id"></span></div>
+        <div class="step3-card">
+          <!-- Success Header Banner -->
+          <div class="step3-header">
+            <div class="step3-success-icon-wrap">
+              <div class="step3-success-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+            </div>
+            <div class="step3-header-text">
+              <div class="step3-badge-pill">
+                <span class="step3-pulse-dot"></span>
+                <span>Payment Verified Successfully</span>
+              </div>
+              <h4 class="step3-title">Finalizing Your Consultation</h4>
+              <div class="step3-sub" id="step3-payment-info">Transaction ID: <span class="step3-payment-pill" id="step3-payment-id"></span></div>
             </div>
           </div>
 
-          <div class="step3-urgent-box">
-            <div class="step3-urgent-badge">
-              <span>⚠️ ACTION REQUIRED — FINAL STEP</span>
+          <!-- Progress Stepper (Step 1 Completed, Step 2 Active) -->
+          <div class="step3-stepper">
+            <div class="step3-step-item completed">
+              <div class="step3-step-icon">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div class="step3-step-info">
+                <div class="step3-step-title">Payment Confirmed</div>
+                <div class="step3-step-desc">Razorpay Verified</div>
+              </div>
             </div>
-            <div class="step3-urgent-msg">
-              Your payment is done! But your meeting is <strong>NOT YET BOOKED</strong> on Google Calendar. You <strong>MUST click the red button below</strong> to generate your Google Meet link and confirm your calendar invite.
+            <div class="step3-step-divider"></div>
+            <div class="step3-step-item active">
+              <div class="step3-step-icon">
+                <div class="step3-micro-spinner"></div>
+              </div>
+              <div class="step3-step-info">
+                <div class="step3-step-title">Google Meet &amp; Calendar</div>
+                <div class="step3-step-desc">Creating calendar invite</div>
+              </div>
             </div>
           </div>
 
+          <!-- Friendly Status Box -->
+          <div class="step3-status-box">
+            <div class="step3-status-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </div>
+            <div class="step3-status-content">
+              <strong>Your slot is being confirmed automatically.</strong>
+              <span>We're connecting with Google Calendar to generate your dedicated Google Meet HD video link and dispatch the official invitation to your inbox.</span>
+            </div>
+          </div>
+
+          <!-- Appointment Summary Card -->
           <div class="step3-summary-card">
-            <div class="step3-row">
-              <span class="step3-label">Attendee:</span>
-              <span class="step3-val" id="step3-name"></span>
+            <div class="step3-summary-header">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>Consultation Details</span>
             </div>
-            <div class="step3-row">
-              <span class="step3-label">Email Address:</span>
-              <span class="step3-val" id="step3-email"></span>
-            </div>
-            <div class="step3-row">
-              <span class="step3-label">Selected Slot:</span>
-              <span class="step3-val" id="step3-time" style="color:#dc2626;font-weight:700"></span>
-            </div>
-            <div class="step3-row">
-              <span class="step3-label">Consultation Topic:</span>
-              <span class="step3-val" id="step3-topic"></span>
+            <div class="step3-summary-grid">
+              <div class="step3-summary-row">
+                <span class="step3-label">Attendee:</span>
+                <span class="step3-val" id="step3-name"></span>
+              </div>
+              <div class="step3-summary-row">
+                <span class="step3-label">Email Address:</span>
+                <span class="step3-val" id="step3-email"></span>
+              </div>
+              <div class="step3-summary-row highlight">
+                <span class="step3-label">Selected Slot:</span>
+                <span class="step3-val highlight" id="step3-time"></span>
+              </div>
+              <div class="step3-summary-row">
+                <span class="step3-label">Consultation Topic:</span>
+                <span class="step3-val" id="step3-topic"></span>
+              </div>
             </div>
           </div>
 
+          <!-- Action Button (Seamless Auto-trigger or Instant Click / Retry) -->
           <button type="button" class="btn step3-confirm-btn" id="step3-confirm-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
               <line x1="16" y1="2" x2="16" y2="6"></line>
               <line x1="8" y1="2" x2="8" y2="6"></line>
               <line x1="3" y1="10" x2="21" y2="10"></line>
             </svg>
-            🔴 Click Here to Book Meeting &amp; Generate Google Meet →
+            <span>Confirm &amp; Generate Google Meet Link</span>
+            <span class="arrow">→</span>
           </button>
 
+          <!-- Loading Progress State -->
           <div class="step3-loading" id="step3-loading" hidden>
-            <div class="step3-spinner"></div>
+            <div class="step3-spinner-ring">
+              <div class="step3-spinner"></div>
+            </div>
             <div class="step3-loading-text" id="step3-loading-text">Securing your Google Meet slot...</div>
             <div class="step3-loading-sub" id="step3-loading-sub">Connecting to Google Calendar &amp; generating your direct meeting link</div>
           </div>
 
-          <div class="book-error" id="step3-error" hidden style="margin-top:14px"></div>
+          <!-- Error Alert -->
+          <div class="step3-error-alert" id="step3-error" hidden></div>
 
-          <div class="book-note" style="margin-top:12px;color:#991b1b;font-weight:600">
-            🔒 Do not close this page. Click the red button above to finalize your Google Meet invite.
+          <!-- Security Footer Note -->
+          <div class="step3-security-footer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Your payment is protected. Please keep this tab open while your calendar invitation is generated.</span>
           </div>
         </div>
       </div>
@@ -8189,6 +8438,8 @@
           }
           if (step3Topic) step3Topic.textContent = payload.serviceNeed || payload.topic || '1:1 Strategy Consultation';
 
+          let autoLaunchTimer = null;
+
           if (step3ConfirmBtn) {
             step3ConfirmBtn.style.display = 'flex';
             step3ConfirmBtn.disabled = false;
@@ -8199,12 +8450,21 @@
                 <line x1="8" y1="2" x2="8" y2="6"></line>
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
-              🔴 Click Here to Book Meeting &amp; Generate Google Meet →
+              <span>Confirm &amp; Generate Google Meet Link</span>
+              <span class="arrow" style="margin-left:4px">→</span>
             `;
-            step3ConfirmBtn.onclick = () => launchBooking(payload);
+            step3ConfirmBtn.onclick = () => {
+              if (autoLaunchTimer) clearTimeout(autoLaunchTimer);
+              launchBooking(payload);
+            };
           }
           if (step3Loading) step3Loading.hidden = true;
           if (step3Error) { step3Error.hidden = true; step3Error.textContent = ''; }
+
+          // Seamless auto-initiation after brief 450ms visual confirmation of payment
+          autoLaunchTimer = setTimeout(() => {
+            launchBooking(payload);
+          }, 450);
         }
 
         async function launchBooking(payload) {
@@ -8244,11 +8504,17 @@
               if (step3ConfirmBtn) {
                 step3ConfirmBtn.style.display = 'flex';
                 step3ConfirmBtn.disabled = false;
-                step3ConfirmBtn.innerHTML = `🔴 Retry Booking Meeting <span class="arrow">→</span>`;
+                step3ConfirmBtn.innerHTML = `
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px">
+                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                  </svg>
+                  <span>Retry Booking Meeting</span>
+                  <span class="arrow" style="margin-left:4px">→</span>
+                `;
               }
               if (step3Error) {
                 step3Error.hidden = false;
-                step3Error.textContent = result.error || 'Could not complete the booking. Please try again.';
+                step3Error.textContent = result.error || 'Could not complete the booking. Please click retry.';
               }
               return;
             }
@@ -8279,7 +8545,13 @@
             if (step3ConfirmBtn) {
               step3ConfirmBtn.style.display = 'flex';
               step3ConfirmBtn.disabled = false;
-              step3ConfirmBtn.innerHTML = `🔴 Retry Booking Meeting <span class="arrow">→</span>`;
+              step3ConfirmBtn.innerHTML = `
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                </svg>
+                <span>Retry Booking Meeting</span>
+                <span class="arrow" style="margin-left:4px">→</span>
+              `;
             }
             if (step3Error) {
               step3Error.hidden = false;
