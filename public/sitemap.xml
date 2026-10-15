@@ -6,15 +6,15 @@
 >
   <url>
     <loc>https://www.uttambhartiya.in/</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.uttambhartiya.in/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.uttambhartiya.in/" />
     <image:image>
       <image:loc>https://www.uttambhartiya.in/uttam-kumar-bhartiya.jpg</image:loc>
-      <image:title>Uttam Bhartiya - Best Web Developer and Software Engineer in Chitrakoot</image:title>
-      <image:caption>Profile image for Uttam Bhartiya, top software engineer and website developer in Chitrakoot, Uttar Pradesh.</image:caption>
+      <image:title>Uttam Bhartiya - Web Developer and Software Engineer in Chitrakoot</image:title>
+      <image:caption>Profile image for Uttam Bhartiya, full-stack software engineer and website developer in Chitrakoot, Uttar Pradesh.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.uttambhartiya.in/og-banner.jpg</image:loc>
@@ -23,24 +23,15 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.uttambhartiya.in/#faq</loc>
-    <lastmod>2026-09-23</lastmod>
+    <loc>https://www.uttambhartiya.in/privacy-policy</loc>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.uttambhartiya.in/#faq" />
+    <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.uttambhartiya.in/#book</loc>
-    <lastmod>2026-09-23</lastmod>
+    <loc>https://www.uttambhartiya.in/terms</loc>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.uttambhartiya.in/#book" />
-  </url>
-  <url>
-    <loc>https://www.uttambhartiya.in/#contact</loc>
-    <lastmod>2026-09-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.uttambhartiya.in/#contact" />
+    <priority>0.5</priority>
   </url>
 </urlset>

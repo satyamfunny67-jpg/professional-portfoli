@@ -2,30 +2,20 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.uttambhartiya.in'),
-  title: 'Uttam Bhartiya | Best Web Developer & Software Engineer in Chitrakoot',
+  title: 'Uttam Bhartiya | Web Developer & Software Engineer Chitrakoot',
   description:
-    'Looking for the best website developer or software engineer near you? Uttam Bhartiya is a top-rated web developer and software engineer in Chitrakoot, Uttar Pradesh specializing in React, Next.js, MERN stack, custom website design, e-commerce, and high-performance web applications.',
+    'Full-stack web developer & software engineer in Chitrakoot, UP. Specializing in Next.js, React, MERN & high-impact custom web applications. Book a consultation.',
   keywords: [
     'web developer in chitrakoot',
     'software engineer in chitrakoot',
-    'website developer',
-    'developer near me',
-    'software developer near me',
-    'website developer near me',
-    'software engineer near me',
-    'web developer near me',
-    'full stack developer in chitrakoot',
-    'best web developer in chitrakoot',
-    'freelance website developer chitrakoot',
-    'mern stack developer near me',
-    'react developer chitrakoot',
+    'website developer chitrakoot',
+    'full stack developer chitrakoot',
+    'react developer uttar pradesh',
     'nextjs developer uttar pradesh',
     'uttam bhartiya',
     'uttam bharti',
-    'uttam developer',
-    'hire web developer chitrakoot',
     'custom website design chitrakoot',
-    'ecommerce website developer near me',
+    'ecommerce website developer',
   ],
   authors: [{ name: 'Uttam Bhartiya', url: 'https://www.uttambhartiya.in' }],
   creator: 'Uttam Bhartiya',
@@ -42,7 +32,10 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: '/',
+    canonical: 'https://www.uttambhartiya.in/',
+  },
+  verification: {
+    google: '_mBUwxJshLV8iw0wvFxbpKra0DVdPh8FPGMnuyrxtug',
   },
   other: {
     'geo.region': 'IN-UP',
@@ -55,9 +48,9 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: 'https://www.uttambhartiya.in/',
     siteName: 'Uttam Bhartiya',
-    title: 'Uttam Bhartiya | Best Web Developer & Software Engineer in Chitrakoot',
+    title: 'Uttam Bhartiya | Web Developer & Software Engineer Chitrakoot',
     description:
-      'Top-rated website developer and software engineer in Chitrakoot, Uttar Pradesh. Specializing in modern web applications, React, Next.js, MERN stack, and custom websites.',
+      'Full-stack web developer & software engineer in Chitrakoot, UP. Specializing in Next.js, React, MERN & high-impact custom web applications.',
     images: [
       {
         url: '/og-banner.jpg',
@@ -69,22 +62,29 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Uttam Bhartiya | Best Web Developer & Software Engineer in Chitrakoot',
+    title: 'Uttam Bhartiya | Web Developer & Software Engineer Chitrakoot',
     description:
-      'Looking for a website developer or software engineer near me? Uttam Bhartiya builds high-impact web apps and modern sites in Chitrakoot, UP & worldwide.',
-    images: ['/uttam-kumar-bhartiya.jpg'],
+      'Full-stack web developer & software engineer in Chitrakoot, UP. Specializing in Next.js, React, MERN & high-impact custom web applications.',
+    images: ['/og-banner.jpg'],
   },
   icons: {
     icon: [
       {
-        url: '/favicon.png?v=2',
+        url: '/favicon-32x32.png',
+        sizes: '32x32',
+        type: 'image/png',
+      },
+      {
+        url: '/favicon.png',
+        sizes: '192x192',
         type: 'image/png',
       },
     ],
-    shortcut: ['/favicon.png?v=2'],
+    shortcut: ['/favicon-32x32.png'],
     apple: [
       {
-        url: '/favicon.png?v=2',
+        url: '/favicon.png',
+        sizes: '192x192',
         type: 'image/png',
       },
     ],
@@ -112,9 +112,8 @@ const jsonLdData = {
       alternateName: [
         'Uttam',
         'Uttam Bharti',
-        'Uttam Bhartiya',
+        'Uttam Kumar Bhartiya',
         'Uttam Developer',
-        'Uttam Full Stack Developer',
       ],
       url: 'https://www.uttambhartiya.in/',
       image: 'https://www.uttambhartiya.in/uttam-kumar-bhartiya.jpg',
