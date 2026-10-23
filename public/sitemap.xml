@@ -6,11 +6,16 @@
 >
   <url>
     <loc>https://www.uttambhartiya.in/</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-10-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.uttambhartiya.in/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.uttambhartiya.in/" />
+    <image:image>
+      <image:loc>https://www.uttambhartiya.in/assets/hero-character.webp</image:loc>
+      <image:title>Uttam Bhartiya - Web Developer &amp; Software Engineer Workspace</image:title>
+      <image:caption>Full-stack web developer and software engineer workspace in Chitrakoot, Uttar Pradesh.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://www.uttambhartiya.in/uttam-kumar-bhartiya.jpg</image:loc>
       <image:title>Uttam Bhartiya - Web Developer and Software Engineer in Chitrakoot</image:title>

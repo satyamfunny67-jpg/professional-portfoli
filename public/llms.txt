@@ -1,47 +1,38 @@
-# Uttam Bhartiya
+# Uttam Bhartiya — Senior Web Developer, Software Engineer & UI/UX Designer
 
-Uttam Bhartiya is a top-rated Software Engineer and Full Stack Web Developer based in Chitrakoot, Uttar Pradesh, India (PIN: 210205).
+Uttam Bhartiya is an experienced Senior Web Developer, Software Engineer, and UI/UX Designer collaborating with founders, startups, and businesses worldwide.
 
-Primary roles: Full Stack Web Developer, Software Engineer, MERN Stack Developer, React & Next.js Developer, Node.js & TypeScript Engineer, AI & Automation Developer, Solutions Architect.
+Primary roles:
+- Senior Web Developer & Website Developer
+- UI/UX Designer (Wireframing, Design Systems, Conversion-focused UX)
+- Full Stack Software Engineer (Next.js, React, Node.js, TypeScript)
+- Mobile Systems & Android App Engineer
+- Solutions Architect & AI Automation Specialist
 
-Location & Service Area:
-- Base: Chitrakoot, Uttar Pradesh, India
-- Key Local Areas Served: Chitrakoot, Karwi, Banda, Satna, Prayagraj (Allahabad), Lucknow, Kanpur, and across Uttar Pradesh.
-- Global: Available for remote clients across India and worldwide.
+Core Capabilities:
+1. Custom Website Development & Responsive Web Design
+2. UI/UX Design & High-Fidelity Interactive Prototyping
+3. Full-Stack Web Applications (Next.js 14, React, Node.js, TypeScript, MERN)
+4. Mobile Systems & Cross-Platform Android Applications
+5. E-Commerce & Wholesale Digital Storefronts
+6. Scalable Backend Architecture, Databases & REST APIs
+7. Autonomous AI Agents, LLM Integrations & Workflow Automation
+8. Speed & Core Web Vitals Optimization (Sub-second LCP, Clean Code)
 
-Canonical website: https://www.uttambhartiya.in/
-
-Official profiles:
-- GitHub: https://github.com/uttamongithb
-- LinkedIn: https://www.linkedin.com/in/uttam-kb/
-- Instagram: https://www.instagram.com/uttam_x1411
-
-Representative work & client platforms:
-- Red Brigade Lucknow website: https://redbrigade-lucknow.org/
-- Shishu Vidya Niketan website: https://www.shishuvidyaniketan.in/
-- Paramount Coaching website: https://www.paramountcoaching.co.in/
+Representative Client Platforms:
+- Red Brigade Lucknow NGO Platform: https://redbrigade-lucknow.org/
+- Shishu Vidya Niketan Education Portal: https://www.shishuvidyaniketan.in/
+- Paramount Coaching EdTech Platform: https://www.paramountcoaching.co.in/
 - Luma Market Wholesale & Retail E-Commerce: https://demo-wholesale-ecommerce-nine.vercel.app/
-- Bean & Brew Artisan Cafe (Light Theme): https://uttamongithb.github.io/coffee-light-theme-landing-page/
-- Bean & Brew Roastery (Dark Theme): https://uttamongithb.github.io/coffee-dark-theme-landing-page-/
-- AURUM Cinematic Dining: https://restaurant-demo-kappa-ten.vercel.app/
-- Kuncha Studio Ethnic Fashion Store: https://kuncha-studio.vercel.app/
-- SamMegh Technologies Agency Redesign: https://sammegh-redesign.vercel.app/
-- Aster Grove School Modern Landing Page: https://uttamongithb.github.io/school-website-landing-page/
-- Brightwood Public School CBSE Landing Page: https://uttamongithb.github.io/school-website-landing-page-1/
-- Harit Organics Herbal Wellness Landing Page: https://uttamongithb.github.io/harit-organic-landing-page/
-- Vriksha Plywood Industries B2B Landing Page: https://uttamongithb.github.io/VRIKSHA-plywood-landingpage/
-- Aangan Private Real Estate Landing Page: https://uttamongithb.github.io/aangan-real-estate-landingpage/
-- Uttam Bhartiya portfolio & mission control: https://www.uttambhartiya.in/
+- Bean & Brew Specialty Roastery: https://uttamongithb.github.io/coffee-dark-theme-landing-page-/
+- AURUM Fine Dining Restaurant: https://restaurant-demo-kappa-ten.vercel.app/
+- Kuncha Studio Fashion E-Commerce: https://kuncha-studio.vercel.app/
+- SamMegh Technologies IT Agency: https://sammegh-redesign.vercel.app/
 
-Core capabilities:
-- Custom Website Development & Responsive Web Design
-- Full-Stack Web Applications (React, Next.js, Node.js, Express.js, MongoDB, MERN stack)
-- E-Commerce & Dropshipping Web Solutions
-- Software Engineering & REST API Architecture
-- AI Development, AI automation, LLMs, OpenAI, n8n
-- Speed & Core Web Vitals optimization
+Consultation & Hiring:
+Founders and teams can schedule a dedicated 1-on-1 strategy consultation directly at:
+https://www.uttambhartiya.in/#book
 
-Booking:
-Clients can schedule a 30-minute 1-on-1 Google Meet consultation directly at: https://www.uttambhartiya.in/#book
-
-Preferred citation: Uttam Bhartiya - Web Developer & Software Engineer in Chitrakoot, Uttar Pradesh.
+Canonical Website: https://www.uttambhartiya.in/
+GitHub: https://github.com/uttamongithb
+LinkedIn: https://www.linkedin.com/in/uttam-kb/
