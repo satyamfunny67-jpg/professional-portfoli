@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Uttam Bhartiya | Web Developer & Software Engineer Chitrakoot',
   description:
-    'Senior web developer, software engineer & UI/UX designer. Custom website development, Next.js web applications, Android apps, and AI systems for founders and businesses worldwide. Book a consultation.',
+    'Senior web developer, software engineer & UI/UX designer. Building custom websites, Next.js web apps, Android systems & AI automation for clients worldwide.',
   alternates: {
     canonical: 'https://www.uttambhartiya.in/',
   },

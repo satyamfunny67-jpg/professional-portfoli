@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.uttambhartiya.in'),
   title: 'Uttam Bhartiya | Web Developer & Software Engineer Chitrakoot',
   description:
-    'Senior web developer, software engineer & UI/UX designer. Custom website development, Next.js web applications, Android apps, and AI systems for founders and businesses worldwide. Book a consultation.',
+    'Senior web developer, software engineer & UI/UX designer. Building custom websites, Next.js web apps, Android systems & AI automation for clients worldwide.',
   keywords: [
     'web developer',
     'website developer',
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     siteName: 'Uttam Bhartiya',
     title: 'Uttam Bhartiya | Web Developer & Software Engineer Chitrakoot',
     description:
-      'Full-stack software engineer & solutions architect specializing in Next.js, React, Node.js, mobile apps, and AI systems for founders and businesses worldwide.',
+      'Senior web developer, software engineer & UI/UX designer. Building custom websites, Next.js web apps, Android systems & AI automation for clients worldwide.',
     images: [
       {
         url: '/og-banner.jpg',
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Uttam Bhartiya | Web Developer & Software Engineer Chitrakoot',
     description:
-      'Full-stack software engineer & solutions architect specializing in Next.js, React, Node.js, mobile apps, and AI systems for founders and businesses worldwide.',
+      'Senior web developer, software engineer & UI/UX designer. Building custom websites, Next.js web apps, Android systems & AI automation for clients worldwide.',
     images: ['/og-banner.jpg'],
   },
   icons: {
