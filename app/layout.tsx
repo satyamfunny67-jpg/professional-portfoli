@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.uttambhartiya.in'),
-  title: 'Uttam Bhartiya | Software Engineer & Solutions Architect',
+  title: 'Uttam Bhartiya | Web Developer & Software Engineer Chitrakoot',
   description:
     'Senior web developer, software engineer & UI/UX designer. Custom website development, Next.js web applications, Android apps, and AI systems for founders and businesses worldwide. Book a consultation.',
   keywords: [
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://www.uttambhartiya.in/',
     siteName: 'Uttam Bhartiya',
-    title: 'Uttam Bhartiya | Software Engineer & Solutions Architect',
+    title: 'Uttam Bhartiya | Web Developer & Software Engineer Chitrakoot',
     description:
       'Full-stack software engineer & solutions architect specializing in Next.js, React, Node.js, mobile apps, and AI systems for founders and businesses worldwide.',
     images: [
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Uttam Bhartiya | Software Engineer & Solutions Architect',
+    title: 'Uttam Bhartiya | Web Developer & Software Engineer Chitrakoot',
     description:
       'Full-stack software engineer & solutions architect specializing in Next.js, React, Node.js, mobile apps, and AI systems for founders and businesses worldwide.',
     images: ['/og-banner.jpg'],
