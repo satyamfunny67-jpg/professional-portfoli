@@ -3,7 +3,6 @@ Name: Uttam Bhartiya
 Role: Web Developer in Chitrakoot, Software Engineer, Full Stack Developer
 Location: Chitrakoot, Uttar Pradesh, India
 Website: https://www.uttambhartiya.in/
-GitHub: https://github.com/uttamongithb
 LinkedIn: https://www.linkedin.com/in/uttam-kb/
 Instagram: https://www.instagram.com/uttambhartiyaa/
 Facebook: https://www.facebook.com/profile.php?id=61594857262996

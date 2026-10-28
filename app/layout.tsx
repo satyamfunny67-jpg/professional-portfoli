@@ -153,7 +153,6 @@ const jsonLdData = {
         'UI/UX Design',
       ],
       sameAs: [
-        'https://github.com/uttamongithb',
         'https://www.linkedin.com/in/uttam-kb/',
         'https://www.instagram.com/uttambhartiyaa/',
         'https://www.facebook.com/profile.php?id=61594857262996',
