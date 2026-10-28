@@ -155,7 +155,9 @@ const jsonLdData = {
       sameAs: [
         'https://github.com/uttamongithb',
         'https://www.linkedin.com/in/uttam-kb/',
-        'https://www.instagram.com/uttam_x1411',
+        'https://www.instagram.com/uttambhartiyaa/',
+        'https://www.facebook.com/profile.php?id=61594857262996',
+        'https://www.youtube.com/@uttambhartiyaa',
       ],
     },
   ],

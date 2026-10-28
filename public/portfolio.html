@@ -24,7 +24,9 @@
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable profile for Uttam Bhartiya" />
   <link rel="me" href="https://github.com/uttamongithb" />
   <link rel="me" href="https://www.linkedin.com/in/uttam-kb/" />
-  <link rel="me" href="https://www.instagram.com/uttam_x1411" />
+  <link rel="me" href="https://www.instagram.com/uttambhartiyaa/" />
+  <link rel="me" href="https://www.facebook.com/profile.php?id=61594857262996" />
+  <link rel="me" href="https://www.youtube.com/@uttambhartiyaa" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
@@ -1548,7 +1550,7 @@
     }
 
     .footer a {
-      margin-left: 15px
+      margin-left: 15px; display: inline-block; line-height: 1.8;
     }
 
     .footer a:hover {
@@ -3568,7 +3570,9 @@
         "sameAs": [
           "https://github.com/uttamongithb",
           "https://www.linkedin.com/in/uttam-kb/",
-          "https://www.instagram.com/uttam_x1411"
+          "https://www.instagram.com/uttambhartiyaa/",
+          "https://www.facebook.com/profile.php?id=61594857262996",
+          "https://www.youtube.com/@uttambhartiyaa"
         ],
         "hasOccupation": [
           { "@type": "Occupation", "name": "Software Engineer" },
@@ -3588,6 +3592,13 @@
         "url": "https://www.uttambhartiya.in/",
         "logo": "https://www.uttambhartiya.in/favicon.png",
         "image": "https://www.uttambhartiya.in/uttam-kumar-bhartiya.jpg",
+        "sameAs": [
+          "https://github.com/uttamongithb",
+          "https://www.linkedin.com/in/uttam-kb/",
+          "https://www.instagram.com/uttambhartiyaa/",
+          "https://www.facebook.com/profile.php?id=61594857262996",
+          "https://www.youtube.com/@uttambhartiyaa"
+        ],
         "description": "High-performance web applications, custom software engineering, mobile systems, and AI automation for founders and businesses worldwide.",
         "telephone": "+917992081882",
         "priceRange": "₹₹",
@@ -6316,6 +6327,286 @@
     #contact .sent-msg.error {
       color: #bd4c52
     }
+
+    /* Prominent Social Media Components with Bold Highlight Colors */
+    .contact-social-section {
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .contact-social-heading {
+      font: 700 12px 'DM Mono', monospace;
+      letter-spacing: 0.14em;
+      color: #ffcc6a;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .contact-social-heading:before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #ffcc6a;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #ffcc6a;
+    }
+    .social-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .social-chip {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      padding: 11px 18px !important;
+      border-radius: 9999px !important;
+      color: #ffffff !important;
+      font-family: 'DM Mono', monospace !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.04em !important;
+      text-decoration: none !important;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      cursor: pointer !important;
+    }
+    .social-chip svg {
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+      fill: #ffffff !important;
+    }
+    .social-chip .chip-arrow {
+      font-size: 13px;
+      opacity: 0.9;
+      font-weight: 900;
+      transition: transform 0.2s ease;
+    }
+    .social-chip:hover {
+      transform: translateY(-3px) scale(1.03) !important;
+      color: #ffffff !important;
+    }
+    .social-chip:hover svg {
+      transform: scale(1.15);
+    }
+    .social-chip:hover .chip-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    /* Solid Highlight Colors for Contact Chips */
+    .chip-youtube {
+      background: #ff0000 !important;
+      border: 1.5px solid #ff4d4d !important;
+      box-shadow: 0 4px 18px rgba(255, 0, 0, 0.5) !important;
+    }
+    .chip-youtube:hover {
+      background: #e60000 !important;
+      box-shadow: 0 8px 28px rgba(255, 0, 0, 0.8) !important;
+    }
+
+    .chip-instagram {
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.4) !important;
+      box-shadow: 0 4px 18px rgba(220, 39, 67, 0.5) !important;
+    }
+    .chip-instagram:hover {
+      box-shadow: 0 8px 28px rgba(220, 39, 67, 0.8) !important;
+      filter: brightness(1.12);
+    }
+
+    .chip-facebook {
+      background: #1877f2 !important;
+      border: 1.5px solid #4d9cf9 !important;
+      box-shadow: 0 4px 18px rgba(24, 119, 242, 0.5) !important;
+    }
+    .chip-facebook:hover {
+      background: #0d65d9 !important;
+      box-shadow: 0 8px 28px rgba(24, 119, 242, 0.8) !important;
+    }
+
+    .chip-linkedin {
+      background: #0077b5 !important;
+      border: 1.5px solid #33a3dc !important;
+      box-shadow: 0 4px 18px rgba(0, 119, 181, 0.5) !important;
+    }
+    .chip-linkedin:hover {
+      background: #005f91 !important;
+      box-shadow: 0 8px 28px rgba(0, 119, 181, 0.8) !important;
+    }
+
+    .chip-github {
+      background: #24292e !important;
+      border: 1.5px solid #ffffff !important;
+      box-shadow: 0 4px 18px rgba(255, 255, 255, 0.25) !important;
+    }
+    .chip-github:hover {
+      background: #ffffff !important;
+      color: #181c20 !important;
+      box-shadow: 0 8px 28px rgba(255, 255, 255, 0.55) !important;
+    }
+    .chip-github:hover svg {
+      fill: #181c20 !important;
+    }
+
+    /* About Section Highlight Badges */
+    .about-social-strip {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .about-social-title {
+      font: 800 12px 'DM Mono', monospace;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+    .about-social-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .about-badge {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding: 9px 16px !important;
+      border-radius: 9999px !important;
+      font: 800 12px 'DM Mono', monospace !important;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .about-badge svg {
+      flex-shrink: 0;
+      fill: #ffffff !important;
+    }
+    .about-badge:hover {
+      transform: translate(-1px, -2px) !important;
+      color: #ffffff !important;
+    }
+    .about-badge.yt {
+      background: #ff0000 !important;
+      border: 1.5px solid #cc0000 !important;
+      box-shadow: 2px 2px 0 #990000, 0 4px 14px rgba(255, 0, 0, 0.35) !important;
+    }
+    .about-badge.yt:hover {
+      box-shadow: 3px 3px 0 #990000, 0 6px 20px rgba(255, 0, 0, 0.55) !important;
+    }
+    .about-badge.ig {
+      background: linear-gradient(135deg, #f09433 0%, #dc2743 50%, #bc1888 100%) !important;
+      border: 1.5px solid #bc1888 !important;
+      box-shadow: 2px 2px 0 #7b0d57, 0 4px 14px rgba(220, 39, 67, 0.35) !important;
+    }
+    .about-badge.ig:hover {
+      box-shadow: 3px 3px 0 #7b0d57, 0 6px 20px rgba(220, 39, 67, 0.55) !important;
+    }
+    .about-badge.fb {
+      background: #1877f2 !important;
+      border: 1.5px solid #0f65d4 !important;
+      box-shadow: 2px 2px 0 #0b4999, 0 4px 14px rgba(24, 119, 242, 0.35) !important;
+    }
+    .about-badge.fb:hover {
+      box-shadow: 3px 3px 0 #0b4999, 0 6px 20px rgba(24, 119, 242, 0.55) !important;
+    }
+    .about-badge.in {
+      background: #0077b5 !important;
+      border: 1.5px solid #005e93 !important;
+      box-shadow: 2px 2px 0 #004166, 0 4px 14px rgba(0, 119, 181, 0.35) !important;
+    }
+    .about-badge.in:hover {
+      box-shadow: 3px 3px 0 #004166, 0 6px 20px rgba(0, 119, 181, 0.55) !important;
+    }
+    .about-badge.gh {
+      background: #1b1f24 !important;
+      border: 1.5px solid #000000 !important;
+      box-shadow: 2px 2px 0 #000000, 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+    }
+    .about-badge.gh:hover {
+      box-shadow: 3px 3px 0 #000000, 0 6px 20px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    /* Nav Drawer Highlighted Social Icons */
+    .nav-social-strip {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+      margin-top: auto !important;
+      padding-top: 24px !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+      width: 100% !important;
+    }
+    .nav-social-title {
+      font-family: 'DM Mono', monospace !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.12em !important;
+      color: #ffcc6a !important;
+      text-transform: uppercase !important;
+    }
+    .nav-social-icons {
+      display: flex !important;
+      gap: 10px !important;
+      align-items: center !important;
+      flex-wrap: wrap !important;
+    }
+    .nav-social-icons a {
+      display: grid !important;
+      place-items: center !important;
+      width: 40px !important;
+      height: 40px !important;
+      border-radius: 9px !important;
+      color: #ffffff !important;
+      padding: 0 !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .nav-social-icons a.nav-soc-yt {
+      background: #ff0000 !important;
+      border: 1px solid #ff4d4d !important;
+      box-shadow: 0 2px 10px rgba(255, 0, 0, 0.45) !important;
+    }
+    .nav-social-icons a.nav-soc-ig {
+      background: linear-gradient(135deg, #f09433 0%, #dc2743 50%, #bc1888 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.4) !important;
+      box-shadow: 0 2px 10px rgba(220, 39, 67, 0.45) !important;
+    }
+    .nav-social-icons a.nav-soc-fb {
+      background: #1877f2 !important;
+      border: 1px solid #4d9cf9 !important;
+      box-shadow: 0 2px 10px rgba(24, 119, 242, 0.45) !important;
+    }
+    .nav-social-icons a.nav-soc-in {
+      background: #0077b5 !important;
+      border: 1px solid #33a3dc !important;
+      box-shadow: 0 2px 10px rgba(0, 119, 181, 0.45) !important;
+    }
+    .nav-social-icons a.nav-soc-gh {
+      background: #24292e !important;
+      border: 1px solid #ffffff !important;
+      box-shadow: 0 2px 10px rgba(255, 255, 255, 0.25) !important;
+    }
+    .nav-social-icons a:hover {
+      transform: translateY(-3px) scale(1.08) !important;
+    }
+    @media (min-width: 901px) {
+      .nav-social-strip {
+        display: none !important;
+      }
+    }
+
+    /* Footer Social Highlight Links */
+    .footer a.foot-yt { color: #ff4d4d !important; font-weight: 800 !important; }
+    .footer a.foot-ig { color: #ff70a6 !important; font-weight: 800 !important; }
+    .footer a.foot-fb { color: #60a5fa !important; font-weight: 800 !important; }
+    .footer a.foot-in { color: #38bdf8 !important; font-weight: 800 !important; }
+    .footer a.foot-gh { color: #f8fafc !important; font-weight: 800 !important; }
+    .footer a.foot-yt:hover { color: #ff0000 !important; text-shadow: 0 0 10px rgba(255, 0, 0, 0.7); }
+    .footer a.foot-ig:hover { color: #e1306c !important; text-shadow: 0 0 10px rgba(225, 48, 108, 0.7); }
+    .footer a.foot-fb:hover { color: #1877f2 !important; text-shadow: 0 0 10px rgba(24, 119, 242, 0.7); }
+    .footer a.foot-in:hover { color: #0077b5 !important; text-shadow: 0 0 10px rgba(0, 119, 181, 0.7); }
+    .footer a.foot-gh:hover { color: #ffffff !important; text-shadow: 0 0 10px rgba(255, 255, 255, 0.7); }
   </style>
 </head>
 
@@ -6332,6 +6623,26 @@
       <a href="#work">Projects</a>
       <a href="#contact">Contact</a>
       <a class="nav-cta" href="#book">Book Call <span>→</span></a>
+      <div class="nav-social-strip">
+        <span class="nav-social-title">// CONNECT &amp; CHANNELS</span>
+        <div class="nav-social-icons">
+          <a href="https://www.youtube.com/@uttambhartiyaa" class="nav-soc-yt" target="_blank" rel="me noopener noreferrer" aria-label="YouTube Channel" title="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/uttambhartiyaa/" target="_blank" rel="me noopener noreferrer" class="nav-soc-ig" aria-label="Instagram Profile" title="Instagram">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61594857262996" target="_blank" rel="me noopener noreferrer" class="nav-soc-fb" aria-label="Facebook Page" title="Facebook">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/uttam-kb/" target="_blank" rel="me noopener noreferrer" class="nav-soc-in" aria-label="LinkedIn Profile" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a href="https://github.com/uttamongithb" target="_blank" rel="me noopener noreferrer" class="nav-soc-gh" aria-label="GitHub Profile" title="GitHub">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
     <button class="menu" aria-label="Open navigation"
       onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
@@ -6437,6 +6748,31 @@
             <span class="pill">UI/UX DESIGNER</span>
             <span class="pill">ANDROID SYSTEMS</span>
             <span class="pill">AI AGENTS &amp; AUTOMATION</span>
+          </div>
+          <div class="about-social-strip">
+            <span class="about-social-title">CONNECT &amp; FOLLOW:</span>
+            <div class="about-social-badges">
+              <a href="https://www.youtube.com/@uttambhartiyaa" target="_blank" rel="me noopener noreferrer" class="about-badge yt" title="YouTube Channel">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                YouTube ↗
+              </a>
+              <a href="https://www.instagram.com/uttambhartiyaa/" target="_blank" rel="me noopener noreferrer" class="about-badge ig" title="Instagram Profile">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                Instagram ↗
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=61594857262996" target="_blank" rel="me noopener noreferrer" class="about-badge fb" title="Facebook Page">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                Facebook ↗
+              </a>
+              <a href="https://www.linkedin.com/in/uttam-kb/" target="_blank" rel="me noopener noreferrer" class="about-badge in" title="LinkedIn Profile">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                LinkedIn ↗
+              </a>
+              <a href="https://github.com/uttamongithb" target="_blank" rel="me noopener noreferrer" class="about-badge gh" title="GitHub Profile">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub ↗
+              </a>
+            </div>
           </div>
 
           <div class="about-specs">
@@ -7008,6 +7344,36 @@
                 rel="noopener noreferrer">Message me on WhatsApp <span class="arrow">→</span></a><a
                 class="btn secondary" href="#work">View my work</a></div>
             <div class="contact-note"><a href="mailto:businessofficialuttam@gmail.com">businessofficialuttam@gmail.com</a> &nbsp; · &nbsp; Chitrakoot, Uttar Pradesh, India &nbsp; · &nbsp; Available for Projects</div>
+            <div class="contact-social-section">
+              <div class="contact-social-heading">// OFFICIAL CHANNELS &amp; SOCIALS</div>
+              <div class="social-chips">
+                <a href="https://www.youtube.com/@uttambhartiyaa" target="_blank" rel="me noopener noreferrer" class="social-chip chip-youtube" aria-label="Uttam Bhartiya on YouTube">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  <span>YouTube</span>
+                  <span class="chip-arrow">↗</span>
+                </a>
+                <a href="https://www.instagram.com/uttambhartiyaa/" target="_blank" rel="me noopener noreferrer" class="social-chip chip-instagram" aria-label="Uttam Bhartiya on Instagram">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                  <span>Instagram</span>
+                  <span class="chip-arrow">↗</span>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61594857262996" target="_blank" rel="me noopener noreferrer" class="social-chip chip-facebook" aria-label="Uttam Bhartiya on Facebook">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                  <span>Facebook</span>
+                  <span class="chip-arrow">↗</span>
+                </a>
+                <a href="https://www.linkedin.com/in/uttam-kb/" target="_blank" rel="me noopener noreferrer" class="social-chip chip-linkedin" aria-label="Uttam Bhartiya on LinkedIn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                  <span>LinkedIn</span>
+                  <span class="chip-arrow">↗</span>
+                </a>
+                <a href="https://github.com/uttamongithb" target="_blank" rel="me noopener noreferrer" class="social-chip chip-github" aria-label="Uttam Bhartiya on GitHub">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                  <span>GitHub</span>
+                  <span class="chip-arrow">↗</span>
+                </a>
+              </div>
+            </div>
           </div>
           <form class="form-card" id="contact-form">
             <h3>Contact me ✦</h3>
@@ -7056,9 +7422,11 @@
             <div style="margin-top:6px;opacity:0.85">Chitrakoot Dham (Karwi), Uttar Pradesh 210205, India · <a href="tel:+917992081882" style="margin-left:0;color:inherit">+91 79920 81882</a></div>
           </div>
           <div>
-            <a href="https://github.com/uttamongithb" target="_blank" rel="me noopener noreferrer" aria-label="Uttam Bhartiya GitHub">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/uttam-kb/" target="_blank" rel="me noopener noreferrer" aria-label="Uttam Bhartiya LinkedIn">LinkedIn ↗</a>
-            <a href="https://www.instagram.com/uttam_x1411" target="_blank" rel="me noopener noreferrer" aria-label="Uttam Bhartiya Instagram">Instagram ↗</a>
+            <a href="https://github.com/uttamongithb" target="_blank" rel="me noopener noreferrer" class="foot-gh" aria-label="Uttam Bhartiya GitHub">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/uttam-kb/" target="_blank" rel="me noopener noreferrer" class="foot-in" aria-label="Uttam Bhartiya LinkedIn">LinkedIn ↗</a>
+            <a href="https://www.instagram.com/uttambhartiyaa/" target="_blank" rel="me noopener noreferrer" class="foot-ig" aria-label="Uttam Bhartiya Instagram">Instagram ↗</a>
+            <a href="https://www.facebook.com/profile.php?id=61594857262996" target="_blank" rel="me noopener noreferrer" class="foot-fb" aria-label="Uttam Bhartiya Facebook">Facebook ↗</a>
+            <a href="https://www.youtube.com/@uttambhartiyaa" target="_blank" rel="me noopener noreferrer" class="foot-yt" aria-label="Uttam Bhartiya YouTube">YouTube ↗</a>
             <a href="/privacy-policy">Privacy Policy</a>
             <a href="/terms">Terms</a>
             <a href="#home">Back to top ↑</a>

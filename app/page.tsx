@@ -42,6 +42,9 @@ export default function Home() {
           <h2>Contact &amp; Location</h2>
           <p>Location: Chitrakoot Dham (Karwi), Uttar Pradesh 210205, India</p>
           <p>Phone: +91 79920 81882 | Email: businessofficialuttam@gmail.com</p>
+          <p>
+            Profiles: <a href="https://github.com/uttamongithb">GitHub</a> · <a href="https://www.linkedin.com/in/uttam-kb/">LinkedIn</a> · <a href="https://www.instagram.com/uttambhartiyaa/">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61594857262996">Facebook</a> · <a href="https://www.youtube.com/@uttambhartiyaa">YouTube</a>
+          </p>
         </section>
       </main>
       <iframe
