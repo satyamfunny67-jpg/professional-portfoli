@@ -1548,8 +1548,8 @@
       display: flex;
       justify-content: space-between;
       gap: 20px;
-      color: #aab6d4;
-      font-size: 11px
+      color: #cbd5e1;
+      font-size: 12px
     }
 
     .footer strong {
@@ -1557,7 +1557,13 @@
     }
 
     .footer a {
-      margin-left: 15px; display: inline-block; line-height: 1.8;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 14px;
+      margin: 4px;
+      border-radius: 6px;
+      line-height: 1.5;
     }
 
     .footer a:hover {
@@ -1565,10 +1571,8 @@
     }
 
     @keyframes blob {
-      50% {
-        border-radius: 61% 39% 40% 60% / 62% 52% 48% 38%;
-        transform: rotate(-5deg) scale(1.04)
-      }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05) rotate(4deg); }
     }
 
     @keyframes float {
@@ -1725,9 +1729,8 @@
     }
 
     @keyframes ribbonFlow {
-      to {
-        background-position: 120vw 0
-      }
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 0.95; }
     }
 
     @keyframes orbitalDrift {
@@ -1737,9 +1740,8 @@
     }
 
     @keyframes gridSlide {
-      to {
-        background-position: 42px 42px
-      }
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.45; }
     }
 
     @keyframes slowSpin {
@@ -1749,9 +1751,8 @@
     }
 
     @keyframes dotDrift {
-      to {
-        background-position: 62px 62px, 0 0, 0 0
-      }
+      0%, 100% { opacity: 0.28; }
+      50% { opacity: 0.48; }
     }
 
     @keyframes lightSweep {
@@ -1787,10 +1788,8 @@
     }
 
     @keyframes starPulse {
-      50% {
-        opacity: .48;
-        background-size: 40px 40px
-      }
+      0%, 100% { opacity: .25; transform: scale(1); }
+      50% { opacity: .55; transform: scale(1.04); }
     }
 
     .sidebar-header {
@@ -2618,22 +2617,14 @@
     }
 
     @keyframes cinOrbit {
-      50% {
-        transform: translate(-70px, 70px) scale(1.18);
-        border-radius: 40% 60% 52% 48%
-      }
-    }
-
-    @keyframes cinStars {
-      to {
-        background-position: 80px 140px
-      }
+      0% { transform: translate3d(-60px, -40px, 0) scale(.9); }
+      50% { transform: translate3d(80px, 70px, 0) scale(1.15); }
+      100% { transform: translate3d(-30px, 90px, 0) scale(1); }
     }
 
     @keyframes cinGrid {
-      to {
-        background-position: 48px 48px
-      }
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.35; }
     }
 
     @keyframes cinStreak {
@@ -3827,7 +3818,7 @@
       height: 7px;
       border-radius: 50%;
       background: #22c55e;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+      will-change: transform;
       animation: livePulse 2s ease-in-out infinite;
     }
 
@@ -4380,7 +4371,7 @@
     }
 
     .time-header span {
-      color: #ff6d61;
+      color: #dc2626;
       font-family: 'DM Mono', monospace;
       font-size: 11px;
     }
@@ -5838,12 +5829,11 @@
     }
 
     @keyframes bookShimmer {
-      0% {
-        background-position: 200% 0;
+      0%, 100% {
+        opacity: 0.5;
       }
-
-      100% {
-        background-position: -200% 0;
+      50% {
+        opacity: 0.85;
       }
     }
 
@@ -6392,7 +6382,9 @@
       display: inline-flex !important;
       align-items: center !important;
       gap: 10px !important;
-      padding: 11px 18px !important;
+      padding: 12px 20px !important;
+      min-height: 44px !important;
+      box-sizing: border-box !important;
       border-radius: 9999px !important;
       color: #ffffff !important;
       font-family: 'DM Mono', monospace !important;
@@ -6488,7 +6480,9 @@
       display: inline-flex !important;
       align-items: center !important;
       gap: 8px !important;
-      padding: 9px 16px !important;
+      padding: 11px 18px !important;
+      min-height: 44px !important;
+      box-sizing: border-box !important;
       border-radius: 9999px !important;
       font: 800 12px 'DM Mono', monospace !important;
       color: #ffffff !important;
@@ -6598,16 +6592,23 @@
       }
     }
 
-    /* Footer Social Highlight Links */
-    .footer a.foot-yt { color: #ff4d4d !important; font-weight: 800 !important; }
-    .footer a.foot-ig { color: #ff70a6 !important; font-weight: 800 !important; }
-    .footer a.foot-fb { color: #60a5fa !important; font-weight: 800 !important; }
-    .footer a.foot-in { color: #38bdf8 !important; font-weight: 800 !important; }
-    .footer a.foot-yt:hover { color: #ff0000 !important; text-shadow: 0 0 10px rgba(255, 0, 0, 0.7); }
-    .footer a.foot-ig:hover { color: #e1306c !important; text-shadow: 0 0 10px rgba(225, 48, 108, 0.7); }
-    .footer a.foot-fb:hover { color: #1877f2 !important; text-shadow: 0 0 10px rgba(24, 119, 242, 0.7); }
-    .footer a.foot-in:hover { color: #0077b5 !important; text-shadow: 0 0 10px rgba(0, 119, 181, 0.7); }
-  </style>
+    /* Clean Footer Utility Links */
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-links a {
+      color: #cbd5e1 !important;
+      font-weight: 700 !important;
+      transition: color 0.15s ease, transform 0.15s ease !important;
+    }
+    .footer-links a:hover {
+      color: #ffffff !important;
+      transform: translateY(-1px) !important;
+    }
+</style>
 </head>
 
 <body>
@@ -6799,7 +6800,7 @@
         <div class="projects">
           <article class="project">
             <div class="project-visual"><span class="number-bubble">01</span>
-              <div class="browser real-shot"><img src="/assets/red-brigade-lucknow-website.webp"
+              <div class="browser real-shot"><img srcset="/assets/red-brigade-lucknow-website-mobile.webp 720w, /assets/red-brigade-lucknow-website.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/red-brigade-lucknow-website.webp"
                   alt="Red Brigade Lucknow NGO Platform by Uttam Bhartiya" width="1000" height="750" decoding="async"
                   loading="lazy" /></div>
             </div>
@@ -6807,13 +6808,13 @@
               <h3>Red Brigade Lucknow</h3>
               <p><b>High-Impact NGO Website:</b> Impact storytelling and structured digital action paths for a renowned
                 women-led movement. <a href="#contact" class="text-link">Start a project →</a></p><a
-                class="project-link" href="https://redbrigade-lucknow.org/" target="_blank" rel="noopener">View live
+                class="project-link" href="https://redbrigade-lucknow.org/" target="_blank" rel="noopener" aria-label="View live website for Red Brigade Lucknow NGO and social impact platform">View live
                 website <span>↗</span></a>
             </div>
           </article>
           <article class="project">
             <div class="project-visual"><span class="number-bubble">02</span>
-              <div class="browser real-shot"><img src="/assets/shishu-vidya-niketan-website.webp"
+              <div class="browser real-shot"><img srcset="/assets/shishu-vidya-niketan-website-mobile.webp 720w, /assets/shishu-vidya-niketan-website.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/shishu-vidya-niketan-website.webp"
                   alt="Shishu Vidya Niketan School Website by Uttam Bhartiya" width="1000" height="750" decoding="async"
                   loading="lazy" /></div>
             </div>
@@ -6821,13 +6822,13 @@
               <h3>Shishu Vidya Niketan</h3>
               <p><b>High-Quality School Website:</b> A warm, structured, and parent-friendly digital home for academic
                 programs and admissions. <a href="#contact" class="text-link">Start a project →</a></p><a
-                class="project-link" href="https://www.shishuvidyaniketan.in/" target="_blank" rel="noopener">View live
+                class="project-link" href="https://www.shishuvidyaniketan.in/" target="_blank" rel="noopener" aria-label="View live website for Shishu Vidya Niketan school and education portal">View live
                 website <span>↗</span></a>
             </div>
           </article>
           <article class="project">
             <div class="project-visual"><span class="number-bubble">03</span>
-              <div class="browser real-shot"><img src="/assets/paramount-coaching-website.webp"
+              <div class="browser real-shot"><img srcset="/assets/paramount-coaching-website-mobile.webp 720w, /assets/paramount-coaching-website.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/paramount-coaching-website.webp"
                   alt="Paramount Coaching EdTech Platform by Uttam Bhartiya" width="1440" height="900" decoding="async"
                   loading="lazy" /></div>
             </div>
@@ -6835,13 +6836,13 @@
               <h3>Paramount Coaching</h3>
               <p><b>High-Conversion Coaching Website:</b> Course discovery, faculty credibility, and student-first
                 conversion paths for aspirants. <a href="#contact" class="text-link">Start a project →</a></p><a
-                class="project-link" href="https://www.paramountcoaching.co.in/" target="_blank" rel="noopener">View
+                class="project-link" href="https://www.paramountcoaching.co.in/" target="_blank" rel="noopener" aria-label="View live website for Paramount Coaching edtech and exam preparation portal">View
                 live website <span>↗</span></a>
             </div>
           </article>
           <article class="project">
             <div class="project-visual"><span class="number-bubble">04</span>
-              <div class="browser real-shot"><img src="/assets/luma-market-ecommerce.webp"
+              <div class="browser real-shot"><img srcset="/assets/luma-market-ecommerce-mobile.webp 720w, /assets/luma-market-ecommerce.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/luma-market-ecommerce.webp"
                   alt="Luma Market Modern Wholesale E-Commerce Platform by Uttam Bhartiya" width="1440" height="900"
                   decoding="async" loading="lazy" /></div>
             </div>
@@ -6855,7 +6856,7 @@
           </article>
           <article class="project">
             <div class="project-visual"><span class="number-bubble">05</span>
-              <div class="browser real-shot"><img src="/assets/bean-brew-light.webp"
+              <div class="browser real-shot"><img srcset="/assets/bean-brew-light-mobile.webp 720w, /assets/bean-brew-light.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/bean-brew-light.webp"
                   alt="Bean & Brew Artisan Cafe & Bakery landing page by Uttam Bhartiya" width="1440" height="900"
                   decoding="async" loading="lazy" /></div>
             </div>
@@ -6869,7 +6870,7 @@
           </article>
           <article class="project">
             <div class="project-visual"><span class="number-bubble">06</span>
-              <div class="browser real-shot"><img src="/assets/bean-brew-dark.webp"
+              <div class="browser real-shot"><img srcset="/assets/bean-brew-dark-mobile.webp 720w, /assets/bean-brew-dark.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/bean-brew-dark.webp"
                   alt="Bean & Brew Specialty Coffee Roastery Dark Theme by Uttam Bhartiya" width="1440" height="900"
                   decoding="async" loading="lazy" /></div>
             </div>
@@ -6883,7 +6884,7 @@
           </article>
           <article class="project">
             <div class="project-visual"><span class="number-bubble">07</span>
-              <div class="browser real-shot"><img src="/assets/aurum-dining.webp"
+              <div class="browser real-shot"><img srcset="/assets/aurum-dining-mobile.webp 720w, /assets/aurum-dining.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/aurum-dining.webp"
                   alt="AURUM Cinematic Dining & Fine Restaurant landing page by Uttam Bhartiya" width="1440"
                   height="900" decoding="async" loading="lazy" /></div>
             </div>
@@ -6897,7 +6898,7 @@
           </article>
           <article class="project">
             <div class="project-visual"><span class="number-bubble">08</span>
-              <div class="browser real-shot"><img src="/assets/kuncha-studio.webp"
+              <div class="browser real-shot"><img srcset="/assets/kuncha-studio-mobile.webp 720w, /assets/kuncha-studio.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/kuncha-studio.webp"
                   alt="Kuncha Studio Indian Ethnic Fashion E-Commerce by Uttam Bhartiya" width="1440" height="900"
                   decoding="async" loading="lazy" /></div>
             </div>
@@ -6905,13 +6906,13 @@
               <h3>Kuncha Studio</h3>
               <p><b>High-Quality Fashion E-Commerce Landing Page:</b> Vibrant Indian ethnic store featuring collection
                 showcases, purchase toasts, and cart UI. <a href="#contact" class="text-link">Start a project →</a></p>
-              <a class="project-link" href="https://kuncha-studio.vercel.app/" target="_blank" rel="noopener">View live
+              <a class="project-link" href="https://kuncha-studio.vercel.app/" target="_blank" rel="noopener" aria-label="View live website for Kuncha Studio ethnic fashion e-commerce storefront">View live
                 website <span>↗</span></a>
             </div>
           </article>
           <article class="project">
             <div class="project-visual"><span class="number-bubble">09</span>
-              <div class="browser real-shot"><img src="/assets/sammegh-technologies.webp"
+              <div class="browser real-shot"><img srcset="/assets/sammegh-technologies-mobile.webp 720w, /assets/sammegh-technologies.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/sammegh-technologies.webp"
                   alt="SamMegh Technologies Agency & IT Solutions by Uttam Bhartiya" width="1440" height="900"
                   decoding="async" loading="lazy" /></div>
             </div>
@@ -6925,7 +6926,7 @@
           </article>
           <article class="project">
             <div class="project-visual"><span class="number-bubble">10</span>
-              <div class="browser real-shot"><img src="/assets/aster-grove-school.webp"
+              <div class="browser real-shot"><img srcset="/assets/aster-grove-school-mobile.webp 720w, /assets/aster-grove-school.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/aster-grove-school.webp"
                   alt="Aster Grove School Modern Education Landing Page by Uttam Bhartiya" width="1440" height="900"
                   decoding="async" loading="lazy" /></div>
             </div>
@@ -6939,7 +6940,7 @@
           </article>
           <article class="project">
             <div class="project-visual"><span class="number-bubble">11</span>
-              <div class="browser real-shot"><img src="/assets/brightwood-public-school.webp"
+              <div class="browser real-shot"><img srcset="/assets/brightwood-public-school-mobile.webp 720w, /assets/brightwood-public-school.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/brightwood-public-school.webp"
                   alt="Brightwood Public School CBSE Nursery to Grade 12 Landing Page by Uttam Bhartiya" width="1440"
                   height="900" decoding="async" loading="lazy" /></div>
             </div>
@@ -6953,7 +6954,7 @@
           </article>
           <article class="project">
             <div class="project-visual"><span class="number-bubble">12</span>
-              <div class="browser real-shot"><img src="/assets/harit-organics.webp"
+              <div class="browser real-shot"><img srcset="/assets/harit-organics-mobile.webp 720w, /assets/harit-organics.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/harit-organics.webp"
                   alt="Harit Organics Ayurvedic Farm &amp; Herbal Wellness Landing Page by Uttam Bhartiya" width="1440" height="900"
                   decoding="async" loading="lazy" /></div>
             </div>
@@ -6966,7 +6967,7 @@
           </article>
           <article class="project">
             <div class="project-visual"><span class="number-bubble">13</span>
-              <div class="browser real-shot"><img src="/assets/vriksha-plywood.webp"
+              <div class="browser real-shot"><img srcset="/assets/vriksha-plywood-mobile.webp 720w, /assets/vriksha-plywood.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/vriksha-plywood.webp"
                   alt="Vriksha Plywood Industries Precision Manufacturing B2B Landing Page by Uttam Bhartiya" width="1440" height="900"
                   decoding="async" loading="lazy" /></div>
             </div>
@@ -6979,7 +6980,7 @@
           </article>
           <article class="project">
             <div class="project-visual"><span class="number-bubble">14</span>
-              <div class="browser real-shot"><img src="/assets/aangan-real-estate.webp"
+              <div class="browser real-shot"><img srcset="/assets/aangan-real-estate-mobile.webp 720w, /assets/aangan-real-estate.webp 1440w" sizes="(max-width: 768px) 100vw, 700px" src="/assets/aangan-real-estate.webp"
                   alt="Aangan Luxury Private Real Estate Landing Page by Uttam Bhartiya" width="1440" height="900"
                   decoding="async" loading="lazy" /></div>
             </div>
@@ -7413,13 +7414,9 @@
             <strong>Uttam Bhartiya Portfolio</strong> · Full-Stack Web Developer &amp; Software Engineer
             <div style="margin-top:6px;opacity:0.85">Chitrakoot Dham (Karwi), Uttar Pradesh 210205, India · <a href="tel:+917992081882" style="margin-left:0;color:inherit">+91 79920 81882</a></div>
           </div>
-          <div>
-            <a href="https://www.linkedin.com/in/uttam-kb/" target="_blank" rel="me noopener noreferrer" class="foot-in" aria-label="Uttam Bhartiya LinkedIn">LinkedIn ↗</a>
-            <a href="https://www.instagram.com/uttambhartiyaa/" target="_blank" rel="me noopener noreferrer" class="foot-ig" aria-label="Uttam Bhartiya Instagram">Instagram ↗</a>
-            <a href="https://www.facebook.com/profile.php?id=61594857262996" target="_blank" rel="me noopener noreferrer" class="foot-fb" aria-label="Uttam Bhartiya Facebook">Facebook ↗</a>
-            <a href="https://www.youtube.com/@uttambhartiyaa" target="_blank" rel="me noopener noreferrer" class="foot-yt" aria-label="Uttam Bhartiya YouTube">YouTube ↗</a>
+          <div class="footer-links">
             <a href="/privacy-policy">Privacy Policy</a>
-            <a href="/terms">Terms</a>
+            <a href="/terms">Terms of Service</a>
             <a href="#home">Back to top ↑</a>
           </div>
         </footer>
