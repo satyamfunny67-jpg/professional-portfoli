@@ -1,40 +1,39 @@
-# Uttam Bhartiya — Senior Web Developer, Software Engineer & UI/UX Designer
+# Uttam Bhartiya — Senior Web Developer & Software Engineer
 
-Uttam Bhartiya is an experienced Senior Web Developer, Software Engineer, and UI/UX Designer collaborating with founders, startups, and businesses worldwide.
+> Senior Web Developer, Software Engineer, and UI/UX Designer collaborating with founders, startups, and businesses worldwide to build fast, accessible, high-converting digital platforms and AI solutions.
 
-Primary roles:
-- Senior Web Developer & Website Developer
-- UI/UX Designer (Wireframing, Design Systems, Conversion-focused UX)
-- Full Stack Software Engineer (Next.js, React, Node.js, TypeScript)
-- Mobile Systems & Android App Engineer
-- Solutions Architect & AI Automation Specialist
+Uttam Bhartiya is a full-stack engineer and solutions architect based in Chitrakoot, Uttar Pradesh, India. Specializing in custom website development, UI/UX design systems, Next.js web applications, Android systems, and autonomous AI automation.
 
-Core Capabilities:
-1. Custom Website Development & Responsive Web Design
-2. UI/UX Design & High-Fidelity Interactive Prototyping
-3. Full-Stack Web Applications (Next.js 14, React, Node.js, TypeScript, MERN)
-4. Mobile Systems & Cross-Platform Android Applications
-5. E-Commerce & Wholesale Digital Storefronts
-6. Scalable Backend Architecture, Databases & REST APIs
-7. Autonomous AI Agents, LLM Integrations & Workflow Automation
-8. Speed & Core Web Vitals Optimization (Sub-second LCP, Clean Code)
+## Core Services & Capabilities
+- [Custom Website Development](https://www.uttambhartiya.in/#work): High-performance responsive websites, design systems, and SEO-optimized web experiences.
+- [UI/UX & Interactive Design](https://www.uttambhartiya.in/#work): Wireframing, interaction design, and conversion-focused design systems.
+- [Full-Stack Web Applications](https://www.uttambhartiya.in/#work): Production Next.js 14, React 18, Node.js, and TypeScript engineering.
+- [Scalable Backend & Cloud Systems](https://www.uttambhartiya.in/#work): REST APIs, database architecture, authentication, and Google Workspace integrations.
+- [Autonomous AI Agents & Automation](https://www.uttambhartiya.in/#work): LLM workflow automation, agentic integrations, and business process accelerators.
+- [Core Web Vitals Engineering](https://www.uttambhartiya.in/#work): Sub-second LCP optimization, clean semantic code, and WCAG AA accessibility.
 
-Representative Client Platforms:
-- Red Brigade Lucknow NGO Platform: https://redbrigade-lucknow.org/
-- Shishu Vidya Niketan Education Portal: https://www.shishuvidyaniketan.in/
-- Paramount Coaching EdTech Platform: https://www.paramountcoaching.co.in/
-- Luma Market Wholesale & Retail E-Commerce: https://demo-wholesale-ecommerce-nine.vercel.app/
-- Bean & Brew Specialty Roastery: https://uttamongithb.github.io/coffee-dark-theme-landing-page-/
-- AURUM Fine Dining Restaurant: https://restaurant-demo-kappa-ten.vercel.app/
-- Kuncha Studio Fashion E-Commerce: https://kuncha-studio.vercel.app/
-- SamMegh Technologies IT Agency: https://sammegh-redesign.vercel.app/
+## Representative Client Platforms
+- [Red Brigade Lucknow NGO Platform](https://redbrigade-lucknow.org/): Women empowerment & safety advocacy portal.
+- [Shishu Vidya Niketan Education Portal](https://www.shishuvidyaniketan.in/): Modern school web portal and digital admissions gateway.
+- [Paramount Coaching EdTech Platform](https://www.paramountcoaching.co.in/): Competitive examination preparation and online test series platform.
+- [Luma Market Wholesale E-Commerce](https://demo-wholesale-ecommerce-nine.vercel.app/): High-scale wholesale and retail storefront with dynamic collection filtering.
+- [Bean & Brew Specialty Roastery (Light)](https://uttamongithb.github.io/coffee-light-theme-landing-page/): Specialty roastery showcase with roast selection quizzes.
+- [Bean & Brew Specialty Roastery (Dark)](https://uttamongithb.github.io/coffee-dark-theme-landing-page-/): Dark-theme artisanal roastery and cafe experience.
+- [AURUM Fine Dining Restaurant](https://restaurant-demo-kappa-ten.vercel.app/): Michelin-inspired culinary presentation and online reservation platform.
+- [Kuncha Studio Fashion E-Commerce](https://kuncha-studio.vercel.app/): Designer fashion showcase and boutique storefront.
+- [SamMegh Technologies Agency](https://sammegh-redesign.vercel.app/): Enterprise digital transformation and IT solutions agency.
+- [Aster Grove School Admissions](https://uttamongithb.github.io/school-website-landing-page/): Heritage K-12 education portal with admissions booking.
+- [Brightwood Public School](https://uttamongithb.github.io/school-website-landing-page-1/): Academic showcase and student registration portal.
+- [Harit Organics Wellness](https://uttamongithb.github.io/harit-organic-landing-page/): Certified organic wellness and farm-to-jar supplements showcase.
+- [Vriksha Plywood Industrial Portal](https://uttamongithb.github.io/VRIKSHA-plywood-landingpage/): Precision manufacturing B2B platform with 5-layer exploded views.
+- [Aangan Luxury Real Estate](https://uttamongithb.github.io/aangan-real-estate-landingpage/): High-end architectural property showcase and private viewing scheduler.
 
-Consultation & Hiring:
-Founders and teams can schedule a dedicated 1-on-1 strategy consultation directly at:
-https://www.uttambhartiya.in/#book
+## Consultation & Booking
+- [Schedule a 1-on-1 Strategy Session](https://www.uttambhartiya.in/#book): Reserve a private 60-minute technical architecture, website redesign, or product engineering strategy consultation.
 
-Canonical Website: https://www.uttambhartiya.in/
-LinkedIn: https://www.linkedin.com/in/uttam-kb/
-Instagram: https://www.instagram.com/uttambhartiyaa/
-Facebook: https://www.facebook.com/profile.php?id=61594857262996
-YouTube: https://www.youtube.com/@uttambhartiyaa
+## Canonical & Verification Profiles
+- [Official Website](https://www.uttambhartiya.in/): Canonical portfolio and live availability.
+- [LinkedIn Profile](https://www.linkedin.com/in/uttam-kb/): Professional background, endorsements, and employment history.
+- [Instagram Profile](https://www.instagram.com/uttambhartiyaa/): Design prototypes, micro-interactions, and behind-the-scenes engineering.
+- [Facebook Page](https://www.facebook.com/profile.php?id=61594857262996): Community updates and project announcements.
+- [YouTube Channel](https://www.youtube.com/@uttambhartiyaa): Web engineering walkthroughs, UI animation teardowns, and architecture breakdowns.

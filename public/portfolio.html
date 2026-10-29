@@ -35,11 +35,19 @@
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="dns-prefetch" href="https://wa.me" />
   <link rel="dns-prefetch" href="https://www.google.com" />
-  <!-- Preload only critical above-the-fold hero graphic in high-performance WebP -->
-  <link rel="preload" as="image" href="/assets/hero-character.webp" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet"
+  <!-- Responsive preload for critical above-the-fold hero graphic -->
+  <link rel="preload" as="image" href="/assets/hero-character-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/hero-character.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high" />
+  <!-- Asynchronous non-blocking Google Fonts with print media swap -->
+  <link rel="preload" as="style"
     href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
-  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  </noscript>
   <style>
     :root {
       --ink: #18213b;
@@ -383,7 +391,7 @@
       max-width: 560px;
       font-size: clamp(15px, 1.5vw, 18px);
       margin: 25px 0 29px;
-      color: #8b95b0;
+      color: #cbd5e1;
       line-height: 1.7;
     }
 
@@ -2680,17 +2688,13 @@
       0% {
         opacity: 0;
         transform: scale(.3) rotate(-50deg);
-        box-shadow: 0 0 0 transparent
       }
-
       65% {
         transform: scale(1.13) rotate(7deg);
-        box-shadow: 0 0 0 13px rgba(255, 255, 255, .35)
       }
-
       100% {
         opacity: 1;
-        transform: none
+        transform: none;
       }
     }
 
@@ -4243,8 +4247,11 @@
     }
 
     .cal-nav-btn {
-      width: 26px;
-      height: 26px;
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      min-height: 36px;
+      position: relative;
       border-radius: 7px;
       border: 1.5px solid var(--ink);
       background: #fffdfb;
@@ -4300,6 +4307,18 @@
       transition: all .15s ease;
       padding: 0;
       position: relative;
+    }
+    .cal-day::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      min-width: 44px;
+      min-height: 44px;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
     .cal-day:hover:not(:disabled) {
@@ -4582,8 +4601,10 @@
       position: absolute;
       top: 14px;
       right: 14px;
-      width: 36px;
-      height: 36px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: 10px;
       border: 1.5px solid var(--ink);
       background: #fffdfb;
@@ -5431,19 +5452,31 @@
       height: 7px;
       border-radius: 50%;
       background: #34d399;
-      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
-      animation: pulseGreen 2s infinite;
+      position: relative;
     }
 
-    @keyframes pulseGreen {
+    .step3-pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: inherit;
+      animation: pulseGreenComposited 2s infinite ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGreenComposited {
       0% {
-        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+        transform: scale(1);
+        opacity: 0.8;
       }
       70% {
-        box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+        transform: scale(2.6);
+        opacity: 0;
       }
       100% {
-        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+        transform: scale(2.6);
+        opacity: 0;
       }
     }
 
@@ -6530,8 +6563,7 @@
     .nav-social-icons a {
       display: grid !important;
       place-items: center !important;
-      width: 40px !important;
-      height: 40px !important;
+      width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important;
       border-radius: 9px !important;
       color: #ffffff !important;
       padding: 0 !important;
@@ -6617,7 +6649,11 @@
     <section class="section hero-section" id="home" aria-label="Hero">
       <!-- Hero Image Backdrop (Cyberpunk Command Center) in High-Performance WebP -->
       <div class="cyber-image-backdrop" aria-hidden="true">
-        <img src="/assets/hero-character.webp" alt="Uttam Bhartiya - Full-Stack Software Engineer &amp; Solutions Architect Workspace" class="hero-bg-img" width="1672" height="941" fetchpriority="high" decoding="async" />
+        <picture>
+          <source media="(max-width: 768px)" srcset="/assets/hero-character-mobile.webp" type="image/webp" />
+          <source media="(min-width: 769px)" srcset="/assets/hero-character.webp" type="image/webp" />
+          <img src="/assets/hero-character.webp" alt="Uttam Bhartiya - Full-Stack Software Engineer &amp; Solutions Architect Workspace" class="hero-bg-img" width="1672" height="941" fetchpriority="high" decoding="async" />
+        </picture>
       </div>
 
       <!-- Main Professional UI Layer -->
@@ -6814,7 +6850,7 @@
               <p><b>Design-Led E-Commerce Platform:</b> Modern multi-category storefront with dynamic product catalog,
                 quick-view modals, collection filtering, and smooth cart UI. <a href="#contact" class="text-link">Start a project →</a>
               </p><a class="project-link" href="https://demo-wholesale-ecommerce-nine.vercel.app/" target="_blank"
-                rel="noopener">View live website <span>↗</span></a>
+                rel="noopener" aria-label="View live website for Luma Market wholesale and retail e-commerce platform">View live website <span>↗</span></a>
             </div>
           </article>
           <article class="project">
@@ -6828,7 +6864,7 @@
               <p><b>High-Quality Coffee &amp; Bakery Landing Page:</b> Artisanal coffee showcase with interactive brew
                 quiz, live ordering, and bakery menu. <a href="#contact" class="text-link">Start a project →</a></p><a
                 class="project-link" href="https://uttamongithb.github.io/coffee-light-theme-landing-page/"
-                target="_blank" rel="noopener">View live website <span>↗</span></a>
+                target="_blank" rel="noopener" aria-label="View live website for Bean & Brew specialty coffee light theme showcase">View live website <span>↗</span></a>
             </div>
           </article>
           <article class="project">
@@ -6842,7 +6878,7 @@
               <p><b>High-Quality Dark-Themed Roastery Landing Page:</b> Atmospheric single-origin tasting profiles,
                 table booking, and craft coffee story. <a href="#contact" class="text-link">Start a project →</a></p><a
                 class="project-link" href="https://uttamongithb.github.io/coffee-dark-theme-landing-page-/"
-                target="_blank" rel="noopener">View live website <span>↗</span></a>
+                target="_blank" rel="noopener" aria-label="View live website for Bean & Brew artisanal cafe dark theme">View live website <span>↗</span></a>
             </div>
           </article>
           <article class="project">
@@ -6856,7 +6892,7 @@
               <p><b>High-Quality Restaurant Landing Page:</b> Cinematic modern gastronomic dining experience with
                 curated seasonal menus and reservations. <a href="#contact" class="text-link">Start a project →</a></p>
               <a class="project-link" href="https://restaurant-demo-kappa-ten.vercel.app/" target="_blank"
-                rel="noopener">View live website <span>↗</span></a>
+                rel="noopener" aria-label="View live website for AURUM fine dining restaurant">View live website <span>↗</span></a>
             </div>
           </article>
           <article class="project">
@@ -6884,7 +6920,7 @@
               <p><b>High-Quality IT Agency Landing Page:</b> Comprehensive corporate overhaul featuring tech stack
                 badges, client marquee, and service suites. <a href="#contact" class="text-link">Start a project →</a>
               </p><a class="project-link" href="https://sammegh-redesign.vercel.app/" target="_blank"
-                rel="noopener">View live website <span>↗</span></a>
+                rel="noopener" aria-label="View live website for SamMegh Technologies IT agency">View live website <span>↗</span></a>
             </div>
           </article>
           <article class="project">
@@ -6898,7 +6934,7 @@
               <p><b>High-Quality School Landing Page:</b> Thoughtful inquiry-based learning showcase, student wonder
                 narrative, campus tour booking, and admissions gateway. <a href="#contact" class="text-link">Start a project →</a></p><a
                 class="project-link" href="https://uttamongithb.github.io/school-website-landing-page/" target="_blank"
-                rel="noopener">View live website <span>↗</span></a>
+                rel="noopener" aria-label="View live website for Aster Grove School admissions portal">View live website <span>↗</span></a>
             </div>
           </article>
           <article class="project">
@@ -6912,7 +6948,7 @@
               <p><b>CBSE School &amp; Admissions Landing Page:</b> Modern K-12 education portal featuring small-class
                 mentor narratives, academic programmes, campus visit scheduling, and 2027–28 admissions. <a href="#contact" class="text-link">Start a project →</a>
               </p><a class="project-link" href="https://uttamongithb.github.io/school-website-landing-page-1/"
-                target="_blank" rel="noopener">View live website <span>↗</span></a>
+                target="_blank" rel="noopener" aria-label="View live website for Brightwood Public School portal">View live website <span>↗</span></a>
             </div>
           </article>
           <article class="project">
@@ -6925,7 +6961,7 @@
               <h3>Harit Organics</h3>
               <p><b>Farm-to-Jar Herbal Wellness Landing Page:</b> Small-batch moringa, ashwagandha, and turmeric showcase featuring shade-drying narrative, batch certification, and wholesale inquiry gateway. <a href="#contact" class="text-link">Start a project →</a>
               </p><a class="project-link" href="https://uttamongithb.github.io/harit-organic-landing-page/" target="_blank"
-                rel="noopener">View live website <span>↗</span></a>
+                rel="noopener" aria-label="View live website for Harit Organics certified herbal wellness">View live website <span>↗</span></a>
             </div>
           </article>
           <article class="project">
@@ -6938,7 +6974,7 @@
               <h3>Vriksha Plywood Industries</h3>
               <p><b>Precision Manufacturing B2B Landing Page:</b> Calibrated plywood and shuttering panel engineering showcase with interactive 5-layer exploded views, IS certification metrics, and price list procurement. <a href="#contact" class="text-link">Start a project →</a>
               </p><a class="project-link" href="https://uttamongithb.github.io/VRIKSHA-plywood-landingpage/" target="_blank"
-                rel="noopener">View live website <span>↗</span></a>
+                rel="noopener" aria-label="View live website for Vriksha Plywood precision manufacturing B2B platform">View live website <span>↗</span></a>
             </div>
           </article>
           <article class="project">
@@ -6952,7 +6988,7 @@
               <p><b>Private Real Estate Practice Landing Page:</b> Deliberate portfolio of luxury houses across Bengaluru,
                 Mumbai, and Delhi with architectural photo showcases, property evidence pricing, and private viewing booking. <a href="#contact" class="text-link">Start a project →</a>
               </p><a class="project-link" href="https://uttamongithb.github.io/aangan-real-estate-landingpage/" target="_blank"
-                rel="noopener">View live website <span>↗</span></a>
+                rel="noopener" aria-label="View live website for Aangan Real Estate luxury residences">View live website <span>↗</span></a>
             </div>
           </article>
         </div>
@@ -8220,6 +8256,16 @@
 
       // Modal & Launcher elements
       const modalOverlay = document.getElementById('book-modal-overlay');
+      
+      // On-demand Razorpay SDK prefetch (zero overhead on initial page load)
+      function prefetchRazorpay() {
+        if (window.Razorpay || document.getElementById('razorpay-sdk-script')) return;
+        const sc = document.createElement('script');
+        sc.id = 'razorpay-sdk-script';
+        sc.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        sc.async = true;
+        document.head.appendChild(sc);
+      }
       const modalClose = document.getElementById('book-modal-close');
       const modalFlow = document.getElementById('book-modal-flow');
       const modalChangeSlotBtn = document.getElementById('modal-change-slot-btn');
@@ -8263,7 +8309,7 @@
         return `${year}-${mm}-${dd}`;
       };
 
-      function openModal() {
+      function openModal() { prefetchRazorpay();
         if (modalOverlay) {
           modalOverlay.classList.add('active');
           modalOverlay.setAttribute('aria-hidden', 'false');
