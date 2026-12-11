@@ -91,16 +91,23 @@ export default function ProductsPricingPage() {
         href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       />
 
-      <header className={styles.topbar}>
-        <div className={`${styles.wrap} ${styles.topbarInner}`}>
+      <nav className={styles.nav} aria-label="Main">
+        <div className={`${styles.wrap} ${styles.navInner}`}>
           <Link href="/" className={styles.brand} aria-label="Uttam Bhartiya home">
-            Uttam Bhartiya
+            <span className={styles.brandMark} aria-hidden="true">U</span>Uttam
           </Link>
-          <Link href="/" className={styles.backLink}>
-            ← Back to home
-          </Link>
+          <div className={styles.navLinks}>
+            <Link href="/#work" className={styles.navLink}>Projects</Link>
+            <Link href="/#contact" className={`${styles.navLink} ${styles.navLinkHide}`}>Contact</Link>
+            <Link href="/products-pricing" className={`${styles.navLink} ${styles.navLinkActive}`} aria-current="page">
+              Products &amp; Pricing
+            </Link>
+            <Link href="/#book" className={`${styles.navCta}`}>
+              Book Call <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
-      </header>
+      </nav>
 
       <main>
         <section className={styles.hero}>
@@ -170,7 +177,7 @@ export default function ProductsPricingPage() {
                     ))}
                   </ul>
 
-                  <a href={plan.cta.href} className={styles.cta}>
+                  <a href={plan.cta.href} className={styles.btn}>
                     {plan.cta.label}
                     <ArrowRight size={16} aria-hidden="true" />
                   </a>
@@ -203,9 +210,18 @@ export default function ProductsPricingPage() {
       </main>
 
       <footer className={styles.footer}>
-        <div className={styles.wrap}>
-          © {new Date().getFullYear()} Uttam Bhartiya · <Link href="/">Home</Link> ·{' '}
-          <Link href="/terms">Terms</Link> · <Link href="/privacy-policy">Privacy</Link>
+        <div className={`${styles.wrap} ${styles.footerInner}`}>
+          <div>
+            <strong>Uttam Bhartiya Portfolio</strong> · Full-Stack Web Developer &amp; Software Engineer
+            <div style={{ marginTop: 6, opacity: 0.85 }}>
+              Chitrakoot Dham (Karwi), Uttar Pradesh 210205, India · <a href="tel:+917992081882">+91 79920 81882</a>
+            </div>
+          </div>
+          <div className={styles.footerLinks}>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms">Terms of Service</Link>
+            <Link href="/">Home ↑</Link>
+          </div>
         </div>
       </footer>
     </div>
