@@ -1,8 +1,18 @@
+# Dependencies
 node_modules/
+
+# Next.js build output
 .next/
 out/
-.env*
-!.env.example
-.build/
-dev-server.log
-data/
+next-env.d.ts.bak
+
+# Env files with secrets (.env.example stays tracked)
+.env
+.env.local
+.env*.local
+
+# Logs, caches, TypeScript build info
+*.log
+*.tsbuildinfo
+.cache/
+.DS_Store
