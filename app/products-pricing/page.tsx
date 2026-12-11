@@ -97,13 +97,9 @@ export default function ProductsPricingPage() {
             <span className={styles.brandMark} aria-hidden="true">U</span>Uttam
           </Link>
           <div className={styles.navLinks}>
-            <Link href="/#work" className={styles.navLink}>Projects</Link>
-            <Link href="/#contact" className={`${styles.navLink} ${styles.navLinkHide}`}>Contact</Link>
+            <Link href="/" className={styles.navLink}>Home</Link>
             <Link href="/products-pricing" className={`${styles.navLink} ${styles.navLinkActive}`} aria-current="page">
               Products &amp; Pricing
-            </Link>
-            <Link href="/#book" className={`${styles.navCta}`}>
-              Book Call <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
