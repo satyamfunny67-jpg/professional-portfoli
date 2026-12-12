@@ -7828,3 +7828,35 @@
 .pin-plancard .pc-features {
   align-content: start;
 }
+
+/* Catalogue term switch in the hero card (same look as Products & Pricing) */
+.pc-terms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 4px;
+  background: color-mix(in srgb, var(--accent) 8%, white);
+}
+.pc-term {
+  appearance: none;
+  border: 0;
+  padding: 10px 6px;
+  font: 800 13px/1 'Plus Jakarta Sans', sans-serif;
+  color: var(--pin-ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.pc-term:hover {
+  background: color-mix(in srgb, var(--accent) 14%, white);
+}
+.pc-term:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pc-term.is-on,
+.pc-term.is-on:hover {
+  background: var(--accent);
+  color: #fff;
+}
