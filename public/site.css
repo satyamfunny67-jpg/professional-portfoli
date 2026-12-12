@@ -8094,3 +8094,21 @@
     font-size: 26px;
   }
 }
+
+/* Phones: the plan card comes right after the headline so pricing is visible at once */
+@media (max-width: 920px) {
+  #home.hx-hero.pin-hero .pin-copy {
+    display: contents;
+  }
+  #home.hx-hero.pin-hero .pin-eyebrow { order: 1; }
+  #home.hx-hero.pin-hero .pin-title { order: 2; }
+  #home.hx-hero.pin-hero .pin-lede { order: 3; }
+  #home.hx-hero.pin-hero .pin-plancard { order: 4; }
+  #home.hx-hero.pin-hero .pin-actions { order: 5; }
+  #home.hx-hero.pin-hero .pin-steps { order: 6; }
+  #home.hx-hero.pin-hero .pin-tiles { order: 7; }
+  #home.hx-hero.pin-hero .pin-shell { row-gap: 22px; }
+}
+#home.hx-hero.pin-hero .pin-eyebrow {
+  justify-self: start;
+}
