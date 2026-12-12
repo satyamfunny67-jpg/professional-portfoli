@@ -770,3 +770,35 @@
 #home .flow-cell {
   background: rgba(255, 255, 255, 0.06);
 }
+
+/* White, more transparent hero panels with dark text (latest request) */
+#home .cyber-mission-panel {
+  background: rgba(255, 255, 255, 0.42);
+  border-color: rgba(14, 26, 51, 0.12);
+}
+#home .cyber-mission-panel p {
+  color: #0e1a33;
+}
+#home .cyber-tag {
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(14, 26, 51, 0.18);
+  color: #0e1a33;
+}
+#home .cyber-flow-hud {
+  background: rgba(255, 255, 255, 0.4);
+  border-color: rgba(14, 26, 51, 0.14);
+}
+#home .flow-cell {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(14, 26, 51, 0.12);
+  color: #0e1a33;
+}
+#home .cyber-btn-secondary {
+  background: rgba(255, 255, 255, 0.4);
+  color: #0e1a33;
+  border-color: #ff1e42;
+}
+#home .cyber-btn-secondary:hover {
+  background: #ff1e42;
+  color: #ffffff;
+}
