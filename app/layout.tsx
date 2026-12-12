@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Baloo_2, DM_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import './portfolio.css';
 import './globals.css';
 
 const baloo = Baloo_2({ subsets: ['latin'], weight: ['500', '700', '800'], variable: '--font-baloo', display: 'swap' });
