@@ -7513,3 +7513,32 @@
 .pin-plans-link:hover {
   background: #e7e5df;
 }
+
+/* Minimal rotating strip (restored): no meander band, mono uppercase text, thin rules */
+#home.hx-hero.pin-hero .hx-ticker {
+  margin-top: 8px;
+  background: #fff;
+  border-top: 1px solid rgba(24, 33, 59, 0.1);
+  border-bottom: 1px solid rgba(24, 33, 59, 0.1);
+}
+#home.hx-hero.pin-hero .hx-ticker::before {
+  content: none;
+  display: none;
+}
+#home.hx-hero.pin-hero .hx-ticker-track {
+  padding: 16px 0;
+  animation: hx-marquee 30s linear infinite;
+}
+#home.hx-hero.pin-hero .hx-group span {
+  padding: 0 26px;
+  color: var(--pin-ink);
+  font: 500 13px/1 'DM Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-style: normal;
+}
+#home.hx-hero.pin-hero .hx-group i {
+  color: var(--pin-coral);
+  font-size: 11px;
+  font-style: normal;
+}
