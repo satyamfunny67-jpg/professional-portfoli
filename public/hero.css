@@ -747,8 +747,6 @@
       }
     }
 
-/* Train image: a light darkening so the headline and copy read over the bright sky */
-#home .hero-bg-img { filter: brightness(0.8) saturate(1.05); }
 
 /* Headline colour and translucent hero layout (latest request) */
 #home .cyber-glitch-title {
