@@ -828,6 +828,6 @@
 }
 @media (max-width: 768px) {
   #home .hero-bg-img {
-    object-position: 78% 15% !important;
+    object-position: 60% 15% !important;
   }
 }
