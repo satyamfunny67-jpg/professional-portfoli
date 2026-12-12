@@ -1,0 +1,304 @@
+/* Home hero: light, clean, with a single Greek-key rule as the mythic motif.
+   Plan cards use the same structure and values as the Products & Pricing cards. */
+
+.hero {
+  position: relative;
+  padding: 132px 0 88px;
+  background: #f3f6fb;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.hero .hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  grid-template-areas: "copy plans";
+  column-gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.hero-copy { grid-area: copy; display: flex; flex-direction: column; }
+.hero-head { grid-area: head; }
+.hero-body { grid-area: body; }
+.hero-plans { grid-area: plans; align-self: center; }
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font: 700 13px/1.2 'Plus Jakarta Sans', sans-serif;
+  color: var(--ink);
+}
+.hero-pill::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3b6cf6;
+}
+
+.hero-title {
+  margin: 22px 0 0;
+  font: 800 clamp(44px, 6vw, 76px)/1.02 'Baloo 2', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.hero-title span { color: #3b6cf6; }
+
+.hero-lede {
+  margin: 22px 0 0;
+  max-width: 34em;
+  font: 400 18px/1.6 'Plus Jakarta Sans', sans-serif;
+  color: #4a5470;
+}
+
+.hero-key {
+  height: 12px;
+  margin-top: 36px;
+  max-width: 420px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cpath d='M0 11H36V3H12V8H24' fill='none' stroke='%23b8862b' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-size: 48px 12px;
+  background-repeat: repeat-x;
+  opacity: 0.9;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 14px 22px;
+  border: 1px solid var(--ink);
+  font: 800 15px/1 'Plus Jakarta Sans', sans-serif;
+  color: #fff;
+  background: var(--ink);
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.hero-btn:hover { background: #2a3658; }
+.hero-btn:active { transform: translateY(1px); }
+.hero-btn--ghost { color: var(--ink); background: #fff; border-color: var(--line); }
+.hero-btn--ghost:hover { background: #f7f9fd; color: var(--ink); }
+
+/* ---------- Plan card (same structure as Products & Pricing) ---------- */
+
+.hp-card {
+  --accent: #4d78ff;
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--accent);
+  box-shadow: 0 18px 40px rgba(24, 33, 59, 0.08);
+  width: 100%;
+  box-sizing: border-box;
+}
+.hp-card[data-plan="catalogue"] { --accent: #8960f7; }
+.hp-card[data-plan="consultation"] { --accent: #ff6d61; }
+
+.hp-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  background: #f7f9fd;
+}
+.hp-tab {
+  min-height: 48px;
+  padding: 10px 8px;
+  border: 0;
+  background: transparent;
+  font: 800 14px/1.2 'Plus Jakarta Sans', sans-serif;
+  color: #5d6780;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.hp-tab:hover { color: var(--ink); }
+.hp-tab[aria-selected="true"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+/* All panels share one grid cell, so every plan card has the same size. */
+.hp-stack { display: grid; }
+.hp-panel {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.hp-panel.is-active { visibility: visible; opacity: 1; }
+
+.hp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hp-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  flex: none;
+}
+.hp-badge {
+  font: 500 11px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--accent);
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.hp-title {
+  margin: 20px 0 0;
+  font: 800 24px/1.2 'Baloo 2', sans-serif;
+  color: var(--ink);
+}
+.hp-desc {
+  margin: 8px 0 0;
+  font: 400 15px/1.55 'Plus Jakarta Sans', sans-serif;
+  color: #5d6780;
+}
+
+.hp-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 18px 0;
+  margin: 20px 0;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+}
+.hp-amount {
+  font: 800 44px/1 'Baloo 2', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.hp-unit { font: 700 14px/1.2 'Plus Jakarta Sans', sans-serif; color: #5d6780; }
+.hp-old {
+  width: 100%;
+  font: 400 16px/1.2 'Plus Jakarta Sans', sans-serif;
+  color: #5d6780;
+  text-decoration: line-through;
+}
+.hp-note {
+  width: 100%;
+  margin-top: 4px;
+  font: 400 13px/1.45 'Plus Jakarta Sans', sans-serif;
+  color: #5d6780;
+}
+
+.hp-terms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  margin: 20px 0 0;
+}
+.hp-term {
+  min-height: 40px;
+  border: 0;
+  background: #fff;
+  font: 800 13px/1.2 'Plus Jakarta Sans', sans-serif;
+  color: #5d6780;
+  cursor: pointer;
+}
+.hp-term + .hp-term { border-left: 1px solid var(--line); }
+.hp-term[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+.hp-features {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  flex: 1;
+}
+.hp-features li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font: 500 15px/1.45 'Plus Jakarta Sans', sans-serif;
+  color: var(--ink);
+}
+.hp-check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+}
+
+.hp-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 14px 20px;
+  font: 800 15px/1 'Plus Jakarta Sans', sans-serif;
+  color: #fff;
+  background: var(--ink);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.hp-cta:hover { background: #2a3658; color: #fff; }
+
+.hero :focus-visible {
+  outline: 3px solid #3b6cf6;
+  outline-offset: 3px;
+}
+
+/* ---------- Responsive: the plan card follows the headline on smaller screens ---------- */
+
+@media (max-width: 920px) {
+  .hero { padding: 116px 0 64px; }
+  .hero .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "plans"
+      "body";
+    row-gap: 32px;
+  }
+  .hero-copy { display: contents; }
+  .hero-plans { justify-self: start; max-width: 560px; width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding-top: 108px; }
+  .hero-lede { font-size: 16px; }
+  .hp-panel { padding: 22px; }
+  .hp-amount { font-size: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-panel, .hero-btn, .hp-cta, .hp-tab { transition: none; }
+}
