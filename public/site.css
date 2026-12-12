@@ -7542,3 +7542,82 @@
   font-size: 11px;
   font-style: normal;
 }
+
+/* Single pricing card in the hero (plan switch) */
+.pin-plancard {
+  padding: 26px;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--pin-ink);
+  box-shadow: 0 1px 2px rgba(24, 33, 59, 0.05), 0 14px 34px rgba(24, 33, 59, 0.09);
+}
+.pin-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 22px;
+  border-radius: 999px;
+  background: #f2f1ee;
+}
+.pin-seg-btn {
+  appearance: none;
+  border: 0;
+  padding: 11px 8px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pin-ink);
+  font: 700 14px/1 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.pin-seg-btn:hover {
+  background: #e7e5df;
+}
+.pin-seg-btn[aria-pressed='true'] {
+  background: var(--pin-coral);
+  color: #fff;
+}
+.pin-seg-btn:focus-visible {
+  outline: 2px solid var(--pin-coral);
+  outline-offset: 2px;
+}
+.pin-panel {
+  min-height: 0;
+}
+.pin-panel[hidden] {
+  display: none;
+}
+.pin-plancard .pin-kicker {
+  color: var(--pin-muted);
+  opacity: 1;
+  margin-bottom: 12px;
+}
+.pin-plancard .pin-plan-price {
+  color: var(--pin-ink);
+}
+.pin-plancard .pin-plan-price s {
+  color: var(--pin-muted);
+}
+.pin-plancard .pin-plan-price span {
+  color: var(--pin-muted);
+}
+.pin-plancard .pin-plan-rates li {
+  background: #f6f5f1;
+  color: var(--pin-ink);
+}
+.pin-plancard .pin-small {
+  color: var(--pin-muted);
+  opacity: 1;
+}
+.pin-plancard .pin-plans-link {
+  margin-top: 22px;
+}
+
+/* Inline link inside the plan card: make it a block-level flex box so its spacing applies */
+.pin-plancard .pin-plans-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+}

@@ -335,29 +335,35 @@
           <li><span>04</span>Deliver</li>
         </ol>
       </div>
-      <div class="pin-plans" aria-label="Plans and pricing">
-        <article class="pin-plan pin-plan-coral">
-          <p class="pin-kicker">Website build</p>
-          <h3 class="pin-plan-name">Custom Website Build</h3>
-          <p class="pin-plan-price"><strong>₹20,000</strong> <span>one-time</span> <s>₹30,000</s></p>
-          <p class="pin-small">Up to 6 pages, fully responsive for mobile and desktop.</p>
-        </article>
-        <article class="pin-plan pin-plan-ink">
-          <p class="pin-kicker">Subscription</p>
-          <h3 class="pin-plan-name">Catalogue Website</h3>
+      <div class="pin-plancard" data-plan-card>
+        <div class="pin-seg" role="group" aria-label="Choose a plan">
+          <button type="button" class="pin-seg-btn" data-plan="build" aria-pressed="true">Website build</button>
+          <button type="button" class="pin-seg-btn" data-plan="catalogue" aria-pressed="false">Catalogue</button>
+          <button type="button" class="pin-seg-btn" data-plan="consult" aria-pressed="false">Consultation</button>
+        </div>
+
+        <div class="pin-panel" data-panel="build">
+          <p class="pin-kicker">Website build · one-time</p>
+          <p class="pin-plan-price"><strong>₹20,000</strong> <s>₹30,000</s></p>
+          <p class="pin-small">Custom website, up to 6 pages, fully responsive for mobile and desktop.</p>
+        </div>
+
+        <div class="pin-panel" data-panel="catalogue" hidden>
+          <p class="pin-kicker">Catalogue · subscription</p>
           <p class="pin-plan-price"><strong>₹2,000</strong> <span>/ month</span></p>
           <ul class="pin-plan-rates">
             <li><span>3+ months</span><b>₹1,500 / mo</b></li>
             <li><span>1 year</span><b>₹1,000 / mo</b></li>
           </ul>
           <p class="pin-small">Sell up to 100 products online.</p>
-        </article>
-        <article class="pin-plan">
-          <p class="pin-kicker">Consultation</p>
-          <h3 class="pin-plan-name">1-on-1 Consultation</h3>
+        </div>
+
+        <div class="pin-panel" data-panel="consult" hidden>
+          <p class="pin-kicker">Consultation · 1-on-1</p>
           <p class="pin-plan-price"><strong>₹2,999</strong> <span>per 30-min session</span></p>
           <p class="pin-small">Fee is credited toward your project if you hire within 30 days.</p>
-        </article>
+        </div>
+
         <a class="pin-plans-link" href="/products-pricing">See full pricing <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -2688,6 +2694,21 @@
     })();
   </script>
 
+<script>
+  (function () {
+    var card = document.querySelector('[data-plan-card]');
+    if (!card) return;
+    var buttons = card.querySelectorAll('[data-plan]');
+    var panels = card.querySelectorAll('[data-panel]');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-plan');
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== key; });
+      });
+    });
+  })();
+  </script>
 </body>
 
 </html>
