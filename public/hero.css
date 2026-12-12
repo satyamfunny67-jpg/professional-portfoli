@@ -1,4 +1,4 @@
-/* Hero: exact match to the Stitch design (pasted HTML). Compiled from the design Tailwind config, scoped to #home (important: "#home"). Source: /home/user/hero-build */
+/* Hero: design reference (Stitch layout, styling and components) with our content. Compiled from /home/user/hero-build, scoped to #home. Source: design-src/hero in the repo */
 #home .pointer-events-none {
   pointer-events: none;
 }
@@ -944,6 +944,16 @@
   background-color: #DC2626;
 }
 
+#home .hover\:bg-brand-coral:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(220 38 38 / var(--tw-bg-opacity, 1));
+}
+
+#home .hover\:bg-brand-violet:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(109 40 217 / var(--tw-bg-opacity, 1));
+}
+
 #home .hover\:bg-light-primary:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(0 74 198 / var(--tw-bg-opacity, 1));
@@ -952,11 +962,6 @@
 #home .hover\:bg-light-surface-container-lowest:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
-}
-
-#home .hover\:text-brand-coral:hover {
-  --tw-text-opacity: 1;
-  color: rgb(220 38 38 / var(--tw-text-opacity, 1));
 }
 
 #home .hover\:text-light-on-surface:hover {
@@ -976,14 +981,6 @@
 
   #home .sm\:inline {
     display: inline;
-  }
-
-  #home .sm\:inline-flex {
-    display: inline-flex;
-  }
-
-  #home .sm\:grid {
-    display: grid;
   }
 
   #home .sm\:h-16 {
@@ -1008,10 +1005,6 @@
 
   #home .sm\:max-w-sm {
     max-width: 24rem;
-  }
-
-  #home .sm\:grid-cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   #home .sm\:flex-row {
