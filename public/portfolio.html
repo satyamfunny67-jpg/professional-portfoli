@@ -318,7 +318,7 @@
   </nav>
 
   <main>
-    <section class="hx-hero" id="home" aria-label="Hero">
+    <section class="hx-hero cx-hero" id="home" aria-label="Hero">
     <div class="hx-shell">
       <div class="hx-copy">
         <p class="hx-eyebrow"><span class="hx-dot" aria-hidden="true"></span>Websites · Apps · AI Agents</p>
@@ -335,12 +335,18 @@
           <li class="hx-step"><span>04</span>Deliver</li>
         </ol>
       </div>
-      <figure class="hx-figure">
-        <div class="hx-photo">
+      <figure class="cx-map" aria-label="Skills constellation around Uttam">
+        <svg class="cx-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" class="cx-ring" />
+          <circle cx="50" cy="50" r="31" class="cx-ring cx-ring-inner" />
+          <line x1="50" y1="50" x2="18" y2="24" /><line x1="50" y1="50" x2="80" y2="20" /><line x1="50" y1="50" x2="14" y2="66" /><line x1="50" y1="50" x2="84" y2="62" /><line x1="50" y1="50" x2="30" y2="86" /><line x1="50" y1="50" x2="70" y2="88" />
+        </svg>
+        <div class="cx-core">
           <img src="/uttam-kumar-bhartiya.webp" width="703" height="945" fetchpriority="high"
             alt="Uttam Bhartiya, web developer and software engineer" />
         </div>
-        <figcaption class="hx-chip">Chitrakoot, Uttar Pradesh · India</figcaption>
+        <span class="cx-node" style="left:18%;top:24%">React</span><span class="cx-node" style="left:80%;top:20%">Node.js</span><span class="cx-node" style="left:14%;top:66%">AI Agents</span><span class="cx-node" style="left:84%;top:62%">Android</span><span class="cx-node" style="left:30%;top:86%">PostgreSQL</span><span class="cx-node" style="left:70%;top:88%">Design</span>
+        <figcaption class="cx-caption">Navigator · Chitrakoot, UP</figcaption>
       </figure>
     </div>
     <div class="hx-ticker" aria-hidden="true">
@@ -348,7 +354,7 @@
     </div>
   </section>
 
-<section class="section" id="about">
+  <section class="section" id="about">
       <div class="shell content about-layout">
         <div class="portrait">
           <div class="portrait-card"><img class="anime-image about-anime-image"
