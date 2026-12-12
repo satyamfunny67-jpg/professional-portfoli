@@ -7860,3 +7860,61 @@
   background: var(--accent);
   color: #fff;
 }
+
+/* =====================================================================
+   HERO — FINAL LAYOUT (Pinterest-inspired: warm canvas, large display
+   headline, pill controls, generous spacing). Same content and sizes.
+   ===================================================================== */
+#home.hx-hero.pin-hero {
+  background: #fbfaf6;
+  padding: 112px 0 0 !important;
+}
+#home.hx-hero.pin-hero .pin-shell {
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: clamp(48px, 6vw, 96px);
+  align-items: start;
+  padding: 40px var(--page-x) 56px;
+}
+#home.hx-hero.pin-hero .pin-copy {
+  padding-top: 0;
+}
+#home.hx-hero.pin-hero .pin-eyebrow {
+  margin-bottom: 28px;
+}
+#home.hx-hero.pin-hero .pin-title {
+  font-size: clamp(44px, 5.4vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin-bottom: 26px;
+  max-width: none;
+}
+#home.hx-hero.pin-hero .pin-lede {
+  font-size: 18px;
+  max-width: 540px;
+  margin-bottom: 32px;
+}
+#home.hx-hero.pin-hero .pin-actions {
+  margin-bottom: 40px;
+}
+#home.hx-hero.pin-hero .pin-plancard {
+  justify-self: end;
+  position: sticky;
+  top: 112px;
+}
+#home.hx-hero.pin-hero .hx-ticker {
+  margin-top: 0;
+}
+@media (max-width: 920px) {
+  #home.hx-hero.pin-hero .pin-shell {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 32px var(--page-x) 48px;
+  }
+  #home.hx-hero.pin-hero .pin-plancard {
+    justify-self: center;
+    position: static;
+  }
+  #home.hx-hero.pin-hero .pin-title {
+    font-size: clamp(42px, 11vw, 60px);
+  }
+}
