@@ -47,6 +47,13 @@
 .btn:hover {
   background: var(--coral);
 }
+/* `.page a` (class + element) outranks `.btn`, which turned the CTA text dark on dark.
+   This selector is more specific, so the button text is always white. */
+.page .btn,
+.page .btn:hover,
+.page .btn:focus-visible {
+  color: #fff;
+}
 .btn:active {
   transform: scale(0.98);
 }
@@ -338,4 +345,38 @@
   .card:hover {
     transform: none;
   }
+}
+
+/* Catalogue term switch: Monthly / Quarterly / Yearly */
+.termGroup {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 4px;
+  background: color-mix(in srgb, var(--accent) 8%, white);
+}
+.termBtn {
+  appearance: none;
+  border: 0;
+  padding: 10px 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.termBtn:hover {
+  background: color-mix(in srgb, var(--accent) 14%, white);
+}
+.termBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.termBtnActive,
+.termBtnActive:hover {
+  background: var(--accent);
+  color: #fff;
 }

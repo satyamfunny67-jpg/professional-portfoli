@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, Check, Globe, ShoppingCart, Video } from 'lucide-react';
 import SiteNav from '../../components/SiteNav';
 import styles from './products-pricing.module.css';
+import CatalogueTerms, { type CatalogueTier } from './CatalogueTerms';
 
 export const metadata: Metadata = {
   title: 'Products & Pricing | Uttam Bhartiya',
@@ -49,10 +50,10 @@ const plans = [
     priceUnit: '/ month',
     priceNote: 'Pick a longer term to lower your monthly rate.',
     tiers: [
-      { name: 'Monthly', note: 'Standard rate', price: '₹2,000 / mo' },
-      { name: '3+ months', note: 'Committed term', price: '₹1,500 / mo' },
-      { name: '1 year', note: 'Best value', price: '₹1,000 / mo' },
-    ],
+      { key: 'monthly', button: 'Monthly', name: 'Monthly', note: 'Standard rate', amount: '₹2,000' },
+      { key: 'quarterly', button: 'Quarterly', name: '3+ months', note: 'Committed term', amount: '₹1,500' },
+      { key: 'yearly', button: 'Yearly', name: '1 year', note: 'Best value', amount: '₹1,000' },
+    ] as CatalogueTier[],
     features: [
       'Sellers can list up to 100 products',
       'Product pages with images, price and description',
@@ -125,25 +126,15 @@ export default function ProductsPricingPage() {
                   </h2>
                   <p className={styles.cardDesc}>{plan.description}</p>
 
-                  <div className={styles.priceRow}>
-                    {plan.originalPrice && <span className={styles.oldPrice}>{plan.originalPrice}</span>}
-                    <span className={styles.price}>{plan.priceLabel}</span>
-                    <span className={styles.priceUnit}>{plan.priceUnit}</span>
-                    <span className={styles.priceNote}>{plan.priceNote}</span>
-                  </div>
-
-                  {plan.tiers && (
-                    <ul className={styles.tiers} aria-label="Catalogue pricing by term">
-                      {plan.tiers.map((t) => (
-                        <li key={t.name} className={styles.tier}>
-                          <span className={styles.tierName}>
-                            {t.name}
-                            <small>{t.note}</small>
-                          </span>
-                          <span className={styles.tierPrice}>{t.price}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  {plan.tiers ? (
+                    <CatalogueTerms tiers={plan.tiers} />
+                  ) : (
+                    <div className={styles.priceRow}>
+                      {plan.originalPrice && <span className={styles.oldPrice}>{plan.originalPrice}</span>}
+                      <span className={styles.price}>{plan.priceLabel}</span>
+                      <span className={styles.priceUnit}>{plan.priceUnit}</span>
+                      <span className={styles.priceNote}>{plan.priceNote}</span>
+                    </div>
                   )}
 
                   <ul className={styles.features}>
