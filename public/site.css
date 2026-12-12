@@ -6252,3 +6252,18 @@
     transform-origin: 50% 35%;
   }
 }
+
+/* About portrait: keep the 4:5 frame at every screen width (latest request) */
+#about .portrait {
+  height: auto !important;
+  aspect-ratio: 4 / 5;
+}
+#about .portrait-card {
+  height: 100% !important;
+}
+#about .about-anime-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
