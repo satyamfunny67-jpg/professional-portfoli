@@ -6267,3 +6267,19 @@
   object-fit: cover;
   object-position: 50% 30%;
 }
+
+/* Work: show 3 projects, "See more" reveals the rest (latest request) */
+#work-projects .project-extra {
+  display: none;
+}
+#work-projects.is-open .project-extra {
+  display: block;
+}
+.projects-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+.projects-toggle {
+  cursor: pointer;
+}
