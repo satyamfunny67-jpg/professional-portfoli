@@ -7918,3 +7918,65 @@
     font-size: clamp(42px, 11vw, 60px);
   }
 }
+
+/* =====================================================================
+   ROTATING TICKER — original layout and type (from the first version),
+   light colours only.
+   ===================================================================== */
+#home.hx-hero.pin-hero .hx-ticker {
+  position: relative;
+  z-index: 8;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 8px 0;
+  margin-top: 0;
+  background: rgba(255, 255, 255, 0.92);
+  border-top: 1px solid rgba(255, 109, 97, 0.35);
+  border-bottom: 0;
+  border-radius: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+#home.hx-hero.pin-hero .hx-ticker-track {
+  display: inline-block;
+  padding: 0;
+  animation: heroTickerLoop 28s linear infinite;
+  font: 700 11px/1 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #18213b;
+}
+#home.hx-hero.pin-hero .hx-group {
+  display: inline-block;
+  white-space: nowrap;
+}
+#home.hx-hero.pin-hero .hx-group span {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+  color: #18213b;
+  font: 700 11px/1 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-style: normal;
+}
+#home.hx-hero.pin-hero .hx-group i {
+  font-style: normal;
+  margin: 0 16px;
+  color: #ff6d61;
+  font-size: 9px;
+  vertical-align: middle;
+}
+@keyframes heroTickerLoop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home.hx-hero.pin-hero .hx-ticker-track {
+    animation: none;
+  }
+}
