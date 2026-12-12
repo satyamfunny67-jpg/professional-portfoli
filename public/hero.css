@@ -802,3 +802,32 @@
   background: #ff1e42;
   color: #ffffff;
 }
+
+/* Process strip stays on one line; phone image shifted a little left (latest request) */
+#home .cyber-flow-hud {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#home .flow-cell {
+  flex: none;
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  #home .cyber-flow-hud {
+    gap: 3px;
+    padding: 4px 6px;
+  }
+  #home .flow-cell {
+    font-size: 9px;
+    letter-spacing: 0.03em;
+    padding: 3px 5px;
+    gap: 3px;
+  }
+}
+@media (max-width: 768px) {
+  #home .hero-bg-img {
+    object-position: 78% 15% !important;
+  }
+}
