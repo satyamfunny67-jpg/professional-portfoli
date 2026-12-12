@@ -1,7 +1,6 @@
-/* Hallmark v2.0.0 · theme: custom · idea: "Three plans cut as arched stone tablets, one chosen at a time." · vibe: "marble, Aegean blue, classical, calm, clean" */
-/* Critique: the hero reads as a classical tablet set in marble; the arched plan cards are the signature. Waived: the site's own faces (Baloo 2, Plus Jakarta Sans) kept for continuity. */
+/* Hallmark v2.0.0 · redesign: full (hero) · theme: custom · idea: "A classical architrave: the headline set across the top, three plans standing like stone tablets below." · vibe: "marble, Aegean ink, classical, calm, exact" */
+/* Critique: the first screen is one architrave of type over two columns, with arched tablets for the plans. Waived: the site's own faces (Baloo 2, Plus Jakarta Sans) kept for continuity. */
 
-/* Tokens (marble ground, Aegean ink, one bronze detail) */
 :root {
   --h-paper: oklch(98.6% 0.004 250);
   --h-white: oklch(100% 0.005 250);
@@ -13,54 +12,116 @@
   --h-bronze: oklch(64% 0.09 72);
   --h-font-display: 'Baloo 2', cursive;
   --h-font-body: 'Plus Jakarta Sans', Arial, sans-serif;
+  --h-gap: 64px;
+  --h-card: 380px;
 }
 
+/* Section: owns its own top padding, clears the fixed navbar, and beats the legacy !important #home rules */
 #home.hx-hero.pin-hero {
+  padding: 128px 0 0 !important;
   background: var(--h-paper);
   color: var(--h-ink);
+  overflow: hidden;
 }
 
-/* Copy */
-#home.hx-hero.pin-hero .pin-eyebrow { display: none; }
-#home.hx-hero.pin-hero .pin-tiles { display: none; }
-#home.hx-hero.pin-hero .pin-title {
-  color: var(--h-ink);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+/* Shell: same content edges as the navbar (144px to 1296px at 1440) */
+#home.hx-hero.pin-hero .hm-shell {
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0;
+  min-width: 0;
+}
+
+/* Architrave: the headline spans the full content width, with a bronze stop on a hairline */
+#home.hx-hero.pin-hero .hm-title {
+  margin: 0 0 48px;
+  padding: 0 0 32px;
   font-family: var(--h-font-display);
+  font-weight: 500;
+  font-size: clamp(54px, 7.2vw, 104px);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--h-ink);
+  border-bottom: 1px solid var(--h-line);
+  background: linear-gradient(var(--h-bronze), var(--h-bronze)) left bottom / 120px 2px no-repeat;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
-#home.hx-hero.pin-hero .pin-title span { color: var(--h-aegean); }
-#home.hx-hero.pin-hero .pin-lede { color: var(--h-muted); font-family: var(--h-font-body); }
+#home.hx-hero.pin-hero .hm-title span { display: block; color: var(--h-aegean); }
 
-/* Buttons: sentence case, no arrows glued to text */
+/* Two columns below: copy left, plan tablets right */
+#home.hx-hero.pin-hero .hm-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--h-card);
+  gap: var(--h-gap);
+  align-items: start;
+}
+#home.hx-hero.pin-hero .hm-copy { max-width: 520px; min-width: 0; }
+#home.hx-hero.pin-hero .hm-lede {
+  margin: 0;
+  font-family: var(--h-font-body);
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--h-muted);
+}
+#home.hx-hero.pin-hero .hm-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Buttons: sentence case, no arrows */
 #home.hx-hero.pin-hero .pin-btn {
   text-transform: none;
   letter-spacing: normal;
   border-radius: 999px;
   font-family: var(--h-font-body);
 }
-#home.hx-hero.pin-hero .pin-btn-primary { background: var(--h-aegean); color: var(--h-white); border-color: var(--h-aegean); }
+#home.hx-hero.pin-hero .pin-btn-primary { background: var(--h-aegean); color: var(--h-white); border: 1px solid var(--h-aegean); }
 #home.hx-hero.pin-hero .pin-btn-ghost { background: var(--h-white); color: var(--h-ink); border: 1px solid var(--h-line); }
 
-/* Four-step strip: text unchanged, styled as a row of stone blocks */
+/* Four-step strip: text unchanged, four equal stone blocks */
+#home.hx-hero.pin-hero .pin-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+}
 #home.hx-hero.pin-hero .pin-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 12px;
   background: var(--h-white);
   color: var(--h-ink);
   border: 1px solid var(--h-line);
+  border-radius: 999px;
   text-transform: none;
   letter-spacing: normal;
   font-family: var(--h-font-body);
+  font-weight: 600;
+  font-size: 15px;
 }
-#home.hx-hero.pin-hero .pin-steps li span { color: var(--h-bronze); }
-#home.hx-hero.pin-hero .pin-steps li.is-active { background: var(--h-ink); color: var(--h-white); }
+#home.hx-hero.pin-hero .pin-steps li span { color: var(--h-bronze); font-weight: 600; }
+#home.hx-hero.pin-hero .pin-steps li.is-active { background: var(--h-ink); color: var(--h-white); border-color: var(--h-ink); }
 #home.hx-hero.pin-hero .pin-steps li.is-active span { color: var(--h-bronze); }
+
+/* Plan column: fixed width, top-aligned with the lede, not sticky */
+#home.hx-hero.pin-hero .pin-plancard {
+  position: relative;
+  top: auto;
+  width: var(--h-card);
+  max-width: 100%;
+  justify-self: end;
+  margin: 0;
+}
 
 /* Plan switch */
 #home.hx-hero.pin-hero .pin-seg { background: var(--h-white); border: 1px solid var(--h-line); }
 #home.hx-hero.pin-hero .pin-seg-btn { color: var(--h-muted); font-family: var(--h-font-body); text-transform: none; letter-spacing: normal; }
 #home.hx-hero.pin-hero .pin-seg-btn[aria-pressed="true"] { background: var(--h-aegean); color: var(--h-white); }
 
-/* Plan card: arched stele, same size for every plan */
+/* Plan card: arched tablet, same size for every plan */
 #home.hx-hero.pin-hero .pc-card {
   background: var(--h-white);
   color: var(--h-ink);
@@ -69,10 +130,16 @@
   border-radius: 190px 190px 18px 18px;
   box-shadow: none;
   padding-top: 52px;
+  text-align: center;
 }
 #home.hx-hero.pin-hero .pc-card::before,
 #home.hx-hero.pin-hero .pc-card::after { display: none; }
 #home.hx-hero.pin-hero .pc-badge {
+  position: static;
+  inset: auto;
+  transform: none;
+  display: table;
+  margin: 0 auto 16px;
   background: var(--h-aegean-soft);
   color: var(--h-aegean);
   border-radius: 999px;
@@ -83,6 +150,7 @@
   font-weight: 600;
 }
 #home.hx-hero.pin-hero .pc-icon {
+  margin: 0 auto 16px;
   background: var(--h-aegean-soft);
   color: var(--h-aegean);
   border-radius: 50%;
@@ -92,8 +160,10 @@
 #home.hx-hero.pin-hero .pc-note,
 #home.hx-hero.pin-hero .pc-unit { color: var(--h-muted); font-family: var(--h-font-body); }
 #home.hx-hero.pin-hero .pc-old { color: var(--h-muted); }
+#home.hx-hero.pin-hero .pc-price { justify-content: center; border-color: var(--h-line); }
 #home.hx-hero.pin-hero .pc-price strong { color: var(--h-ink); font-family: var(--h-font-display); }
-#home.hx-hero.pin-hero .pc-price { border-color: var(--h-line); }
+#home.hx-hero.pin-hero .pc-note { display: block; }
+#home.hx-hero.pin-hero .pc-features li { text-align: left; }
 #home.hx-hero.pin-hero .pc-check { background: var(--h-aegean); color: var(--h-white); }
 #home.hx-hero.pin-hero .pc-features li,
 #home.hx-hero.pin-hero .pc-features span:last-child { color: var(--h-ink); }
@@ -111,24 +181,23 @@
 #home.hx-hero.pin-hero .pc-btn:focus-visible,
 #home.hx-hero.pin-hero .pin-btn:focus-visible,
 #home.hx-hero.pin-hero .pin-seg-btn:focus-visible,
-#home.hx-hero.pin-hero .pc-term:focus-visible { outline: 2px solid var(--h-bronze); outline-offset: 3px; }
+#home.hx-hero.pin-hero .pc-term:focus-visible,
+#home.hx-hero.pin-hero .pin-steps li:focus-visible { outline: 2px solid var(--h-bronze); outline-offset: 3px; }
 
-/* Ticker keeps its original script and layout; only its colours follow the marble theme */
+/* Ticker: original script and layout; only its colours follow the marble theme */
 #home.hx-hero.pin-hero .hx-ticker { border-color: var(--h-line); }
 
-/* Arch fit: badge and icon centred inside the arched top so nothing clips */
-#home.hx-hero.pin-hero .pc-card { text-align: center; }
-#home.hx-hero.pin-hero .pc-badge { display: table; margin: 0 auto 16px; }
-#home.hx-hero.pin-hero .pc-icon { margin: 0 auto 16px; }
-#home.hx-hero.pin-hero .pc-features li { text-align: left; }
-#home.hx-hero.pin-hero .pc-price { justify-content: center; }
-#home.hx-hero.pin-hero .pc-note { display: block; }
-
-/* Headline and copy carry more of the left column */
-#home.hx-hero.pin-hero .pin-title { font-size: clamp(64px, 6.6vw, 96px); line-height: 0.98; }
-#home.hx-hero.pin-hero .pin-lede { font-size: 19px; margin-top: 28px; }
-#home.hx-hero.pin-hero .pin-steps { margin-top: 56px; }
-#home.hx-hero.pin-hero .pc-badge { position: static; inset: auto; transform: none; }
-@media (max-width: 600px) {
-  #home.hx-hero.pin-hero .pin-title { font-size: 54px; }
+/* Phone: headline, then the plan card, then the copy, so pricing is on the first screen */
+@media (max-width: 920px) {
+  #home.hx-hero.pin-hero { padding-top: 112px !important; }
+  #home.hx-hero.pin-hero .hm-shell { padding: 0 20px; }
+  #home.hx-hero.pin-hero .hm-title { font-size: clamp(44px, 12.5vw, 72px); margin-bottom: 28px; padding-bottom: 24px; }
+  #home.hx-hero.pin-hero .hm-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  #home.hx-hero.pin-hero .pin-plancard { order: 1; justify-self: center; width: 100%; max-width: var(--h-card); }
+  #home.hx-hero.pin-hero .hm-copy { order: 2; max-width: none; }
+  #home.hx-hero.pin-hero .pin-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  #home.hx-hero.pin-hero .pin-steps li { font-size: 14px; }
+  #home.hx-hero.pin-hero .hm-lede { font-size: 18px; }
 }
