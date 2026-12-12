@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Check, Globe, ShoppingCart, Video } from 'lucide-react';
+import SiteNav from '../../components/SiteNav';
 import styles from './products-pricing.module.css';
 
 export const metadata: Metadata = {
@@ -85,19 +86,8 @@ export default function ProductsPricingPage() {
   return (
     <div className={styles.page}>
 
-      <nav className={styles.nav} aria-label="Main">
-        <div className={`${styles.wrap} ${styles.navInner}`}>
-          <Link href="/" className={styles.brand} aria-label="Uttam Bhartiya home">
-            <span className={styles.brandMark} aria-hidden="true">U</span>Uttam
-          </Link>
-          <div className={styles.navLinks}>
-            <Link href="/" className={styles.navLink}>Home</Link>
-            <Link href="/products-pricing" className={`${styles.navLink} ${styles.navLinkActive}`} aria-current="page">
-              Products &amp; Pricing
-            </Link>
-          </div>
-        </div>
-      </nav>
+      <SiteNav current="pricing" />
+
 
       <main>
         <section className={styles.hero}>
