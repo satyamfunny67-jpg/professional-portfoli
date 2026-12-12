@@ -1,0 +1,134 @@
+/* Hallmark v2.0.0 · theme: custom · idea: "Three plans cut as arched stone tablets, one chosen at a time." · vibe: "marble, Aegean blue, classical, calm, clean" */
+/* Critique: the hero reads as a classical tablet set in marble; the arched plan cards are the signature. Waived: the site's own faces (Baloo 2, Plus Jakarta Sans) kept for continuity. */
+
+/* Tokens (marble ground, Aegean ink, one bronze detail) */
+:root {
+  --h-paper: oklch(98.6% 0.004 250);
+  --h-white: oklch(100% 0.005 250);
+  --h-ink: oklch(23% 0.035 262);
+  --h-muted: oklch(47% 0.02 262);
+  --h-line: oklch(89% 0.01 262);
+  --h-aegean: oklch(42% 0.14 258);
+  --h-aegean-soft: oklch(94.5% 0.03 258);
+  --h-bronze: oklch(64% 0.09 72);
+  --h-font-display: 'Baloo 2', cursive;
+  --h-font-body: 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+#home.hx-hero.pin-hero {
+  background: var(--h-paper);
+  color: var(--h-ink);
+}
+
+/* Copy */
+#home.hx-hero.pin-hero .pin-eyebrow { display: none; }
+#home.hx-hero.pin-hero .pin-tiles { display: none; }
+#home.hx-hero.pin-hero .pin-title {
+  color: var(--h-ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-family: var(--h-font-display);
+}
+#home.hx-hero.pin-hero .pin-title span { color: var(--h-aegean); }
+#home.hx-hero.pin-hero .pin-lede { color: var(--h-muted); font-family: var(--h-font-body); }
+
+/* Buttons: sentence case, no arrows glued to text */
+#home.hx-hero.pin-hero .pin-btn {
+  text-transform: none;
+  letter-spacing: normal;
+  border-radius: 999px;
+  font-family: var(--h-font-body);
+}
+#home.hx-hero.pin-hero .pin-btn-primary { background: var(--h-aegean); color: var(--h-white); border-color: var(--h-aegean); }
+#home.hx-hero.pin-hero .pin-btn-ghost { background: var(--h-white); color: var(--h-ink); border: 1px solid var(--h-line); }
+
+/* Four-step strip: text unchanged, styled as a row of stone blocks */
+#home.hx-hero.pin-hero .pin-steps li {
+  background: var(--h-white);
+  color: var(--h-ink);
+  border: 1px solid var(--h-line);
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: var(--h-font-body);
+}
+#home.hx-hero.pin-hero .pin-steps li span { color: var(--h-bronze); }
+#home.hx-hero.pin-hero .pin-steps li.is-active { background: var(--h-ink); color: var(--h-white); }
+#home.hx-hero.pin-hero .pin-steps li.is-active span { color: var(--h-bronze); }
+
+/* Plan switch */
+#home.hx-hero.pin-hero .pin-seg { background: var(--h-white); border: 1px solid var(--h-line); }
+#home.hx-hero.pin-hero .pin-seg-btn { color: var(--h-muted); font-family: var(--h-font-body); text-transform: none; letter-spacing: normal; }
+#home.hx-hero.pin-hero .pin-seg-btn[aria-pressed="true"] { background: var(--h-aegean); color: var(--h-white); }
+
+/* Plan card: arched stele, same size for every plan */
+#home.hx-hero.pin-hero .pc-card {
+  background: var(--h-white);
+  color: var(--h-ink);
+  border: 1px solid var(--h-line);
+  border-top: none;
+  border-radius: 190px 190px 18px 18px;
+  box-shadow: none;
+  padding-top: 52px;
+}
+#home.hx-hero.pin-hero .pc-card::before,
+#home.hx-hero.pin-hero .pc-card::after { display: none; }
+#home.hx-hero.pin-hero .pc-badge {
+  background: var(--h-aegean-soft);
+  color: var(--h-aegean);
+  border-radius: 999px;
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: var(--h-font-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+#home.hx-hero.pin-hero .pc-icon {
+  background: var(--h-aegean-soft);
+  color: var(--h-aegean);
+  border-radius: 50%;
+}
+#home.hx-hero.pin-hero .pc-title { color: var(--h-ink); font-family: var(--h-font-display); font-weight: 500; }
+#home.hx-hero.pin-hero .pc-desc,
+#home.hx-hero.pin-hero .pc-note,
+#home.hx-hero.pin-hero .pc-unit { color: var(--h-muted); font-family: var(--h-font-body); }
+#home.hx-hero.pin-hero .pc-old { color: var(--h-muted); }
+#home.hx-hero.pin-hero .pc-price strong { color: var(--h-ink); font-family: var(--h-font-display); }
+#home.hx-hero.pin-hero .pc-price { border-color: var(--h-line); }
+#home.hx-hero.pin-hero .pc-check { background: var(--h-aegean); color: var(--h-white); }
+#home.hx-hero.pin-hero .pc-features li,
+#home.hx-hero.pin-hero .pc-features span:last-child { color: var(--h-ink); }
+#home.hx-hero.pin-hero .pc-terms { background: var(--h-paper); border: 1px solid var(--h-line); }
+#home.hx-hero.pin-hero .pc-term { color: var(--h-muted); font-family: var(--h-font-body); text-transform: none; letter-spacing: normal; }
+#home.hx-hero.pin-hero .pc-term.is-on { background: var(--h-aegean); color: var(--h-white); }
+#home.hx-hero.pin-hero .pc-btn {
+  background: var(--h-aegean);
+  color: var(--h-white);
+  border-radius: 999px;
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: var(--h-font-body);
+}
+#home.hx-hero.pin-hero .pc-btn:focus-visible,
+#home.hx-hero.pin-hero .pin-btn:focus-visible,
+#home.hx-hero.pin-hero .pin-seg-btn:focus-visible,
+#home.hx-hero.pin-hero .pc-term:focus-visible { outline: 2px solid var(--h-bronze); outline-offset: 3px; }
+
+/* Ticker keeps its original script and layout; only its colours follow the marble theme */
+#home.hx-hero.pin-hero .hx-ticker { border-color: var(--h-line); }
+
+/* Arch fit: badge and icon centred inside the arched top so nothing clips */
+#home.hx-hero.pin-hero .pc-card { text-align: center; }
+#home.hx-hero.pin-hero .pc-badge { display: table; margin: 0 auto 16px; }
+#home.hx-hero.pin-hero .pc-icon { margin: 0 auto 16px; }
+#home.hx-hero.pin-hero .pc-features li { text-align: left; }
+#home.hx-hero.pin-hero .pc-price { justify-content: center; }
+#home.hx-hero.pin-hero .pc-note { display: block; }
+
+/* Headline and copy carry more of the left column */
+#home.hx-hero.pin-hero .pin-title { font-size: clamp(64px, 6.6vw, 96px); line-height: 0.98; }
+#home.hx-hero.pin-hero .pin-lede { font-size: 19px; margin-top: 28px; }
+#home.hx-hero.pin-hero .pin-steps { margin-top: 56px; }
+#home.hx-hero.pin-hero .pc-badge { position: static; inset: auto; transform: none; }
+@media (max-width: 600px) {
+  #home.hx-hero.pin-hero .pin-title { font-size: 54px; }
+}
