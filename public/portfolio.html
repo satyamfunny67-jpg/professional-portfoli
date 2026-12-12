@@ -318,32 +318,90 @@
     <button class="hx-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">☰</button>
   </nav>
 
-    <section class="hx-hero" id="home" aria-label="Hero">
-    <div class="hx-shell">
-      <div class="hx-copy">
-        <p class="hx-eyebrow"><span class="hx-dot" aria-hidden="true"></span>Websites · Apps · AI Agents</p>
-        <h1 class="hx-title">Build something <span class="hx-accent">worth building.</span></h1>
-        <p class="hx-lede">You bring the vision. We design the architecture, engineer the solution, and build high-performance web applications, Android systems, and AI automation.</p>
-        <div class="hx-actions">
-          <a class="hx-btn hx-btn-primary" href="#work">Explore my work <span aria-hidden="true">→</span></a>
-          <a class="hx-btn hx-btn-ghost" href="#book">Book consultation <span aria-hidden="true">→</span></a>
-        </div>
-        <ol class="hx-steps" aria-label="How we work">
-          <li class="hx-step is-active"><span>01</span>Consult</li>
-          <li class="hx-step"><span>02</span>Plan</li>
-          <li class="hx-step"><span>03</span>Build</li>
-          <li class="hx-step"><span>04</span>Deliver</li>
-        </ol>
+    <section class="section hero-section" id="home" aria-label="Hero">
+      <!-- Hero Image Backdrop (Cyberpunk Command Center) in High-Performance WebP -->
+      <div class="cyber-image-backdrop" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 768px)" srcset="/assets/hero-character-mobile.webp" type="image/webp" />
+          <source media="(min-width: 769px)" srcset="/assets/hero-character.webp" type="image/webp" />
+          <img src="/assets/hero-character.webp" alt="Uttam Bhartiya - Full-Stack Software Engineer &amp; Solutions Architect Workspace" class="hero-bg-img" width="1672" height="941" fetchpriority="high" decoding="async" />
+        </picture>
       </div>
-      <figure class="hx-figure">
-        <div class="hx-photo">
-          <img src="/uttam-kumar-bhartiya.webp" width="703" height="945" fetchpriority="high"
-            alt="Uttam Bhartiya, web developer and software engineer" />
+
+      <!-- Main Professional UI Layer -->
+      <div class="shell content hero-ui">
+        <div class="hero-copy">
+
+          <!-- Eyebrow Badge (No curved corners) -->
+          <div class="hero-badge-row">
+            <div class="cyber-tag">
+              <span class="cyber-dot"></span>
+              <span>WEBSITES · APPS · AI AGENTS</span>
+            </div>
+          </div>
+
+          <!-- Professional Heading (3 Lines Across All Devices) -->
+          <div class="hero-primary">
+            <h1 class="cyber-glitch-title">
+              <span class="title-line">BUILD</span>
+              <span class="title-line">SOMETHING</span>
+              <span class="title-line title-gradient"><em>WORTH BUILDING.</em></span>
+            </h1>
+          </div>
+
+          <!-- Description & CTA Panel -->
+          <div class="hero-secondary">
+            <div class="cyber-mission-panel">
+              <p>You bring the vision. We design the architecture, engineer the solution, and build high-performance web applications, Android systems, and AI automation.</p>
+            </div>
+
+            <!-- Professional CTA Buttons (Sharp, Solid, No Glow) -->
+            <div class="hero-actions">
+              <a class="cyber-btn cyber-btn-primary" href="#work">
+                <span>EXPLORE MY WORK</span>
+                <span class="btn-arrow">→</span>
+              </a>
+
+              <a class="cyber-btn cyber-btn-secondary" href="#book">
+                <span>BOOK CONSULTATION</span>
+                <span class="btn-arrow">→</span>
+              </a>
+            </div>
+
+            <!-- Pipeline Flow Strip (Clean & Sharp) -->
+            <div class="cyber-flow-hud">
+              <div class="flow-cell active">
+                <span class="cell-idx">01</span>
+                <span class="cell-name">CONSULT</span>
+              </div>
+              <span class="flow-arrow">▶</span>
+              <div class="flow-cell">
+                <span class="cell-idx">02</span>
+                <span class="cell-name">PLAN</span>
+              </div>
+              <span class="flow-arrow">▶</span>
+              <div class="flow-cell">
+                <span class="cell-idx">03</span>
+                <span class="cell-name">BUILD</span>
+              </div>
+              <span class="flow-arrow">▶</span>
+              <div class="flow-cell">
+                <span class="cell-idx">04</span>
+                <span class="cell-name">DELIVER</span>
+              </div>
+            </div>
+
+          </div>
         </div>
-        <figcaption class="hx-chip">Chitrakoot, Uttar Pradesh · India</figcaption>
-      </figure>
-    </div>
-  </section>
+      </div>
+
+      <!-- Bottom Rotating Marquee Ticker Strip (Clean Red AAA Theme) -->
+      <div class="cyber-ticker" aria-hidden="true">
+        <div class="cyber-ticker-track">
+          <span>NEXT.JS 14</span><i>✦</i><span>REACT NATIVE</span><i>✦</i><span>FULL-STACK ARCHITECTURE</span><i>✦</i><span>NODE.JS &amp; TYPESCRIPT</span><i>✦</i><span>AI AGENTS &amp; LLMS</span><i>✦</i><span>SYSTEM DESIGN</span><i>✦</i><span>POSTGRESQL &amp; MONGODB</span><i>✦</i><span>FAST &amp; SCALABLE BACKENDS</span><i>✦</i><span>ANDROID DEVELOPMENT</span><i>✦</i><span>REST APIS &amp; GRAPHQL</span><i>✦</i><span>NEXT.JS 14</span><i>✦</i><span>REACT NATIVE</span><i>✦</i><span>FULL-STACK ARCHITECTURE</span><i>✦</i><span>NODE.JS &amp; TYPESCRIPT</span><i>✦</i><span>AI AGENTS &amp; LLMS</span><i>✦</i><span>SYSTEM DESIGN</span><i>✦</i><span>POSTGRESQL &amp; MONGODB</span><i>✦</i><span>FAST &amp; SCALABLE BACKENDS</span><i>✦</i><span>ANDROID DEVELOPMENT</span><i>✦</i><span>REST APIS &amp; GRAPHQL</span><i>✦</i>
+        </div>
+      </div>
+    </section>
 
   <section class="section" id="about">
       <div class="shell content about-layout">
