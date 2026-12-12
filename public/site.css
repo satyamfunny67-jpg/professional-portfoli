@@ -7442,3 +7442,74 @@
     padding: 8px 12px;
   }
 }
+
+/* Plans column (replaces the image cards on the right of the hero) */
+.pin-plans {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pin-plan {
+  margin: 0;
+  padding: 24px 26px;
+  border-radius: 26px;
+  background: #fff;
+  color: var(--pin-ink);
+  box-shadow: 0 1px 2px rgba(24, 33, 59, 0.05), 0 10px 26px rgba(24, 33, 59, 0.07);
+}
+.pin-plan-coral {
+  background: var(--pin-coral);
+  color: #fff;
+}
+.pin-plan-ink {
+  background: var(--pin-ink);
+  color: #fff;
+}
+.pin-plan .pin-kicker {
+  margin-bottom: 10px;
+}
+.pin-plan-name {
+  margin: 0 0 10px;
+  font: 800 clamp(22px, 2vw, 28px)/1.1 'Baloo 2', sans-serif;
+}
+.pin-plan-price {
+  margin: 0 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font: 500 14px/1.3 'Plus Jakarta Sans', sans-serif;
+}
+.pin-plan-price strong {
+  font: 800 30px/1 'Baloo 2', sans-serif;
+}
+.pin-plan-price s {
+  opacity: 0.7;
+}
+.pin-plan-rates {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font: 600 14px/1.3 'Plus Jakarta Sans', sans-serif;
+}
+.pin-plan-rates li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.pin-plans-link {
+  align-self: flex-start;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #f2f1ee;
+  color: var(--pin-ink);
+  font: 700 14px/1 'Plus Jakarta Sans', sans-serif;
+  text-decoration: none;
+}
+.pin-plans-link:hover {
+  background: #e7e5df;
+}
