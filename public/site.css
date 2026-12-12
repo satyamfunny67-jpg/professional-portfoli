@@ -7940,7 +7940,7 @@
 #home.hx-hero.pin-hero .hx-ticker-track {
   display: inline-block;
   padding: 0;
-  animation: heroTickerLoop 28s linear infinite;
+  animation: heroTickerLoop 56s linear infinite;
   font: 700 11px/1 'DM Mono', monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
