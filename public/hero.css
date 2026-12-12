@@ -749,3 +749,26 @@
 
 /* Train image: a light darkening so the headline and copy read over the bright sky */
 #home .hero-bg-img { filter: brightness(0.8) saturate(1.05); }
+
+/* Headline colour and translucent hero layout (latest request) */
+#home .cyber-glitch-title {
+  color: #0e1a33;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 18px rgba(255, 255, 255, 0.55);
+}
+#home .cyber-glitch-title .title-gradient em {
+  color: #ff2a55;
+  -webkit-text-fill-color: #ff2a55;
+  background: none;
+  text-shadow: 0 0 2px #ffffff, 0 0 14px rgba(255, 255, 255, 0.7);
+}
+#home .cyber-mission-panel,
+#home .cyber-flow-hud,
+#home .cyber-tag {
+  background: rgba(10, 10, 14, 0.42);
+}
+#home .cyber-btn-secondary {
+  background: rgba(10, 10, 14, 0.3);
+}
+#home .flow-cell {
+  background: rgba(255, 255, 255, 0.06);
+}
