@@ -831,3 +831,17 @@
     object-position: 60% 15% !important;
   }
 }
+
+/* Copy panel: fits the text only, no extra space below it (latest request) */
+#home .cyber-mission-panel {
+  width: fit-content;
+  max-width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 14px 18px !important;
+  margin-bottom: 18px !important;
+}
+#home .cyber-mission-panel p {
+  margin: 0 !important;
+  padding: 0 !important;
+}
