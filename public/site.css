@@ -7980,3 +7980,117 @@
     animation: none;
   }
 }
+
+/* =====================================================================
+   HERO — CREATIVE PINTEREST-STYLE TILES + MOBILE POLISH
+   ===================================================================== */
+#home.hx-hero.pin-hero .pin-tiles {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-auto-rows: minmax(0, auto);
+  gap: 12px;
+  margin-top: 40px;
+  max-width: 620px;
+}
+.pin-tile-card {
+  margin: 0;
+  padding: 22px 22px 20px;
+  border-radius: 24px;
+  color: var(--pin-ink);
+  box-shadow: 0 1px 2px rgba(24, 33, 59, 0.05), 0 10px 26px rgba(24, 33, 59, 0.07);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 116px;
+}
+.pin-t-tall {
+  grid-row: span 2;
+  min-height: 0;
+  justify-content: flex-start;
+  padding-top: 26px;
+}
+.pin-t-coral {
+  background: var(--pin-coral);
+  color: #fff;
+}
+.pin-t-ink {
+  background: var(--pin-ink);
+  color: #fff;
+}
+.pin-t-white {
+  background: #fff;
+}
+.pin-tile-card .pin-kicker {
+  margin: 0 0 10px;
+  font: 500 11px/1 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.pin-t-big {
+  margin: 0;
+  font: 800 clamp(20px, 2vw, 26px)/1.1 'Baloo 2', sans-serif;
+}
+.pin-t-small {
+  margin: 10px 0 0;
+  font: 400 14px/1.5 'Plus Jakarta Sans', sans-serif;
+  opacity: 0.9;
+}
+.pin-t-tall .pin-t-big {
+  font-size: clamp(26px, 2.6vw, 34px);
+  margin-top: auto;
+}
+
+/* Steps as a tidy 4-up row on desktop, 2×2 on phones */
+#home.hx-hero.pin-hero .pin-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 620px;
+}
+#home.hx-hero.pin-hero .pin-steps li {
+  justify-content: center;
+}
+
+@media (max-width: 720px) {
+  #home.hx-hero.pin-hero .pin-title {
+    font-size: clamp(42px, 12.5vw, 54px);
+    margin-bottom: 18px;
+  }
+  #home.hx-hero.pin-hero .pin-lede {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  #home.hx-hero.pin-hero .pin-actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 28px;
+  }
+  #home.hx-hero.pin-hero .pin-btn {
+    justify-content: center;
+  }
+  #home.hx-hero.pin-hero .pin-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #home.hx-hero.pin-hero .pin-tiles {
+    margin-top: 28px;
+    gap: 10px;
+  }
+  .pin-tile-card {
+    padding: 18px 16px 16px;
+    min-height: 100px;
+    border-radius: 20px;
+  }
+  .pin-t-tall {
+    padding-top: 20px;
+  }
+  .pin-t-big {
+    font-size: 19px;
+  }
+  .pin-t-small {
+    font-size: 13px;
+  }
+  .pin-t-tall .pin-t-big {
+    font-size: 26px;
+  }
+}
