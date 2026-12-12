@@ -6200,3 +6200,36 @@
   width: fit-content;
   max-width: 100%;
 }
+
+/* Navbar on phones and tablets: Home and Products & Pricing shown directly, no hamburger */
+@media (max-width: 920px) {
+  .hx-nav .hx-menu {
+    display: none !important;
+  }
+  .hx-nav .hx-links {
+    display: flex !important;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    background: #f2f1ee;
+    border-radius: 999px;
+    box-shadow: none;
+    border: 0;
+  }
+  .hx-nav .hx-links a {
+    padding: 9px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 420px) {
+  .hx-nav .hx-links a {
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+  .hx-nav .hx-brand {
+    font-size: 19px;
+  }
+}
