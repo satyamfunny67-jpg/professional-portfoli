@@ -13,7 +13,7 @@
   min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  font-family: var(--font-jakarta), Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -55,7 +55,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  font: 800 22px/1 'Baloo 2', 'Plus Jakarta Sans', sans-serif;
+  font: 800 22px/1 var(--font-baloo), var(--font-jakarta), sans-serif;
 }
 .brandMark {
   width: 29px;
@@ -64,7 +64,7 @@
   color: #fff;
   display: grid;
   place-items: center;
-  font: 800 17px 'Baloo 2', sans-serif;
+  font: 800 17px var(--font-baloo), sans-serif;
 }
 .navLinks {
   display: flex;
@@ -130,7 +130,7 @@
 }
 .eyebrow {
   display: inline-block;
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -140,7 +140,7 @@
   margin: 0 0 20px;
 }
 .title {
-  font-family: 'Baloo 2', 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-baloo), var(--font-jakarta), sans-serif;
   font-weight: 800;
   font-size: clamp(36px, 5vw, 56px);
   line-height: 1.05;
@@ -192,7 +192,7 @@
   position: absolute;
   top: 18px;
   right: 18px;
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -210,7 +210,7 @@
   margin-bottom: 20px;
 }
 .cardTitle {
-  font-family: 'Baloo 2', 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-baloo), var(--font-jakarta), sans-serif;
   font-size: 26px;
   font-weight: 800;
   line-height: 1.15;
@@ -233,7 +233,7 @@
   margin-bottom: 20px;
 }
 .price {
-  font-family: 'Baloo 2', 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-baloo), var(--font-jakarta), sans-serif;
   font-size: 44px;
   font-weight: 800;
   line-height: 1;
@@ -284,7 +284,7 @@
   margin-top: 2px;
 }
 .tierPrice {
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-weight: 500;
   white-space: nowrap;
   color: var(--accent);
@@ -325,7 +325,7 @@
   gap: 24px;
 }
 .noteTitle {
-  font-family: 'Baloo 2', 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-baloo), var(--font-jakarta), sans-serif;
   font-size: 18px;
   font-weight: 800;
   margin: 0 0 6px;

@@ -1,4 +1,10 @@
 import type { Metadata } from 'next';
+import { Baloo_2, DM_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import './globals.css';
+
+const baloo = Baloo_2({ subsets: ['latin'], weight: ['500', '700', '800'], variable: '--font-baloo', display: 'swap' });
+const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-jakarta', display: 'swap' });
+const dmMono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.uttambhartiya.in'),
@@ -164,7 +170,7 @@ const jsonLdData = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${baloo.variable} ${jakarta.variable} ${dmMono.variable}`}>
       <head>
         <script
           type="application/ld+json"

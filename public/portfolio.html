@@ -6609,6 +6609,13 @@
       transform: translateY(-1px) !important;
     }
 </style>
+  <!-- Warm the cache so Products & Pricing opens instantly -->
+  <link rel="prefetch" href="/products-pricing" as="document" />
+  <!-- Same cross-page transition as the rest of the site (Chromium) -->
+  <style>
+    @view-transition { navigation: auto; }
+    @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+  </style>
 </head>
 
 <body>

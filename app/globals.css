@@ -1,0 +1,17 @@
+/* Smooth cross-page navigation: the browser cross-fades between pages
+   instead of flashing a blank screen (Chromium-based browsers). */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

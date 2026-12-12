@@ -84,12 +84,6 @@ const plans = [
 export default function ProductsPricingPage() {
   return (
     <div className={styles.page}>
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      />
 
       <nav className={styles.nav} aria-label="Main">
         <div className={`${styles.wrap} ${styles.navInner}`}>
