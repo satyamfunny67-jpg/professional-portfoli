@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import './portfolio.css';
 import './globals.css';
 
 
@@ -172,6 +171,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <link rel="preload" href="/fonts/baloo-2-latin-500.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="stylesheet" href="/fonts/fonts.css" />
+        <link rel="stylesheet" href="/site.css" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}

@@ -6,16 +6,13 @@ import { useEffect, useState } from 'react';
 type Current = 'home' | 'pricing';
 
 /**
- * Site navbar. Uses the same markup and classes as the home page
- * (public/portfolio.html) so both pages share placement, spacing and the
- * mobile drawer from app/portfolio.css.
+ * Site navbar. Same markup, classes and CSS (public/site.css, hx-* classes)
+ * as the home page, so the navbar is identical on every page.
  */
 export default function SiteNav({ current }: { current: Current }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const close = () => setOpen(false);
 
-  // Same behaviour as the home page: a stronger background after scrolling.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
     onScroll();
@@ -23,27 +20,21 @@ export default function SiteNav({ current }: { current: Current }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const classes = ['hx-nav', scrolled && 'scrolled', open && 'open'].filter(Boolean).join(' ');
+
   return (
-    <nav className={['nav', scrolled && 'scrolled', open && 'open'].filter(Boolean).join(' ')} id="nav">
-      <Link className="brand" href="/" aria-label="Uttam Bhartiya home">
-        <span className="brand-mark">U</span>Uttam
+    <nav className={classes} id="nav" aria-label="Main">
+      <Link className="hx-brand" href="/" aria-label="Uttam Bhartiya home">
+        <span className="hx-mark" aria-hidden="true">U</span>Uttam
       </Link>
 
-      <div className="sidebar-backdrop" onClick={close} aria-hidden="true" />
-
-      <div className="nav-links" id="nav-links">
-        <div className="sidebar-header">
-          <span className="sidebar-title">// NAVIGATION</span>
-          <button className="sidebar-close" type="button" aria-label="Close navigation" onClick={close}>
-            ✕
-          </button>
-        </div>
-        <Link href="/" onClick={close} aria-current={current === 'home' ? 'page' : undefined}>
+      <div className="hx-links" id="nav-links">
+        <Link href="/" onClick={() => setOpen(false)} aria-current={current === 'home' ? 'page' : undefined}>
           Home
         </Link>
         <Link
           href="/products-pricing"
-          onClick={close}
+          onClick={() => setOpen(false)}
           aria-current={current === 'pricing' ? 'page' : undefined}
         >
           Products &amp; Pricing
@@ -51,7 +42,7 @@ export default function SiteNav({ current }: { current: Current }) {
       </div>
 
       <button
-        className="menu"
+        className="hx-menu"
         type="button"
         aria-label={open ? 'Close navigation' : 'Open navigation'}
         aria-expanded={open}

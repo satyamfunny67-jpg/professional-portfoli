@@ -1,5 +1,4 @@
-/* Shared site stylesheet. Extracted from public/portfolio.html so every
-   route (home and products-pricing) uses the same design tokens and base styles. */
+/* Shared site stylesheet (home + Next.js pages). Single source of truth. */
     :root {
       --ink: #18213b;
       --muted: #596278;
@@ -6303,3 +6302,471 @@
     @view-transition { navigation: auto; }
     @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
   
+
+/* =====================================================================
+   LIGHT REDESIGN — navbar (hx-nav), hero (hx-hero), ticker (hx-ticker)
+   Shared by the home page and the Next.js pages.
+   ===================================================================== */
+
+/* ---------- Navbar ---------- */
+.hx-nav {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: min(1160px, calc(100% - 40px));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 12px 18px;
+  background: rgba(255, 253, 250, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(24, 33, 59, 0.08);
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.hx-nav.scrolled {
+  background: rgba(255, 253, 250, 0.95);
+  border-color: rgba(24, 33, 59, 0.12);
+  box-shadow: 0 10px 30px rgba(24, 33, 59, 0.08);
+}
+.hx-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font: 800 22px/1 'Baloo 2', sans-serif;
+}
+.hx-mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  background: var(--coral);
+  color: #fff;
+  font: 800 17px/1 'Baloo 2', sans-serif;
+}
+.hx-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font: 700 14px/1 'Plus Jakarta Sans', sans-serif;
+}
+.hx-links a {
+  position: relative;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 8px 0;
+}
+.hx-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  background: var(--coral);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+.hx-links a:hover::after,
+.hx-links a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+.hx-menu {
+  display: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ---------- Hero ---------- */
+.hx-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 112px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(24, 33, 59, 0.09) 1px, transparent 0) 0 0 / 28px 28px,
+    radial-gradient(55% 50% at 88% 18%, rgba(255, 109, 97, 0.16), transparent 70%),
+    radial-gradient(45% 45% at 8% 92%, rgba(77, 120, 255, 0.12), transparent 70%),
+    var(--paper);
+}
+.hx-shell {
+  flex: 1;
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 56px;
+  align-items: center;
+  padding: 24px 0 48px;
+}
+.hx-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 9px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: 500 12px/1 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hx-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--coral);
+}
+.hx-title {
+  margin: 0 0 24px;
+  color: var(--ink);
+  font: 800 clamp(46px, 6.4vw, 88px)/0.96 'Baloo 2', sans-serif;
+  letter-spacing: -0.02em;
+}
+.hx-accent {
+  color: var(--coral);
+}
+.hx-lede {
+  max-width: 540px;
+  margin: 0 0 34px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.7;
+}
+.hx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+.hx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 22px;
+  border: 1.5px solid var(--ink);
+  font: 800 14px/1 'Plus Jakarta Sans', sans-serif;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.hx-btn:active {
+  transform: scale(0.98);
+}
+.hx-btn-primary {
+  background: var(--ink);
+  color: #fff;
+}
+.hx-btn-primary:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+}
+.hx-btn-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+.hx-btn-ghost:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.hx-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 600px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.hx-step {
+  position: relative;
+  padding: 14px 16px;
+  color: var(--ink);
+  font: 800 13px/1 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.02em;
+}
+.hx-step + .hx-step {
+  border-left: 1px solid var(--line);
+}
+.hx-step span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--coral);
+  font: 500 11px/1 'DM Mono', monospace;
+}
+.hx-step:not(:last-child)::after {
+  content: '▶';
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  transform: translateY(-50%);
+  z-index: 1;
+  padding: 2px 0;
+  background: #fff;
+  color: var(--coral);
+  font-size: 9px;
+  line-height: 1;
+}
+.hx-step.is-active {
+  background: var(--ink);
+  color: #fff;
+}
+.hx-step.is-active span {
+  color: #ffb4ac;
+}
+
+.hx-figure {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 440px);
+  margin: 0;
+}
+.hx-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--ink);
+}
+.hx-photo::before {
+  content: '';
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  background: var(--coral);
+  z-index: 0;
+}
+.hx-photo img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hx-chip {
+  position: absolute;
+  left: -22px;
+  bottom: 36px;
+  z-index: 2;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px rgba(24, 33, 59, 0.12);
+  color: var(--ink);
+  font: 500 12px/1.2 'DM Mono', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Ticker (rotating strip) ---------- */
+.hx-ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.hx-ticker-track {
+  display: inline-flex;
+  padding: 16px 0;
+  animation: hx-marquee 30s linear infinite;
+}
+.hx-group {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.hx-group span {
+  padding: 0 26px;
+  color: var(--ink);
+  font: 500 13px/1 'DM Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hx-group i {
+  color: var(--coral);
+  font-size: 11px;
+  font-style: normal;
+}
+@keyframes hx-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 920px) {
+  .hx-shell {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding-top: 12px;
+  }
+  .hx-figure {
+    order: 2;
+    width: min(100%, 360px);
+  }
+  .hx-chip {
+    left: 12px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hx-nav {
+    top: 10px;
+    width: calc(100% - 24px);
+  }
+  .hx-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 16px 36px rgba(24, 33, 59, 0.12);
+  }
+  .hx-links a {
+    padding: 16px 20px;
+  }
+  .hx-links a::after {
+    display: none;
+  }
+  .hx-nav.open .hx-links {
+    display: flex;
+  }
+  .hx-menu {
+    display: grid;
+  }
+  .hx-hero {
+    padding-top: 96px;
+  }
+  .hx-shell {
+    width: calc(100% - 36px);
+  }
+  .hx-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hx-step + .hx-step {
+    border-left: 0;
+  }
+  .hx-step:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+  .hx-step:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .hx-step::after {
+    display: none;
+  }
+  .hx-chip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-ticker-track {
+    animation: none;
+  }
+  .hx-btn,
+  .hx-nav,
+  .hx-links a::after {
+    transition: none;
+  }
+}
+
+/* ---- Hero overrides: the older #home rules (dark theme) must not leak into the light hero ---- */
+#home::before,
+#home::after {
+  display: none !important;
+}
+#home.hx-hero {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(24, 33, 59, 0.09) 1px, transparent 0) 0 0 / 28px 28px,
+    radial-gradient(55% 50% at 88% 18%, rgba(255, 109, 97, 0.16), transparent 70%),
+    radial-gradient(45% 45% at 8% 92%, rgba(77, 120, 255, 0.12), transparent 70%),
+    var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 112px 0 0;
+  isolation: isolate;
+}
+#home.hx-hero .hx-shell {
+  width: min(1160px, calc(100% - 48px));
+  max-width: none;
+  padding: 24px 0 48px;
+  margin: 0 auto;
+  gap: 56px;
+}
+#home.hx-hero .hx-title {
+  margin: 0 0 24px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-shadow: none;
+}
+#home.hx-hero .hx-accent {
+  color: var(--coral);
+  -webkit-text-fill-color: var(--coral);
+  background: none;
+  text-shadow: none;
+}
+#home.hx-hero .hx-lede {
+  color: var(--muted);
+  margin: 0 0 34px;
+}
+#home.hx-hero .hx-btn-ghost {
+  color: var(--ink);
+  background: transparent;
+}
+@media (max-width: 920px) {
+  #home.hx-hero .hx-shell {
+    padding-top: 12px;
+    gap: 44px;
+  }
+}
+@media (max-width: 720px) {
+  #home.hx-hero {
+    padding-top: 128px;
+  }
+  #home.hx-hero .hx-shell {
+    width: calc(100% - 36px);
+  }
+}
+
+/* Phone: start the hero content below the navbar instead of centring it (centring pushed the top under the nav). */
+@media (max-width: 720px) {
+  #home.hx-hero {
+    min-height: auto;
+    padding-top: 124px;
+  }
+  #home.hx-hero .hx-shell {
+    flex: none;
+    align-items: start;
+    padding-top: 0;
+  }
+}
+
+/* Legacy !important #home rules (640px) would zero the hero padding; the light hero must win. */
+@media (max-width: 720px) {
+  #home.hx-hero {
+    min-height: auto !important;
+    padding: 124px 0 0 !important;
+  }
+}
