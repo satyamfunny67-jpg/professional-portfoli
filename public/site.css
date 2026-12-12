@@ -7131,3 +7131,314 @@
     padding-top: 124px !important;
   }
 }
+
+/* =====================================================================
+   PINTEREST-STYLE HERO + NAVBAR — built from scratch
+   Width: same side padding as .shell (clamp(20px, 10vw, 180px)).
+   ===================================================================== */
+:root {
+  --page-x: clamp(20px, 10vw, 180px);
+  --pin-ink: #18213b;
+  --pin-coral: #ff6d61;
+  --pin-coral-soft: #ffe3df;
+  --pin-paper: #fbfaf7;
+  --pin-card: #ffffff;
+  --pin-muted: #5f6678;
+}
+
+/* Navbar: sits on the same content edges as every section */
+.hx-nav {
+  left: var(--page-x);
+  right: var(--page-x);
+  width: auto;
+  margin: 0;
+  top: 18px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(24, 33, 59, 0.08);
+  box-shadow: 0 6px 22px rgba(24, 33, 59, 0.07);
+}
+.hx-nav.scrolled {
+  background: #fff;
+  border-color: rgba(24, 33, 59, 0.12);
+  box-shadow: 0 10px 30px rgba(24, 33, 59, 0.1);
+}
+.hx-nav .hx-brand {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--pin-ink);
+}
+.hx-nav .hx-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--pin-coral);
+  color: #fff;
+  font: 800 17px/1 'Baloo 2', sans-serif;
+  border: 0;
+}
+.hx-nav .hx-links {
+  gap: 4px;
+  background: #f2f1ee;
+  border-radius: 999px;
+  padding: 4px;
+}
+.hx-nav .hx-links a {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font: 700 14px/1 'Plus Jakarta Sans', sans-serif;
+  color: var(--pin-ink);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.hx-nav .hx-links a::after {
+  display: none;
+}
+.hx-nav .hx-links a[aria-current='page'] {
+  background: var(--pin-ink);
+  color: #fff;
+}
+.hx-nav .hx-links a:not([aria-current='page']):hover {
+  background: #e7e5df;
+}
+.hx-nav .hx-menu {
+  border-radius: 50%;
+  border: 1px solid rgba(24, 33, 59, 0.15);
+  color: var(--pin-ink);
+}
+
+/* Hero surface */
+#home.hx-hero.pin-hero {
+  min-height: auto !important;
+  padding: 128px 0 0 !important;
+  background:
+    radial-gradient(40% 40% at 90% 10%, rgba(255, 109, 97, 0.12), transparent 70%),
+    var(--pin-paper);
+  color: var(--pin-ink);
+  overflow: hidden;
+}
+.pin-shell {
+  padding: 0 var(--page-x);
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+  padding-bottom: 56px;
+}
+
+.pin-eyebrow {
+  display: inline-flex;
+  margin: 0 0 24px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--pin-coral-soft);
+  color: #c2402f;
+  font: 700 13px/1 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.02em;
+}
+.pin-title {
+  margin: 0 0 22px;
+  font: 800 clamp(44px, 5.6vw, 84px)/0.98 'Baloo 2', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--pin-ink);
+}
+.pin-title span {
+  color: var(--pin-coral);
+}
+.pin-lede {
+  margin: 0 0 30px;
+  max-width: 520px;
+  color: var(--pin-muted);
+  font: 400 clamp(16px, 1.5vw, 18px)/1.65 'Plus Jakarta Sans', sans-serif;
+}
+.pin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.pin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-radius: 999px;
+  font: 700 15px/1 'Plus Jakarta Sans', sans-serif;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+.pin-btn:active {
+  transform: scale(0.97);
+}
+.pin-btn-primary {
+  background: var(--pin-coral);
+  color: #fff;
+}
+.pin-btn-primary:hover {
+  background: #f0584b;
+}
+.pin-btn-ghost {
+  background: #fff;
+  color: var(--pin-ink);
+  box-shadow: inset 0 0 0 1px rgba(24, 33, 59, 0.15);
+}
+.pin-btn-ghost:hover {
+  background: #f2f1ee;
+}
+
+.pin-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pin-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #f2f1ee;
+  color: var(--pin-ink);
+  font: 700 14px/1 'Plus Jakarta Sans', sans-serif;
+}
+.pin-steps li span {
+  color: var(--pin-coral);
+  font: 500 12px/1 'DM Mono', monospace;
+}
+.pin-steps li.is-active {
+  background: var(--pin-ink);
+  color: #fff;
+}
+.pin-steps li.is-active span {
+  color: #ffb4ac;
+}
+
+/* Masonry-style card grid */
+.pin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.pin-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pin-col-offset {
+  margin-top: 56px;
+}
+.pin-card {
+  margin: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--pin-card);
+  box-shadow: 0 1px 2px rgba(24, 33, 59, 0.05), 0 10px 26px rgba(24, 33, 59, 0.07);
+}
+.pin-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pin-photo-tall {
+  aspect-ratio: 3 / 4;
+}
+.pin-photo-wide {
+  aspect-ratio: 4 / 3;
+  background: var(--pin-ink);
+}
+.pin-tile {
+  padding: 22px 22px 24px;
+}
+.pin-tile-ink {
+  background: var(--pin-ink);
+  color: #fff;
+}
+.pin-tile-coral {
+  background: var(--pin-coral);
+  color: #fff;
+}
+.pin-kicker {
+  margin: 0 0 14px;
+  font: 500 12px/1 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.pin-big {
+  margin: 0 0 8px;
+  font: 800 clamp(22px, 2.2vw, 30px)/1.05 'Baloo 2', sans-serif;
+}
+.pin-small {
+  margin: 0;
+  font: 400 14px/1.5 'Plus Jakarta Sans', sans-serif;
+  opacity: 0.85;
+}
+
+/* Ticker keeps its content and sits on the same page edges */
+#home.hx-hero.pin-hero .hx-ticker {
+  margin-top: 8px;
+}
+
+@media (max-width: 920px) {
+  .pin-shell {
+    grid-template-columns: 1fr;
+  }
+  .pin-col-offset {
+    margin-top: 0;
+  }
+}
+@media (max-width: 768px) {
+  :root {
+    --page-x: 12px;
+  }
+}
+@media (max-width: 480px) {
+  :root {
+    --page-x: 8px;
+  }
+}
+@media (max-width: 720px) {
+  .hx-nav {
+    top: 12px;
+    padding: 6px 6px 6px 10px;
+  }
+  .hx-nav .hx-links {
+    border-radius: 18px;
+  }
+  .hx-nav .hx-links a[aria-current='page'] {
+    border-radius: 12px;
+  }
+  #home.hx-hero.pin-hero {
+    padding: 112px 0 0 !important;
+  }
+  .pin-title {
+    font-size: clamp(40px, 11vw, 52px);
+  }
+  .pin-grid {
+    gap: 10px;
+  }
+  .pin-col {
+    gap: 10px;
+  }
+  .pin-card {
+    border-radius: 20px;
+  }
+  .pin-tile {
+    padding: 16px;
+  }
+  .pin-big {
+    font-size: 20px;
+  }
+  .pin-small {
+    font-size: 13px;
+  }
+  .pin-steps li {
+    padding: 8px 12px;
+  }
+}
