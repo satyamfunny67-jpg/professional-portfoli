@@ -1,18 +1,36 @@
-# Dependencies
-node_modules/
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# Next.js build output
-.next/
-out/
-next-env.d.ts.bak
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
 
-# Env files with secrets (.env.example stays tracked)
-.env
-.env.local
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
 .env*.local
 
-# Logs, caches, TypeScript build info
-*.log
+# vercel
+.vercel
+
+# typescript
 *.tsbuildinfo
-.cache/
-.DS_Store
+next-env.d.ts

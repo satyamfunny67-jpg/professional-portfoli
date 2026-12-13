@@ -1,0 +1,1 @@
+export const themeScript = `(function(){var r=document.documentElement;try{var t=localStorage.getItem('ub-theme');r.dataset.theme=t==='light'?'light':'dark';if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('js-reveal');window.__ubReveal=setTimeout(function(){r.classList.remove('js-reveal')},3500)}}catch(e){r.dataset.theme='dark'}})();`;
