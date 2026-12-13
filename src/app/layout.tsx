@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Outfit, Rubik } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 import { revealScript } from "@/lib/reveal-script";
@@ -7,25 +7,18 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { RevealObserver } from "@/components/layout/RevealObserver";
 
-const display = Space_Grotesk({
+const display = Outfit({
   subsets: ["latin"],
   weight: "variable",
   display: "swap",
   variable: "--font-display",
 });
 
-const sans = DM_Sans({
+const sans = Rubik({
   subsets: ["latin"],
   weight: "variable",
   display: "swap",
   variable: "--font-sans",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: "variable",
-  display: "swap",
-  variable: "--font-mono",
 });
 
 const title =
@@ -87,7 +80,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0B0B10",
+  themeColor: "#FFFFFF",
 };
 
 export default function RootLayout({
@@ -100,12 +93,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: revealScript }} />
       </head>
-      <body
-        className={`${display.variable} ${sans.variable} ${mono.variable}`}
-      >
+      <body className={`${display.variable} ${sans.variable}`}>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-accent focus:bg-bg focus:px-5 focus:py-3 focus:font-mono focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-accent"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:font-display focus:text-sm focus:font-bold focus:text-white"
         >
           Skip to content
         </a>

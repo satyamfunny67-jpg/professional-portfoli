@@ -1,44 +1,45 @@
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { Logo } from "@/components/ui/Logo";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { site } from "@/data/site";
-
-const linkClass =
-  "inline-flex min-h-[44px] items-center gap-2 text-sm text-text-2 transition-colors duration-150 hover:text-accent";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-surface/60">
-      <div className="mx-auto w-full max-w-container px-5 py-12 sm:px-8 lg:px-12">
+    <footer className="mx-auto w-full max-w-container px-4 pb-6 sm:px-6">
+      <div className="tone-ink block bg-ink text-white">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Link href="/" className="inline-flex min-h-[44px] items-center gap-3">
-              <Logo className="h-9 w-9 shrink-0" />
-              <span className="font-display text-base font-bold uppercase tracking-[0.06em]">
+            <Link href="/" className="inline-flex min-h-[44px] items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-yellow font-display text-sm font-extrabold text-ink">
+                UB
+              </span>
+              <span className="font-display text-lg font-extrabold tracking-tight">
                 {site.name}
               </span>
             </Link>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-text-3">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/85">
               {site.description}
-            </p>
-            <p className="hud-label mt-5 flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-ok" aria-hidden="true" />
-              All systems nominal
             </p>
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2">
-            <h2 className="hud-label">Pages</h2>
+            <h2 className="label text-white/70">Pages</h2>
             <ul className="mt-2">
               <li>
-                <Link href="/" className={linkClass}>
+                <Link
+                  href="/"
+                  className="inline-flex min-h-[44px] items-center text-sm text-white/85 transition-colors duration-200 hover:text-white"
+                >
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/products-pricing" className={linkClass}>
+                <Link
+                  href="/products-pricing"
+                  className="inline-flex min-h-[44px] items-center text-sm text-white/85 transition-colors duration-200 hover:text-white"
+                >
                   Products &amp; Pricing
                 </Link>
               </li>
@@ -46,18 +47,21 @@ export function Footer() {
           </nav>
 
           <div className="lg:col-span-3">
-            <h2 className="hud-label">Contact</h2>
+            <h2 className="label text-white/70">Contact</h2>
             <ul className="mt-2">
               <li>
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className={`${linkClass} [overflow-wrap:anywhere]`}
+                  className="inline-flex min-h-[44px] items-center text-sm text-white/85 transition-colors duration-200 hover:text-white [overflow-wrap:anywhere]"
                 >
                   {site.contact.email}
                 </a>
               </li>
               <li>
-                <a href={site.contact.phoneHref} className={linkClass}>
+                <a
+                  href={site.contact.phoneHref}
+                  className="inline-flex min-h-[44px] items-center text-sm text-white/85 transition-colors duration-200 hover:text-white"
+                >
                   {site.contact.phoneDisplay}
                 </a>
               </li>
@@ -66,7 +70,7 @@ export function Footer() {
                   href={site.contact.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={linkClass}
+                  className="inline-flex min-h-[44px] items-center gap-2 text-sm text-white/85 transition-colors duration-200 hover:text-white"
                 >
                   WhatsApp
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -77,27 +81,12 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="hud-label">Follow</h2>
-            <ul className="mt-2">
-              {site.socials.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={linkClass}
-                  >
-                    {social.label}
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <h2 className="label text-white/70">Follow</h2>
+            <SocialLinks className="mt-2" />
           </div>
         </div>
 
-        <div className="hud-label mt-10 flex flex-col gap-2 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/20 pt-6 text-sm text-white/80 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Uttam Bhartiya</p>
           <p>
             {site.location.city}, {site.location.region} {site.location.postalCode},{" "}

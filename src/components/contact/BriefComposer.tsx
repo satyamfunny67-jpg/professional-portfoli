@@ -79,9 +79,9 @@ export function BriefComposer() {
         send("whatsapp");
       }}
     >
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor={`${id}-name`} className="hud-label block">
+          <label htmlFor={`${id}-name`} className="label block text-ink-2">
             Your name <span aria-hidden="true">*</span>
           </label>
           <input
@@ -101,21 +101,17 @@ export function BriefComposer() {
             <p
               id={`${id}-name-error`}
               role="alert"
-              className="mt-3 flex items-center gap-2 text-sm font-medium text-text"
+              className="mt-2 flex items-center gap-2 text-sm font-bold text-ink"
             >
-              <WarningCircle
-                className="h-4 w-4 shrink-0 text-accent"
-                aria-hidden="true"
-              />
+              <WarningCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               {errors.name}
             </p>
           ) : null}
         </div>
 
         <div>
-          <label htmlFor={`${id}-business`} className="hud-label block">
-            Business or organisation{" "}
-            <span className="text-text-3">(optional)</span>
+          <label htmlFor={`${id}-business`} className="label block text-ink-2">
+            Business <span className="text-ink-3">(optional)</span>
           </label>
           <input
             id={`${id}-business`}
@@ -131,13 +127,13 @@ export function BriefComposer() {
       </div>
 
       <fieldset
-        className="mt-6"
+        className="mt-5"
         aria-describedby={errors.services ? `${id}-services-error` : undefined}
       >
-        <legend className="hud-label">
+        <legend className="label text-ink-2">
           What do you need? <span aria-hidden="true">*</span>
         </legend>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-2 flex flex-wrap gap-2">
           {services.map((service) => (
             <button
               key={service}
@@ -154,20 +150,17 @@ export function BriefComposer() {
           <p
             id={`${id}-services-error`}
             role="alert"
-            className="mt-3 flex items-center gap-2 text-sm font-medium text-text"
+            className="mt-2 flex items-center gap-2 text-sm font-bold text-ink"
           >
-            <WarningCircle
-              className="h-4 w-4 shrink-0 text-accent"
-              aria-hidden="true"
-            />
+            <WarningCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             {errors.services}
           </p>
         ) : null}
       </fieldset>
 
-      <div className="mt-6">
-        <label htmlFor={`${id}-note`} className="hud-label block">
-          Short note <span className="text-text-3">(optional)</span>
+      <div className="mt-5">
+        <label htmlFor={`${id}-note`} className="label block text-ink-2">
+          Short note <span className="text-ink-3">(optional)</span>
         </label>
         <textarea
           id={`${id}-note`}
@@ -179,20 +172,20 @@ export function BriefComposer() {
           placeholder="A sentence or two about your project, timeline or budget."
           className="field mt-2 resize-y"
         />
-        <p id={`${id}-note-hint`} className="mt-3 text-xs text-text-3">
+        <p id={`${id}-note-hint`} className="mt-2 text-xs text-ink-3">
           Your message opens in WhatsApp or your email app — nothing is stored
           on this site.
         </p>
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <button type="submit" className={actionClasses("primary", "md")}>
+        <button type="submit" className={actionClasses("ink", "md")}>
           Send on WhatsApp
         </button>
         <button
           type="button"
           onClick={() => send("email")}
-          className={actionClasses("secondary", "md")}
+          className={actionClasses("outline", "md")}
         >
           Send by email
         </button>
@@ -201,7 +194,7 @@ export function BriefComposer() {
       <p
         role="status"
         aria-live="polite"
-        className="mt-4 min-h-[1.5rem] text-sm text-text-2"
+        className="mt-4 min-h-[1.5rem] text-sm text-ink-2"
       >
         {status}
       </p>

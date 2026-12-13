@@ -42,39 +42,35 @@ const highlights = [
 
 export default function ProductsPricingPage() {
   return (
-    <>
-      <section className="px-5 pb-12 pt-10 sm:px-8 lg:px-12 lg:pb-16 lg:pt-14">
-        <div className="mx-auto w-full max-w-container">
+    <div className="space-y-4 pb-6 pt-4 sm:space-y-6 sm:pt-6">
+      <section className="mx-auto w-full max-w-container px-4 sm:px-6">
+        <div className="block bg-blue">
           <p
-            className="hud-label hero-enter"
+            className="hero-enter label"
             style={cssVars({ "--enter-delay": "0ms" })}
           >
             Products &amp; pricing
           </p>
-
           <h1
-            className="hero-enter mt-5 max-w-3xl font-display text-[clamp(2.5rem,5.2vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.03em]"
+            className="hero-enter display-xl mt-4 max-w-[16ch]"
             style={cssVars({ "--enter-delay": "80ms" })}
           >
-            Three ways to{" "}
-            <span className="text-accent">work together.</span>
+            Three ways to work together.
           </h1>
-
           <p
-            className="hero-enter lead mt-6 max-w-2xl text-text-2"
+            className="hero-enter lead mt-4 max-w-2xl"
             style={cssVars({ "--enter-delay": "160ms" })}
           >
             Straightforward prices, listed up front. Pick what fits your
             business — or book a consultation if you want to talk through an
             idea first.
           </p>
-
           <ul
             className="hero-enter mt-6 flex flex-wrap gap-2"
             style={cssVars({ "--enter-delay": "240ms" })}
           >
             {highlights.map((item) => (
-              <li key={item} className="chip">
+              <li key={item} className="chip bg-white">
                 {item}
               </li>
             ))}
@@ -85,9 +81,9 @@ export default function ProductsPricingPage() {
       <section
         id="products"
         aria-label="Products"
-        className="border-t border-line px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
+        className="mx-auto w-full max-w-container px-4 sm:px-6"
       >
-        <div className="mx-auto w-full max-w-container">
+        <div className="block bg-white">
           <PricingCards />
         </div>
       </section>
@@ -98,6 +94,7 @@ export default function ProductsPricingPage() {
         eyebrow="Compare"
         title="Which one fits you?"
         lead="A quick side-by-side of the three options."
+        tone="tint"
       >
         <CompareTable />
       </Section>
@@ -108,6 +105,7 @@ export default function ProductsPricingPage() {
         eyebrow="Consultation"
         title="How the session works"
         lead="Thirty focused minutes with the engineer who would build your project."
+        tone="yellow"
       >
         <ConsultationSteps />
       </Section>
@@ -115,6 +113,6 @@ export default function ProductsPricingPage() {
       <PricingFaq />
 
       <StartProject index="04" />
-    </>
+    </div>
   );
 }

@@ -10,14 +10,14 @@ export function Accordion({ items }: { items: Faq[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="border-t border-line">
+    <div className="space-y-3">
       {items.map((item, index) => {
         const isOpen = open === index;
         const buttonId = `${baseId}-button-${index}`;
         const panelId = `${baseId}-panel-${index}`;
 
         return (
-          <div key={item.question} className="border-b border-line">
+          <div key={item.question} className="rounded-[1.25rem] bg-white">
             <h3>
               <button
                 id={buttonId}
@@ -25,17 +25,19 @@ export function Accordion({ items }: { items: Faq[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : index)}
-                className="flex w-full items-start justify-between gap-6 py-5 text-left"
+                className="flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6"
               >
-                <span className="font-display text-lg font-semibold leading-snug sm:text-xl">
-                  {item.question}
-                </span>
+                <span className="display-sm">{item.question}</span>
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border border-line-strong text-accent"
+                  className={cn(
+                    "flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
+                    isOpen ? "bg-ink text-white" : "bg-tint text-ink",
+                  )}
                 >
                   <Plus
-                    className={cn("h-4 w-4", isOpen && "rotate-45")}
+                    className={cn("h-5 w-5", isOpen && "rotate-45")}
+                    weight="bold"
                   />
                 </span>
               </button>
@@ -50,7 +52,7 @@ export function Accordion({ items }: { items: Faq[] }) {
               )}
             >
               <div className="overflow-hidden">
-                <p className="max-w-[44rem] pb-5 leading-relaxed text-text-2">
+                <p className="px-5 pb-5 leading-relaxed text-ink-2 sm:px-6 sm:pb-6">
                   {item.answer}
                 </p>
               </div>

@@ -48,6 +48,8 @@ const preview = [
   },
 ];
 
+const bands = ["bg-blue", "bg-yellow", "bg-red"];
+
 export function ProductsPreview() {
   return (
     <Section
@@ -56,60 +58,58 @@ export function ProductsPreview() {
       eyebrow="Products & pricing"
       title="Three ways to work together"
       lead="Straightforward prices, listed up front. The pricing page has the full breakdown."
+      tone="tint"
     >
-      <div className="mx-auto mt-10 grid max-w-5xl gap-4 lg:grid-cols-3">
+      <div className="mt-8 grid gap-4 lg:grid-cols-3">
         {preview.map((item, index) => (
           <Reveal
             key={item.id}
             delay={index * 60}
-            className={cn(
-              "hud-panel relative flex min-h-[26rem] flex-col p-6",
-              index === 0 && "hud-panel-accent",
-            )}
+            className="relative flex min-h-[26rem] flex-col overflow-hidden rounded-[1.25rem] bg-white"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
-              <span className="hud-label">PLAN-0{index + 1}</span>
-              <span className="hud-label text-accent">{item.label}</span>
+            <div className={cn("p-6", bands[index % bands.length])}>
+              <p className="label">{item.label}</p>
+              <h3 className="display-sm mt-2">
+                <Link
+                  href={`/products-pricing/#${item.id}`}
+                  className="after:absolute after:inset-0 focus-visible:outline-none"
+                >
+                  {item.name}
+                </Link>
+              </h3>
             </div>
-            <h3 className="mt-5 font-display text-xl font-semibold tracking-tight">
-              <Link
-                href={`/products-pricing/#${item.id}`}
-                className="after:absolute after:inset-0 focus-visible:outline-none"
+            <div className="flex flex-1 flex-col p-6">
+              <p className="flex flex-wrap items-baseline gap-2">
+                <span className="display-md">{item.price}</span>
+                <span className="label text-ink-3">{item.suffix}</span>
+              </p>
+              <p className="label mt-1 text-ink-3">{item.note}</p>
+              <ul className="mb-6 mt-5 space-y-2.5 text-sm text-ink-2">
+                {item.points.map((point) => (
+                  <li key={point} className="flex items-start gap-3">
+                    <Check
+                      className="mt-1 h-3.5 w-3.5 shrink-0"
+                      weight="bold"
+                      aria-hidden="true"
+                    />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <span
+                aria-hidden="true"
+                className="mt-auto inline-flex items-center gap-2 font-display text-sm font-bold"
               >
-                {item.name}
-              </Link>
-            </h3>
-            <p className="mt-4 flex flex-wrap items-baseline gap-2">
-              <span className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                {item.price}
+                View details
+                <ArrowRight className="h-4 w-4" />
               </span>
-              <span className="hud-label">{item.suffix}</span>
-            </p>
-            <p className="hud-label mt-2">{item.note}</p>
-            <ul className="mb-6 mt-5 space-y-2.5 text-sm text-text-2">
-              {item.points.map((point) => (
-                <li key={point} className="flex items-start gap-3">
-                  <Check
-                    className="mt-1 h-3.5 w-3.5 shrink-0 text-accent"
-                    aria-hidden="true"
-                  />
-                  {point}
-                </li>
-              ))}
-            </ul>
-            <span
-              aria-hidden="true"
-              className="hud-label mt-auto inline-flex items-center gap-2 text-accent"
-            >
-              View details
-              <ArrowRight className="h-3.5 w-3.5" />
-            </span>
+            </div>
           </Reveal>
         ))}
       </div>
 
       <div className="mt-8">
-        <ActionLink href="/products-pricing" variant="secondary">
+        <ActionLink href="/products-pricing" variant="outline">
           Compare all products
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </ActionLink>

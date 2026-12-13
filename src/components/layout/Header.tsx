@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, List, X } from "@phosphor-icons/react";
 import { ActionLink } from "@/components/ui/ActionLink";
-import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
 
 const nav = [
@@ -32,16 +31,18 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-container items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
-        <Link href="/" className="flex min-h-[44px] items-center gap-3">
-          <Logo className="h-9 w-9 shrink-0" />
-          <span className="font-display text-base font-bold uppercase tracking-[0.06em]">
+    <header className="sticky top-0 z-40 border-b-2 border-ink/10 bg-paper">
+      <div className="mx-auto flex h-16 w-full max-w-container items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex min-h-[44px] items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue font-display text-sm font-extrabold text-ink">
+            UB
+          </span>
+          <span className="font-display text-lg font-extrabold tracking-tight">
             Uttam Bhartiya
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden md:flex md:items-center md:gap-8">
+        <nav aria-label="Main" className="hidden md:flex md:items-center md:gap-2">
           {nav.map((item) => {
             const active = current === item.href;
             return (
@@ -50,10 +51,8 @@ export function Header() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "hud-label flex min-h-[44px] items-center border-b-2",
-                  active
-                    ? "border-accent text-accent"
-                    : "border-transparent hover:text-text",
+                  "flex min-h-[44px] items-center rounded-full px-4 font-display text-sm font-bold transition-colors duration-200",
+                  active ? "bg-ink text-white" : "text-ink hover:bg-tint",
                 )}
               >
                 {item.label}
@@ -62,11 +61,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <span className="hud-label hidden items-center gap-2 lg:flex">
-            <span className="h-2 w-2 rounded-full bg-ok" aria-hidden="true" />
-            Online
-          </span>
+        <div className="flex items-center gap-2">
           <ActionLink
             href="/products-pricing"
             size="sm"
@@ -80,7 +75,7 @@ export function Header() {
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex h-11 w-11 items-center justify-center md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-tint md:hidden"
           >
             {menuOpen ? (
               <X className="h-6 w-6" aria-hidden="true" />
@@ -92,10 +87,10 @@ export function Header() {
       </div>
 
       {menuOpen ? (
-        <div id="mobile-nav" className="border-t border-line bg-bg md:hidden">
+        <div id="mobile-nav" className="border-t-2 border-ink/10 bg-paper md:hidden">
           <nav
             aria-label="Mobile"
-            className="mx-auto flex w-full max-w-container flex-col px-5 py-4 sm:px-8"
+            className="mx-auto flex w-full max-w-container flex-col gap-2 px-4 py-4 sm:px-6"
           >
             {nav.map((item) => {
               const active = current === item.href;
@@ -105,8 +100,8 @@ export function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex min-h-[56px] items-center justify-between border-b border-line font-display text-lg font-semibold",
-                    active ? "text-accent" : "text-text",
+                    "display-sm flex min-h-[52px] items-center justify-between rounded-2xl px-4",
+                    active ? "bg-ink text-white" : "bg-tint text-ink",
                   )}
                 >
                   {item.label}
@@ -117,7 +112,7 @@ export function Header() {
             <ActionLink
               href="/products-pricing"
               size="md"
-              className="mt-4 w-full sm:hidden"
+              className="mt-1 w-full sm:hidden"
             >
               Start a project
             </ActionLink>

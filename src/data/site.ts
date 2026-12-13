@@ -43,10 +43,10 @@ export const site = {
 };
 
 export const stats = [
-  { value: "14+", label: "Published client & live projects" },
-  { value: "6+", label: "Industries brought to life" },
-  { value: "₹20,000", label: "Custom website, one-time" },
-  { value: "30 min", label: "1-on-1 consultation" },
+  { value: "14+", label: "Published client & live projects", tone: "bg-blue" },
+  { value: "6+", label: "Industries brought to life", tone: "bg-yellow" },
+  { value: "₹20,000", label: "Custom website, one-time", tone: "bg-red" },
+  { value: "30 min", label: "1-on-1 consultation", tone: "bg-green" },
 ];
 
 export const stack = [
@@ -102,7 +102,7 @@ export interface Project {
   domain: string;
   description: string;
   url: string;
-  initials: string;
+  art: "impact" | "school" | "coaching";
 }
 
 export const projects: Project[] = [
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     description:
       "Impact storytelling and clear digital action paths for a women-led social movement.",
     url: "https://redbrigade-lucknow.org/",
-    initials: "RB",
+    art: "impact",
   },
   {
     name: "Shishu Vidya Niketan",
@@ -122,7 +122,7 @@ export const projects: Project[] = [
     description:
       "A warm, parent-friendly digital home for academic programmes and admissions.",
     url: "https://www.shishuvidyaniketan.in/",
-    initials: "SVN",
+    art: "school",
   },
   {
     name: "Paramount Coaching",
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     description:
       "Course discovery, faculty credibility and student-first enquiry paths for aspirants.",
     url: "https://www.paramountcoaching.co.in/",
-    initials: "PC",
+    art: "coaching",
   },
 ];
 
