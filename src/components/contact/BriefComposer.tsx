@@ -78,15 +78,11 @@ export function BriefComposer() {
         event.preventDefault();
         send("whatsapp");
       }}
-      className="border border-line bg-surface p-6 sm:p-8"
     >
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor={`${id}-name`}
-            className="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted"
-          >
-            Your name <span className="text-accent-text">*</span>
+          <label htmlFor={`${id}-name`} className="label block text-ink-2">
+            Your name <span className="text-red-ink">*</span>
           </label>
           <input
             id={`${id}-name`}
@@ -100,15 +96,15 @@ export function BriefComposer() {
             aria-describedby={errors.name ? `${id}-name-error` : undefined}
             placeholder="Aarav Sharma"
             className={cn(
-              "mt-2 h-12 w-full border bg-bg px-3 text-base text-ink transition-colors duration-150 placeholder:text-ink-subtle",
-              errors.name ? "border-danger" : "border-line focus:border-accent",
+              "neu-inset mt-2 h-12 w-full rounded-xl px-3.5 text-base font-medium text-ink placeholder:text-ink-3",
+              errors.name && "border-danger",
             )}
           />
           {errors.name ? (
             <p
               id={`${id}-name-error`}
               role="alert"
-              className="mt-2 text-sm text-danger"
+              className="mt-2 text-sm font-semibold text-danger"
             >
               {errors.name}
             </p>
@@ -116,12 +112,9 @@ export function BriefComposer() {
         </div>
 
         <div>
-          <label
-            htmlFor={`${id}-business`}
-            className="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted"
-          >
+          <label htmlFor={`${id}-business`} className="label block text-ink-2">
             Business or organisation{" "}
-            <span className="text-ink-subtle">(optional)</span>
+            <span className="text-ink-3">(optional)</span>
           </label>
           <input
             id={`${id}-business`}
@@ -131,7 +124,7 @@ export function BriefComposer() {
             value={business}
             onChange={(event) => setBusiness(event.target.value)}
             placeholder="Sharma Foods Pvt Ltd"
-            className="mt-2 h-12 w-full border border-line bg-bg px-3 text-base text-ink transition-colors duration-150 placeholder:text-ink-subtle focus:border-accent"
+            className="neu-inset mt-2 h-12 w-full rounded-xl px-3.5 text-base font-medium text-ink placeholder:text-ink-3"
           />
         </div>
       </div>
@@ -140,10 +133,10 @@ export function BriefComposer() {
         className="mt-6"
         aria-describedby={errors.services ? `${id}-services-error` : undefined}
       >
-        <legend className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-          What do you need? <span className="text-accent-text">*</span>
+        <legend className="label text-ink-2">
+          What do you need? <span className="text-red-ink">*</span>
         </legend>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-3">
           {services.map((service) => {
             const active = selected.includes(service);
             return (
@@ -152,12 +145,7 @@ export function BriefComposer() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => toggle(service)}
-                className={cn(
-                  "inline-flex min-h-[44px] items-center gap-2 border px-3.5 font-mono text-xs uppercase tracking-[0.08em] transition-colors duration-150",
-                  active
-                    ? "border-accent bg-accent text-accent-ink"
-                    : "border-line text-ink-muted hover:border-line-strong hover:text-ink",
-                )}
+                className="neu flex min-h-[44px] items-center gap-2 rounded-full px-4 font-mono text-xs font-bold uppercase tracking-[0.08em] text-ink"
               >
                 {active ? (
                   <Check className="h-3.5 w-3.5" weight="bold" aria-hidden="true" />
@@ -171,7 +159,7 @@ export function BriefComposer() {
           <p
             id={`${id}-services-error`}
             role="alert"
-            className="mt-2 text-sm text-danger"
+            className="mt-2 text-sm font-semibold text-danger"
           >
             {errors.services}
           </p>
@@ -179,11 +167,8 @@ export function BriefComposer() {
       </fieldset>
 
       <div className="mt-6">
-        <label
-          htmlFor={`${id}-note`}
-          className="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted"
-        >
-          Short note <span className="text-ink-subtle">(optional)</span>
+        <label htmlFor={`${id}-note`} className="label block text-ink-2">
+          Short note <span className="text-ink-3">(optional)</span>
         </label>
         <textarea
           id={`${id}-note`}
@@ -193,9 +178,9 @@ export function BriefComposer() {
           onChange={(event) => setNote(event.target.value)}
           aria-describedby={`${id}-note-hint`}
           placeholder="A sentence or two about your project, timeline or budget."
-          className="mt-2 w-full border border-line bg-bg p-3 text-base leading-relaxed text-ink transition-colors duration-150 placeholder:text-ink-subtle focus:border-accent"
+          className="neu-inset mt-2 w-full rounded-xl p-3.5 text-base font-medium leading-relaxed text-ink placeholder:text-ink-3"
         />
-        <p id={`${id}-note-hint`} className="mt-2 text-xs text-ink-subtle">
+        <p id={`${id}-note-hint`} className="mt-2 text-xs font-medium text-ink-3">
           Your message opens in WhatsApp or your email app — nothing is stored
           on this site.
         </p>
@@ -219,7 +204,7 @@ export function BriefComposer() {
       <p
         role="status"
         aria-live="polite"
-        className="mt-4 min-h-[1.5rem] text-sm text-ink-muted"
+        className="mt-4 min-h-[1.5rem] text-sm font-medium text-ink-2"
       >
         {status}
       </p>

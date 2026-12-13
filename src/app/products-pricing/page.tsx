@@ -40,51 +40,56 @@ export const metadata: Metadata = {
 };
 
 const highlights = [
-  { icon: Check, label: "All prices in INR" },
-  { icon: ShieldCheck, label: "Secure Razorpay payment" },
-  { icon: ArrowUUpLeft, label: "Consultation fee credited toward your project" },
+  { icon: Check, label: "All prices in INR", color: "bg-white" },
+  { icon: ShieldCheck, label: "Secure Razorpay payment", color: "bg-yellow" },
+  {
+    icon: ArrowUUpLeft,
+    label: "Consultation fee credited toward your project",
+    color: "bg-pink",
+  },
 ];
 
 export default function ProductsPricingPage() {
   return (
     <>
-      <section className="pt-10 sm:pt-16 lg:pt-20">
-        <div className="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
-          <p
-            className="hero-enter font-mono text-xs uppercase tracking-[0.12em] text-ink-subtle"
+      <section className="px-4 pb-4 pt-8 sm:px-6 sm:pt-12 lg:px-8 lg:pt-16">
+        <div className="mx-auto w-full max-w-container">
+          <div
+            className="hero-enter flex flex-wrap items-center gap-3"
             style={cssVars({ "--enter-delay": "0ms" })}
           >
-            Products &amp; pricing
-          </p>
+            <span className="sticker bg-yellow">Products &amp; pricing</span>
+            <span className="label text-ink-3">Transparent · Up front</span>
+          </div>
+
           <h1
-            className="hero-enter mt-4 max-w-4xl text-[clamp(2.25rem,5vw,4.25rem)] font-extrabold leading-[1.04] tracking-[-0.035em]"
+            className="hero-enter display mt-6 text-[clamp(2.5rem,9vw,8rem)]"
             style={cssVars({ "--enter-delay": "80ms" })}
           >
-            Three ways to work together.
+            <span className="block">Three ways to</span>
+            <span className="serif-accent block text-[0.86em] text-red-ink">
+              work together.
+            </span>
           </h1>
+
           <p
-            className="hero-enter mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted sm:text-xl"
+            className="hero-enter glass-soft mt-6 max-w-2xl p-5 text-lg leading-relaxed text-ink-2 sm:p-6 sm:text-xl"
             style={cssVars({ "--enter-delay": "160ms" })}
           >
             Straightforward prices, listed up front. Pick what fits your
             business — or book a consultation if you want to talk through an
             idea first.
           </p>
+
           <ul
-            className="hero-enter mt-8 flex flex-wrap gap-2"
+            className="hero-enter mt-6 flex flex-wrap gap-3"
             style={cssVars({ "--enter-delay": "240ms" })}
           >
             {highlights.map((item) => {
               const Icon = item.icon;
               return (
-                <li
-                  key={item.label}
-                  className="inline-flex min-h-[44px] items-center gap-2 border border-line px-3.5 font-mono text-xs uppercase tracking-[0.08em] text-ink-muted"
-                >
-                  <Icon
-                    className="h-4 w-4 text-accent-text"
-                    aria-hidden="true"
-                  />
+                <li key={item.label} className={`sticker ${item.color}`}>
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                   {item.label}
                 </li>
               );

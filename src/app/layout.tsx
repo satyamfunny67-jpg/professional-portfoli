@@ -1,26 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter_Tight, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
-import { themeScript } from "@/lib/theme-script";
+import { revealScript } from "@/lib/reveal-script";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { RevealObserver } from "@/components/layout/RevealObserver";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 
-const display = Archivo({
+const sans = Inter_Tight({
   subsets: ["latin"],
   weight: "variable",
   display: "swap",
-  variable: "--font-display",
+  variable: "--font-sans",
 });
 
-const body = Space_Grotesk({
+const serif = Playfair_Display({
   subsets: ["latin"],
-  weight: "variable",
+  weight: ["400", "600"],
+  style: ["italic"],
   display: "swap",
-  variable: "--font-body",
+  variable: "--font-serif",
 });
 
 const mono = JetBrains_Mono({
@@ -89,10 +90,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
-    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
-  ],
+  themeColor: "#E9EBF0",
 };
 
 export default function RootLayout({
@@ -101,16 +99,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-IN" suppressHydrationWarning>
+    <html lang="en-IN">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: revealScript }} />
       </head>
-      <body
-        className={`${display.variable} ${body.variable} ${mono.variable}`}
-      >
+      <body className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+        <div className="bg-mesh" aria-hidden="true" />
+        <div className="bg-grid" aria-hidden="true" />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-accent focus:bg-bg focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.08em] focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:border-[3px] focus:border-ink focus:bg-yellow focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:tracking-[0.08em] focus:text-ink"
         >
           Skip to content
         </a>

@@ -18,40 +18,38 @@ export function StartProject({ index }: StartProjectProps) {
       title="Start a project"
       lead="Tell me what you need — pick a service, add a short note, and send it on WhatsApp or by email."
     >
-      <div className="mt-10 grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+      <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="glass p-6 sm:p-8 lg:col-span-7">
           <BriefComposer />
         </div>
 
         <aside className="lg:col-span-5">
-          <div className="border border-line bg-surface p-6 sm:p-8">
+          <div className="glass p-6 sm:p-8">
             <div className="flex items-center gap-4">
               <Image
                 src="/images/avatar.webp"
                 alt=""
                 width={96}
                 height={120}
-                className="h-16 w-[51px] shrink-0 border border-line object-cover"
+                className="h-16 w-[51px] shrink-0 rounded-xl border-2 border-ink object-cover"
               />
               <div>
-                <p className="font-display text-lg font-bold tracking-tight">
+                <p className="font-sans text-lg font-extrabold tracking-tight">
                   {site.name}
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                <p className="mt-1 text-sm leading-relaxed text-ink-2">
                   You talk directly to the person who builds it.
                 </p>
               </div>
             </div>
 
-            <dl className="mt-6 divide-y divide-line border-t border-line text-sm">
+            <dl className="mt-6 divide-y-2 divide-ink/15 border-t-2 border-ink text-sm">
               <div className="py-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
-                  Email
-                </dt>
+                <dt className="label text-ink-3">Email</dt>
                 <dd className="mt-1 flex items-center justify-between gap-3">
                   <a
                     href={`mailto:${site.contact.email}`}
-                    className="text-ink transition-colors duration-150 hover:text-accent-text [overflow-wrap:anywhere]"
+                    className="font-semibold text-ink transition-colors duration-150 hover:text-blue [overflow-wrap:anywhere]"
                   >
                     {site.contact.email}
                   </a>
@@ -62,38 +60,32 @@ export function StartProject({ index }: StartProjectProps) {
                 </dd>
               </div>
               <div className="py-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
-                  Phone
-                </dt>
+                <dt className="label text-ink-3">Phone</dt>
                 <dd className="mt-1">
                   <a
                     href={site.contact.phoneHref}
-                    className="text-ink transition-colors duration-150 hover:text-accent-text"
+                    className="font-semibold text-ink transition-colors duration-150 hover:text-blue"
                   >
                     {site.contact.phoneDisplay}
                   </a>
                 </dd>
               </div>
               <div className="py-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
-                  WhatsApp
-                </dt>
+                <dt className="label text-ink-3">WhatsApp</dt>
                 <dd className="mt-1">
                   <a
                     href={site.contact.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-ink transition-colors duration-150 hover:text-accent-text"
+                    className="font-semibold text-ink transition-colors duration-150 hover:text-blue"
                   >
                     wa.me/917992081882
                   </a>
                 </dd>
               </div>
               <div className="py-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
-                  Location
-                </dt>
-                <dd className="mt-1 text-ink">
+                <dt className="label text-ink-3">Location</dt>
+                <dd className="mt-1 font-semibold text-ink">
                   {site.location.city}, {site.location.region}{" "}
                   {site.location.postalCode}, {site.location.country}
                 </dd>

@@ -7,30 +7,28 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-surface pb-20">
-      <div className="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
+    <footer className="px-4 pb-28 pt-6 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-container">
+        <div className="glass grid gap-8 p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex min-h-[44px] items-center gap-3">
-              <Monogram className="h-9 w-9 shrink-0" />
-              <span className="font-display text-lg font-bold tracking-tight">
+              <Monogram className="h-10 w-10 shrink-0" />
+              <span className="font-sans text-lg font-extrabold tracking-tight">
                 {site.name}
               </span>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-muted">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-2">
               {site.description}
             </p>
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
-              Pages
-            </h2>
-            <ul className="mt-3">
+            <h2 className="label text-ink-3">Pages</h2>
+            <ul className="mt-2">
               <li>
                 <Link
                   href="/"
-                  className="inline-flex min-h-[44px] items-center text-sm text-ink-muted transition-colors duration-150 hover:text-ink"
+                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-ink-2 transition-colors duration-150 hover:text-ink"
                 >
                   Home
                 </Link>
@@ -38,7 +36,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/products-pricing"
-                  className="inline-flex min-h-[44px] items-center text-sm text-ink-muted transition-colors duration-150 hover:text-ink"
+                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-ink-2 transition-colors duration-150 hover:text-ink"
                 >
                   Products &amp; Pricing
                 </Link>
@@ -47,14 +45,12 @@ export function Footer() {
           </nav>
 
           <div className="lg:col-span-3">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
-              Contact
-            </h2>
-            <ul className="mt-3">
+            <h2 className="label text-ink-3">Contact</h2>
+            <ul className="mt-2">
               <li>
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="inline-flex min-h-[44px] items-center text-sm text-ink-muted transition-colors duration-150 hover:text-ink [overflow-wrap:anywhere]"
+                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-ink-2 transition-colors duration-150 hover:text-ink [overflow-wrap:anywhere]"
                 >
                   {site.contact.email}
                 </a>
@@ -62,7 +58,7 @@ export function Footer() {
               <li>
                 <a
                   href={site.contact.phoneHref}
-                  className="inline-flex min-h-[44px] items-center text-sm text-ink-muted transition-colors duration-150 hover:text-ink"
+                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-ink-2 transition-colors duration-150 hover:text-ink"
                 >
                   {site.contact.phoneDisplay}
                 </a>
@@ -72,7 +68,7 @@ export function Footer() {
                   href={site.contact.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center text-sm text-ink-muted transition-colors duration-150 hover:text-ink"
+                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-ink-2 transition-colors duration-150 hover:text-ink"
                 >
                   WhatsApp
                 </a>
@@ -81,14 +77,19 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
-              Follow
-            </h2>
+            <h2 className="label text-ink-3">Follow</h2>
             <SocialLinks className="mt-3" />
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-line py-6 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
+        <p
+          aria-hidden="true"
+          className="display mt-8 text-center text-[clamp(2.4rem,11.2vw,10.2rem)] leading-[0.85]"
+        >
+          Uttam Bhartiya
+        </p>
+
+        <div className="label mt-4 flex flex-col gap-2 text-center text-ink-3 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Uttam Bhartiya</p>
           <p>
             {site.location.city}, {site.location.region} {site.location.postalCode},{" "}

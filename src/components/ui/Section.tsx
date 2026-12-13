@@ -25,25 +25,22 @@ export function Section({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={cn("scroll-mt-16 border-t border-line py-16 sm:py-24", className)}
+      className={cn("scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8", className)}
     >
-      <div className="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
-        <Reveal className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-subtle">
-              <span className="text-accent-text">{index}</span>
-              <span aria-hidden="true"> / </span>
-              {eyebrow}
-            </p>
-            <h2
-              id={`${id}-heading`}
-              className="mt-3 text-[clamp(1.875rem,3.6vw,3rem)] font-extrabold leading-[1.06] tracking-[-0.03em]"
-            >
-              {title}
-            </h2>
-          </div>
+      <div className="mx-auto w-full max-w-container">
+        <Reveal>
+          <p className="flex flex-wrap items-center gap-3">
+            <span className="sticker bg-yellow">{index}</span>
+            <span className="label text-ink-3">{eyebrow}</span>
+          </p>
+          <h2
+            id={`${id}-heading`}
+            className="display mt-5 text-[clamp(2.5rem,8vw,7rem)]"
+          >
+            {title}
+          </h2>
           {lead ? (
-            <p className="max-w-xl text-base text-ink-muted sm:text-lg lg:col-span-5">
+            <p className="glass-soft mt-6 max-w-xl p-5 text-base leading-relaxed text-ink-2 sm:text-lg lg:ml-auto">
               {lead}
             </p>
           ) : null}

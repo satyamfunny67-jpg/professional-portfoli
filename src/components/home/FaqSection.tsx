@@ -13,16 +13,16 @@ export function FaqSection() {
       title="Questions"
       lead="Short answers to what clients usually ask before getting started."
     >
-      <div className="mt-10 grid gap-10 lg:grid-cols-12">
+      <div className="mt-10 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <Accordion items={homeFaqs} />
         </div>
         <aside className="lg:col-span-4">
-          <div className="border border-line bg-surface p-6">
-            <h3 className="font-display text-lg font-bold tracking-tight">
+          <div className="glass p-6">
+            <h3 className="font-sans text-xl font-extrabold tracking-tight">
               Still have a question?
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+            <p className="mt-2 text-sm leading-relaxed text-ink-2">
               Send it across — a quick message on WhatsApp or email is the
               fastest way to get a straight answer.
             </p>
@@ -38,7 +38,7 @@ export function FaqSection() {
                 href={mailtoHref("Question about your services")}
                 variant="ghost"
                 size="sm"
-                className="border-line"
+                className="[overflow-wrap:anywhere]"
               >
                 {site.contact.email}
               </ActionLink>

@@ -11,40 +11,47 @@ const whatsappIntro = whatsappHref(
 
 export function Hero() {
   return (
-    <section className="pt-10 sm:pt-16 lg:pt-20">
-      <div className="mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <p
-              className="hero-enter flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted"
-              style={cssVars({ "--enter-delay": "0ms" })}
-            >
-              <span className="h-2 w-2 bg-success" aria-hidden="true" />
-              Available for new projects
-            </p>
+    <section className="px-4 pb-4 pt-8 sm:px-6 sm:pt-12 lg:px-8 lg:pt-16">
+      <div className="mx-auto w-full max-w-container">
+        <div
+          className="hero-enter flex flex-wrap items-center gap-3"
+          style={cssVars({ "--enter-delay": "0ms" })}
+        >
+          <span className="sticker bg-white">
+            <span className="h-2.5 w-2.5 rounded-full bg-red" aria-hidden="true" />
+            Available for new projects
+          </span>
+          <span className="label text-ink-3">
+            Chitrakoot Dham, Uttar Pradesh — India
+          </span>
+        </div>
 
-            <h1
-              className="hero-enter mt-6 text-[clamp(2.5rem,5.4vw,4.75rem)] font-extrabold leading-[1.02] tracking-[-0.035em]"
-              style={cssVars({ "--enter-delay": "80ms" })}
-            >
-              Websites, apps and AI products built to{" "}
-              <span className="text-accent-text">win customers.</span>
-            </h1>
+        <h1
+          className="hero-enter display mt-6 text-[clamp(2.4rem,12.2vw,11.2rem)]"
+          style={cssVars({ "--enter-delay": "80ms" })}
+        >
+          <span className="block">Websites, apps</span>
+          <span className="block">&amp; AI products</span>
+          <span className="mt-3 block font-sans text-[0.42em] font-extrabold normal-case leading-[1.05] tracking-[-0.04em] sm:text-[0.46em]">
+            built to{" "}
+            <span className="serif-accent text-[1.3em] text-red-ink">
+              win customers.
+            </span>
+          </span>
+        </h1>
 
-            <p
-              className="hero-enter mt-6 max-w-xl text-lg leading-relaxed text-ink-muted sm:text-xl"
-              style={cssVars({ "--enter-delay": "160ms" })}
-            >
+        <div className="mt-8 grid gap-6 lg:mt-12 lg:grid-cols-12 lg:items-end">
+          <div
+            className="hero-enter lg:col-span-6"
+            style={cssVars({ "--enter-delay": "160ms" })}
+          >
+            <p className="glass-soft max-w-xl p-5 text-lg leading-relaxed text-ink-2 sm:p-6 sm:text-xl">
               I&rsquo;m {site.name} — a senior web developer, software engineer
               and UI/UX designer. I design and build custom websites,
               production web apps, Android systems and AI automation for
               businesses, schools, NGOs and founders.
             </p>
-
-            <div
-              className="hero-enter mt-8 flex flex-col gap-3 sm:flex-row"
-              style={cssVars({ "--enter-delay": "240ms" })}
-            >
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <ActionLink href="/products-pricing" size="lg">
                 See products &amp; pricing
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -55,71 +62,68 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 lg:col-span-5 lg:justify-between">
-            <div
-              className="hero-enter border border-line bg-surface"
-              style={cssVars({ "--enter-delay": "200ms" })}
-            >
-              <div className="flex items-start gap-5 p-5 sm:p-6">
+          <div
+            className="hero-enter lg:col-span-6"
+            style={cssVars({ "--enter-delay": "240ms" })}
+          >
+            <div className="glass relative p-5 sm:p-6">
+              <span className="sticker absolute -right-3 -top-4 -rotate-6 bg-yellow">
+                Senior engineer
+              </span>
+              <div className="flex items-start gap-5">
                 <Image
                   src="/images/avatar.webp"
                   alt="Illustrated portrait of Uttam Bhartiya"
                   width={480}
                   height={600}
                   priority
-                  className="h-28 w-[89px] shrink-0 border border-line object-cover"
+                  className="h-28 w-[89px] shrink-0 rounded-2xl border-[3px] border-ink object-cover shadow-[4px_4px_0_rgb(var(--ink))] sm:h-32 sm:w-[102px]"
                 />
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
-                    Profile
-                  </p>
-                  <h2 className="mt-1 font-display text-2xl font-bold tracking-tight">
+                  <p className="label text-ink-3">Profile</p>
+                  <h2 className="mt-1 font-sans text-2xl font-extrabold tracking-tight sm:text-3xl">
                     {site.name}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-2 sm:text-base">
                     Senior Web Developer, Software Engineer and UI/UX Designer.
                   </p>
                 </div>
               </div>
-              <dl className="divide-y divide-line border-t border-line text-sm">
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 px-5 py-3 sm:px-6">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
-                    Stack
-                  </dt>
-                  <dd>Next.js · React · TypeScript · Node.js</dd>
+              <dl className="mt-5 grid gap-4 border-t-2 border-ink pt-4 text-sm sm:grid-cols-3">
+                <div>
+                  <dt className="label text-ink-3">Stack</dt>
+                  <dd className="mt-1 font-semibold">
+                    Next.js · React · TypeScript · Node.js
+                  </dd>
                 </div>
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 px-5 py-3 sm:px-6">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
-                    Focus
-                  </dt>
-                  <dd>Websites · Web apps · Android · AI products</dd>
+                <div>
+                  <dt className="label text-ink-3">Focus</dt>
+                  <dd className="mt-1 font-semibold">
+                    Websites · Apps · Android · AI
+                  </dd>
                 </div>
-                <div className="grid grid-cols-[5.5rem_1fr] gap-4 px-5 py-3 sm:px-6">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
-                    Based in
-                  </dt>
-                  <dd>{site.location.city}, Uttar Pradesh, India</dd>
+                <div>
+                  <dt className="label text-ink-3">Based in</dt>
+                  <dd className="mt-1 font-semibold">
+                    Chitrakoot Dham (Karwi), UP
+                  </dd>
                 </div>
               </dl>
             </div>
-
-            <dl
-              className="hero-enter grid grid-cols-2 border-l border-t border-line"
-              style={cssVars({ "--enter-delay": "320ms" })}
-            >
-              {stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col border-b border-r border-line bg-bg p-4 sm:p-5">
-                  <dt className="order-2 mt-2 font-mono text-[11px] uppercase leading-relaxed tracking-[0.12em] text-ink-muted">
-                    {stat.label}
-                  </dt>
-                  <dd className="order-1 font-display text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl">
-                    {stat.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
+
+        <dl
+          className="hero-enter mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-6"
+          style={cssVars({ "--enter-delay": "320ms" })}
+        >
+          {stats.map((stat) => (
+            <div key={stat.label} className="neu rounded-2xl p-5">
+              <dt className="label text-ink-3">{stat.label}</dt>
+              <dd className="display mt-2 text-4xl sm:text-5xl">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

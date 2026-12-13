@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { ArrowRight, List, MagnifyingGlass, X } from "@phosphor-icons/react";
 import { Monogram } from "@/components/ui/Monogram";
 import { ActionLink } from "@/components/ui/ActionLink";
-import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const nav = [
@@ -39,20 +38,20 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-container items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div className="glass-bar mx-auto flex h-16 w-full max-w-container items-center justify-between gap-3 px-3 sm:px-5">
         <Link
           href="/"
           className="flex min-h-[44px] items-center gap-3"
           aria-label="Uttam Bhartiya — home"
         >
-          <Monogram className="h-9 w-9 shrink-0" />
-          <span className="font-display text-base font-bold tracking-tight">
+          <Monogram className="h-10 w-10 shrink-0" />
+          <span className="font-sans text-base font-extrabold tracking-tight sm:text-lg">
             Uttam Bhartiya
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden md:flex md:items-center md:gap-1">
+        <nav aria-label="Main" className="hidden md:flex md:items-center md:gap-2">
           {nav.map((item) => {
             const active = current === item.href;
             return (
@@ -61,35 +60,30 @@ export function Header() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex min-h-[44px] items-center px-3 font-mono text-xs uppercase tracking-[0.08em] transition-colors duration-150",
-                  active ? "text-ink" : "text-ink-muted hover:text-ink",
+                  "flex min-h-[44px] items-center rounded-full border-2 px-4 font-mono text-xs font-bold uppercase tracking-[0.08em] transition-colors duration-150",
+                  active
+                    ? "border-ink bg-yellow text-ink"
+                    : "border-transparent text-ink-2 hover:border-ink hover:bg-white",
                 )}
               >
                 {item.label}
-                {active ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-3 bottom-1.5 h-[2px] bg-accent"
-                  />
-                ) : null}
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event("ub:open-palette"))}
-            className="flex h-11 items-center gap-2 border border-line px-3 text-ink-muted transition-colors duration-150 hover:border-line-strong hover:text-ink"
+            className="neu flex h-11 items-center gap-2 rounded-full px-3.5 text-ink"
           >
             <MagnifyingGlass className="h-4 w-4" aria-hidden="true" />
             <span className="sr-only">Open quick actions</span>
-            <kbd className="hidden font-mono text-[11px] uppercase tracking-[0.08em] lg:inline">
+            <kbd className="hidden font-mono text-[11px] font-bold uppercase tracking-[0.08em] lg:inline">
               {shortcut}
             </kbd>
           </button>
-          <ThemeToggle />
           <ActionLink
             href="/products-pricing"
             size="sm"
@@ -103,7 +97,7 @@ export function Header() {
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex h-11 w-11 items-center justify-center border border-line text-ink md:hidden"
+            className="neu flex h-11 w-11 items-center justify-center rounded-full md:hidden"
           >
             {menuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -115,11 +109,11 @@ export function Header() {
       </div>
 
       {menuOpen ? (
-        <div id="mobile-nav" className="border-t border-line bg-bg md:hidden">
-          <nav
-            aria-label="Mobile"
-            className="mx-auto flex w-full max-w-container flex-col px-4 py-4 sm:px-6"
-          >
+        <div
+          id="mobile-nav"
+          className="glass mx-auto mt-3 w-full max-w-container p-4 md:hidden"
+        >
+          <nav aria-label="Mobile" className="flex flex-col gap-2">
             {nav.map((item) => {
               const active = current === item.href;
               return (
@@ -128,8 +122,10 @@ export function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex min-h-[48px] items-center justify-between border-b border-line font-mono text-xs uppercase tracking-[0.08em]",
-                    active ? "text-accent-text" : "text-ink",
+                    "flex min-h-[48px] items-center justify-between rounded-xl border-2 px-4 font-mono text-xs font-bold uppercase tracking-[0.08em]",
+                    active
+                      ? "border-ink bg-yellow text-ink"
+                      : "border-ink/25 bg-white/70 text-ink",
                   )}
                 >
                   {item.label}
@@ -137,7 +133,7 @@ export function Header() {
                 </Link>
               );
             })}
-            <ActionLink href="/products-pricing" size="md" className="mt-4 w-full">
+            <ActionLink href="/products-pricing" size="md" className="mt-2 w-full">
               Start a project
             </ActionLink>
           </nav>

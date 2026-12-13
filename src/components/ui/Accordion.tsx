@@ -10,14 +10,14 @@ export function Accordion({ items }: { items: Faq[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-line border-y border-line">
+    <div className="space-y-4">
       {items.map((item, index) => {
         const isOpen = open === index;
         const buttonId = `${baseId}-button-${index}`;
         const panelId = `${baseId}-panel-${index}`;
 
         return (
-          <div key={item.question}>
+          <div key={item.question} className="brutal overflow-hidden">
             <h3>
               <button
                 id={buttonId}
@@ -25,18 +25,25 @@ export function Accordion({ items }: { items: Faq[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : index)}
-                className="flex w-full items-start justify-between gap-6 py-5 text-left transition-colors duration-150 hover:text-accent-text"
+                className="flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6"
               >
-                <span className="font-display text-lg font-semibold leading-snug tracking-tight sm:text-xl">
+                <span className="font-sans text-lg font-extrabold leading-snug tracking-tight sm:text-xl">
                   {item.question}
                 </span>
-                <Plus
+                <span
                   className={cn(
-                    "mt-1 h-5 w-5 shrink-0 text-accent-text transition-transform duration-200 ease-out",
-                    isOpen && "rotate-45",
+                    "neu flex h-11 w-11 shrink-0 items-center justify-center rounded-full",
+                    isOpen && "is-pressed",
                   )}
                   aria-hidden="true"
-                />
+                >
+                  <Plus
+                    className={cn(
+                      "h-5 w-5 transition-transform duration-200 ease-out",
+                      isOpen && "rotate-45",
+                    )}
+                  />
+                </span>
               </button>
             </h3>
             <div
@@ -49,7 +56,7 @@ export function Accordion({ items }: { items: Faq[] }) {
               )}
             >
               <div className="overflow-hidden">
-                <p className="max-w-3xl pb-6 text-base leading-relaxed text-ink-muted">
+                <p className="border-t-[3px] border-ink px-5 py-5 text-base leading-relaxed text-ink-2 sm:px-6">
                   {item.answer}
                 </p>
               </div>

@@ -16,7 +16,7 @@ const icons = {
 
 export function SocialLinks({ className }: { className?: string }) {
   return (
-    <ul className={cn("flex flex-wrap items-center gap-2", className)}>
+    <ul className={cn("flex flex-wrap items-center gap-3", className)}>
       {site.socials.map((social) => {
         const Icon = icons[social.label as keyof typeof icons];
         return (
@@ -26,7 +26,7 @@ export function SocialLinks({ className }: { className?: string }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${social.label} (opens in a new tab)`}
-              className="flex h-11 w-11 items-center justify-center border border-line text-ink-muted transition-colors duration-150 hover:border-accent hover:text-accent-text"
+              className="neu flex h-12 w-12 items-center justify-center rounded-2xl text-ink"
             >
               <Icon className="h-5 w-5" aria-hidden="true" />
             </a>

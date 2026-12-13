@@ -4,13 +4,21 @@ export function Monogram({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 64 64"
-      className={cn("text-accent", className)}
+      className={cn("text-red", className)}
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="64" height="64" className="fill-current" />
+      <rect
+        x="1.5"
+        y="1.5"
+        width="61"
+        height="61"
+        rx="15"
+        className="fill-current stroke-ink"
+        strokeWidth="3"
+      />
       <g
-        className="stroke-accent-ink"
+        className="stroke-ink"
         fill="none"
         strokeWidth="6"
         strokeLinecap="butt"

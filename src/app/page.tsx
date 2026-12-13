@@ -91,9 +91,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Hero />
-      <div className="mt-12 sm:mt-16">
-        <Marquee items={stack} />
-      </div>
+      <Marquee items={stack} />
       <Capabilities />
       <Work />
       <Process />

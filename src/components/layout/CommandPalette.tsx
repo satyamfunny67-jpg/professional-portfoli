@@ -9,7 +9,6 @@ import {
   EnvelopeSimple,
   House,
   MagnifyingGlass,
-  Moon,
   PaperPlaneTilt,
   Phone,
   Question,
@@ -152,16 +151,6 @@ export function CommandPalette() {
           window.setTimeout(() => setCopied(false), 2000);
         },
       },
-      {
-        id: "theme",
-        group: "Preferences",
-        label: "Toggle colour theme",
-        keywords: "theme dark light mode colour",
-        icon: Moon,
-        run: () => {
-          window.dispatchEvent(new Event("ub:toggle-theme"));
-        },
-      },
     ];
   }, [router, copied]);
 
@@ -246,11 +235,11 @@ export function CommandPalette() {
       onClick={(event) => {
         if (event.target === dialogRef.current) close();
       }}
-      className="m-auto w-[min(92vw,38rem)] max-w-none border border-line-strong bg-surface p-0 text-ink backdrop:bg-black/70"
+      className="glass m-auto w-[min(92vw,40rem)] max-w-none p-0 text-ink backdrop:bg-ink/40 backdrop:backdrop-blur-sm"
     >
-      <div className="flex items-center gap-3 border-b border-line px-4">
+      <div className="flex items-center gap-3 border-b-2 border-ink px-4">
         <MagnifyingGlass
-          className="h-4 w-4 shrink-0 text-ink-subtle"
+          className="h-5 w-5 shrink-0 text-ink-2"
           aria-hidden="true"
         />
         <input
@@ -262,12 +251,12 @@ export function CommandPalette() {
           placeholder="Search pages and actions"
           aria-label="Search pages and actions"
           autoComplete="off"
-          className="h-14 w-full bg-transparent text-base outline-none placeholder:text-ink-subtle focus-visible:outline-none"
+          className="h-14 w-full bg-transparent text-base font-medium outline-none placeholder:text-ink-3 focus-visible:outline-none"
         />
         <button
           type="button"
           onClick={close}
-          className="border border-line px-2 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle transition-colors duration-150 hover:text-ink"
+          className="rounded-lg border-2 border-ink px-2 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-ink"
         >
           Esc
         </button>
@@ -282,7 +271,7 @@ export function CommandPalette() {
           {results.length} results
         </p>
         {results.length === 0 ? (
-          <p className="px-3 py-6 text-sm text-ink-muted">
+          <p className="px-3 py-6 text-sm font-medium text-ink-2">
             No matches. Try “pricing”, “whatsapp” or “email”.
           </p>
         ) : (
@@ -296,7 +285,7 @@ export function CommandPalette() {
                   {showGroup ? (
                     <p
                       aria-hidden="true"
-                      className="px-3 pb-1 pt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle"
+                      className="label px-3 pb-1 pt-3 text-ink-3"
                     >
                       {item.group}
                     </p>
@@ -307,17 +296,17 @@ export function CommandPalette() {
                     onMouseEnter={() => setActive(index)}
                     onClick={item.run}
                     className={cn(
-                      "flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm",
+                      "flex w-full items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-left text-sm font-semibold",
                       index === active
-                        ? "bg-surface-3 text-ink"
-                        : "text-ink-muted",
+                        ? "border-ink bg-yellow text-ink"
+                        : "border-transparent text-ink-2",
                     )}
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span className="flex-1">{item.label}</span>
                     {item.hint ? (
                       <ArrowUpRight
-                        className="h-3.5 w-3.5 text-ink-subtle"
+                        className="h-3.5 w-3.5 text-ink-3"
                         aria-hidden="true"
                       />
                     ) : null}
@@ -329,7 +318,7 @@ export function CommandPalette() {
         )}
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-t border-line px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle">
+      <div className="label flex items-center justify-between gap-4 border-t-2 border-ink px-4 py-2.5 text-ink-3">
         <span>↑↓ move · Enter open</span>
         <span>Esc close</span>
       </div>
