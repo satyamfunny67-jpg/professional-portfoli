@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 import { revealScript } from "@/lib/reveal-script";
@@ -7,15 +7,14 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { RevealObserver } from "@/components/layout/RevealObserver";
 
-const display = Playfair_Display({
+const display = Space_Grotesk({
   subsets: ["latin"],
   weight: "variable",
-  style: ["normal", "italic"],
   display: "swap",
   variable: "--font-display",
 });
 
-const sans = Inter({
+const sans = DM_Sans({
   subsets: ["latin"],
   weight: "variable",
   display: "swap",
@@ -88,7 +87,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FFFFFF",
+  themeColor: "#0B0B10",
 };
 
 export default function RootLayout({
@@ -106,7 +105,7 @@ export default function RootLayout({
       >
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:border-2 focus:border-ink focus:bg-paper focus:px-5 focus:py-3 focus:font-mono focus:text-xs focus:font-medium focus:uppercase focus:tracking-[0.12em] focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-accent focus:bg-bg focus:px-5 focus:py-3 focus:font-mono focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-accent"
         >
           Skip to content
         </a>

@@ -1,37 +1,84 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { projects, type Project } from "@/data/site";
-import { cn } from "@/lib/utils";
+import { projects } from "@/data/site";
 
-const coverTones = ["tone-invert", "bg-muted", ""];
-
-function ProjectCover({
-  project,
+function ProjectSchematic({
   index,
+  initials,
 }: {
-  project: Project;
   index: number;
+  initials: string;
 }) {
+  const size = initials.length > 2 ? 34 : 44;
+  const x = index === 0 ? 245 : index === 1 ? 160 : 55;
+  const y = index === 1 ? 164 : 138;
+
   return (
-    <div
-      aria-hidden="true"
-      className={cn(
-        "card relative flex aspect-[4/5] flex-col overflow-hidden",
-        coverTones[index % coverTones.length],
-      )}
-    >
-      <div className="flex items-center justify-between border-b border-hairline px-5 py-3.5">
-        <span className="label text-ink-3">{project.domain}</span>
-        <span className="h-2.5 w-2.5 rounded-full border border-ink" />
-      </div>
-      <p className="display-xl m-auto px-4 text-center leading-none">
-        {project.initials}
-      </p>
-      <p className="label border-t border-hairline px-5 py-3.5 text-ink-3">
-        {project.category}
-      </p>
-    </div>
+    <svg viewBox="0 0 320 240" className="h-full w-full" aria-hidden="true">
+      <rect
+        x="0.5"
+        y="0.5"
+        width="319"
+        height="239"
+        className="fill-bg stroke-line"
+      />
+      <line x1="0" y1="28" x2="320" y2="28" className="stroke-line" />
+      <rect x="12" y="10" width="8" height="8" className="fill-none stroke-accent" />
+      <rect x="26" y="10" width="8" height="8" className="fill-none stroke-line-strong" />
+      <rect x="40" y="10" width="8" height="8" className="fill-none stroke-line-strong" />
+      <text
+        x="308"
+        y="18"
+        textAnchor="end"
+        className="fill-text-3 font-mono text-[9px] uppercase tracking-[0.12em]"
+      >
+        FIG. 0{index + 1}
+      </text>
+
+      {index === 0 ? (
+        <g className="fill-none stroke-line-strong">
+          <rect x="20" y="48" width="150" height="14" />
+          <rect x="20" y="70" width="110" height="14" />
+          <rect x="20" y="100" width="130" height="6" />
+          <rect x="20" y="114" width="100" height="6" />
+          <rect x="20" y="128" width="120" height="6" />
+          <rect x="20" y="176" width="70" height="22" className="stroke-accent" />
+          <rect x="190" y="48" width="110" height="150" />
+        </g>
+      ) : null}
+
+      {index === 1 ? (
+        <g className="fill-none stroke-line-strong">
+          <rect x="20" y="48" width="280" height="14" />
+          <rect x="20" y="70" width="200" height="14" />
+          <rect x="20" y="104" width="84" height="94" />
+          <rect x="118" y="104" width="84" height="94" />
+          <rect x="216" y="104" width="84" height="94" />
+        </g>
+      ) : null}
+
+      {index === 2 ? (
+        <g className="fill-none stroke-line-strong">
+          <rect x="20" y="48" width="70" height="150" />
+          <rect x="104" y="48" width="196" height="22" />
+          <rect x="104" y="80" width="196" height="22" />
+          <rect x="104" y="112" width="196" height="22" />
+          <rect x="104" y="144" width="196" height="22" />
+          <rect x="104" y="176" width="90" height="22" className="stroke-accent" />
+        </g>
+      ) : null}
+
+      <text
+        x={x}
+        y={y}
+        textAnchor="middle"
+        fontSize={size}
+        className="fill-accent font-display font-bold"
+      >
+        {initials}
+      </text>
+    </svg>
   );
 }
 
@@ -44,35 +91,35 @@ export function Work() {
       title="Three live client sites"
       lead="Real projects in production — an NGO platform, a school portal and a coaching institute. Each one designed and built end to end."
     >
-      <div className="mx-auto mt-10 grid max-w-5xl gap-8 lg:grid-cols-3 lg:gap-6">
+      <div className="mt-10 grid gap-4 lg:grid-cols-3">
         {projects.map((project, index) => (
           <Reveal key={project.name} delay={index * 80}>
             <a
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mx-auto block w-full max-w-[21rem] lg:max-w-none"
+              className="hud-panel group flex h-full flex-col"
             >
-              <ProjectCover project={project} index={index} />
-              <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-ink pt-3">
-                <h3 className="display-sm group-hover:underline group-hover:underline-offset-4">
+              <div className="aspect-[4/3] border-b border-line">
+                <ProjectSchematic index={index} initials={project.initials} />
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="hud-label">CASE-0{index + 1}</span>
+                  <span className="hud-label">{project.category}</span>
+                </div>
+                <h3 className="mt-3 font-display text-xl font-semibold tracking-tight transition-colors duration-150 group-hover:text-accent">
                   {project.name}
                 </h3>
-                <span className="label shrink-0 text-ink-3">
-                  {String(index + 1).padStart(2, "0")}
+                <p className="mt-2 text-sm leading-relaxed text-text-3">
+                  {project.description}
+                </p>
+                <span className="hud-label mt-auto inline-flex items-center gap-2 pt-5 text-accent">
+                  View live site
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </span>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-ink-2">
-                {project.description}
-              </p>
-              <span className="label mt-3 inline-flex items-center gap-2">
-                View live site
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </span>
             </a>
           </Reveal>
         ))}

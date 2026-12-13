@@ -8,22 +8,22 @@ const columns = [
 
 export function CompareTable() {
   return (
-    <div className="mx-auto mt-10 max-w-5xl border-t border-ink lg:mt-14">
+    <div className="hud-panel mt-10 overflow-x-auto">
       <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">
           Comparison of the Custom Website Build, Catalogue Website and 1-on-1
           Consultation
         </caption>
         <thead className="hidden md:table-header-group">
-          <tr className="border-b border-ink">
-            <th scope="col" className="label w-[14rem] py-4 pr-4 text-ink-3">
+          <tr className="border-b border-line">
+            <th scope="col" className="hud-label w-[14rem] px-5 py-4">
               Criterion
             </th>
             {columns.map((column) => (
               <th
                 key={column.key}
                 scope="col"
-                className="py-4 pr-4 font-display text-lg font-medium"
+                className="px-5 py-4 font-display text-base font-semibold"
               >
                 {column.label}
               </th>
@@ -34,20 +34,20 @@ export function CompareTable() {
           {comparison.map((row) => (
             <tr
               key={row.criterion}
-              className="block border-b border-hairline md:table-row"
+              className="block border-b border-line last:border-b-0 md:table-row"
             >
               <th
                 scope="row"
-                className="label block py-3 text-ink-3 md:table-cell md:py-5 md:pr-4"
+                className="hud-label block px-5 pt-4 text-accent md:table-cell md:py-4"
               >
                 {row.criterion}
               </th>
               {columns.map((column) => (
                 <td
                   key={column.key}
-                  className="block pb-3 md:table-cell md:py-5 md:pr-4"
+                  className="block px-5 pb-3 md:table-cell md:py-4"
                 >
-                  <span className="label mb-1 block text-ink-3 md:hidden">
+                  <span className="hud-label mb-1 block md:hidden">
                     {column.label}
                   </span>
                   {row[column.key]}

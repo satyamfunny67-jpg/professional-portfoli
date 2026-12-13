@@ -57,18 +57,21 @@ export function ProductsPreview() {
       title="Three ways to work together"
       lead="Straightforward prices, listed up front. The pricing page has the full breakdown."
     >
-      <div className="mx-auto mt-10 grid max-w-5xl gap-6 lg:grid-cols-3">
+      <div className="mx-auto mt-10 grid max-w-5xl gap-4 lg:grid-cols-3">
         {preview.map((item, index) => (
           <Reveal
             key={item.id}
             delay={index * 60}
             className={cn(
-              "card relative mx-auto flex min-h-[26rem] w-full max-w-[21rem] flex-col p-6 lg:max-w-none",
-              index === 0 && "tone-invert",
+              "hud-panel relative flex min-h-[26rem] flex-col p-6",
+              index === 0 && "hud-panel-accent",
             )}
           >
-            <p className="label text-ink-3">{item.label}</p>
-            <h3 className="display-sm mt-3">
+            <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
+              <span className="hud-label">PLAN-0{index + 1}</span>
+              <span className="hud-label text-accent">{item.label}</span>
+            </div>
+            <h3 className="mt-5 font-display text-xl font-semibold tracking-tight">
               <Link
                 href={`/products-pricing/#${item.id}`}
                 className="after:absolute after:inset-0 focus-visible:outline-none"
@@ -76,16 +79,18 @@ export function ProductsPreview() {
                 {item.name}
               </Link>
             </h3>
-            <p className="mt-4 flex flex-wrap items-baseline gap-2 border-y border-hairline py-4">
-              <span className="display-md">{item.price}</span>
-              <span className="label text-ink-3">{item.suffix}</span>
+            <p className="mt-4 flex flex-wrap items-baseline gap-2">
+              <span className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                {item.price}
+              </span>
+              <span className="hud-label">{item.suffix}</span>
             </p>
-            <p className="label mt-2 text-ink-3">{item.note}</p>
-            <ul className="mb-6 mt-4 space-y-2 text-sm text-ink-2">
+            <p className="hud-label mt-2">{item.note}</p>
+            <ul className="mb-6 mt-5 space-y-2.5 text-sm text-text-2">
               {item.points.map((point) => (
                 <li key={point} className="flex items-start gap-3">
                   <Check
-                    className="mt-1 h-3.5 w-3.5 shrink-0"
+                    className="mt-1 h-3.5 w-3.5 shrink-0 text-accent"
                     aria-hidden="true"
                   />
                   {point}
@@ -94,7 +99,7 @@ export function ProductsPreview() {
             </ul>
             <span
               aria-hidden="true"
-              className="label mt-auto inline-flex items-center gap-2"
+              className="hud-label mt-auto inline-flex items-center gap-2 text-accent"
             >
               View details
               <ArrowRight className="h-3.5 w-3.5" />
@@ -103,8 +108,8 @@ export function ProductsPreview() {
         ))}
       </div>
 
-      <div className="mt-8 text-center">
-        <ActionLink href="/products-pricing" variant="outline">
+      <div className="mt-8">
+        <ActionLink href="/products-pricing" variant="secondary">
           Compare all products
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </ActionLink>

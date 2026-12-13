@@ -10,14 +10,14 @@ export function Accordion({ items }: { items: Faq[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="border-t border-ink">
+    <div className="border-t border-line">
       {items.map((item, index) => {
         const isOpen = open === index;
         const buttonId = `${baseId}-button-${index}`;
         const panelId = `${baseId}-panel-${index}`;
 
         return (
-          <div key={item.question} className="border-b border-hairline">
+          <div key={item.question} className="border-b border-line">
             <h3>
               <button
                 id={buttonId}
@@ -25,13 +25,19 @@ export function Accordion({ items }: { items: Faq[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : index)}
-                className="flex w-full items-start justify-between gap-6 py-6 text-left"
+                className="flex w-full items-start justify-between gap-6 py-5 text-left"
               >
-                <span className="display-sm">{item.question}</span>
-                <Plus
-                  className={cn("mt-1 h-5 w-5 shrink-0", isOpen && "rotate-45")}
+                <span className="font-display text-lg font-semibold leading-snug sm:text-xl">
+                  {item.question}
+                </span>
+                <span
                   aria-hidden="true"
-                />
+                  className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border border-line-strong text-accent"
+                >
+                  <Plus
+                    className={cn("h-4 w-4", isOpen && "rotate-45")}
+                  />
+                </span>
               </button>
             </h3>
             <div
@@ -44,7 +50,7 @@ export function Accordion({ items }: { items: Faq[] }) {
               )}
             >
               <div className="overflow-hidden">
-                <p className="max-w-[42rem] pb-6 leading-relaxed text-ink-2">
+                <p className="max-w-[44rem] pb-5 leading-relaxed text-text-2">
                   {item.answer}
                 </p>
               </div>

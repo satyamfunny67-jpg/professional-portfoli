@@ -1,11 +1,12 @@
 import { Hero } from "@/components/home/Hero";
+import { Marquee } from "@/components/ui/Marquee";
 import { Capabilities } from "@/components/home/Capabilities";
 import { Work } from "@/components/home/Work";
 import { Process } from "@/components/home/Process";
 import { ProductsPreview } from "@/components/home/ProductsPreview";
 import { FaqSection } from "@/components/home/FaqSection";
 import { StartProject } from "@/components/contact/StartProject";
-import { products, site } from "@/data/site";
+import { products, site, stack } from "@/data/site";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -90,6 +91,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Hero />
+      <Marquee items={stack} />
       <Capabilities />
       <Work />
       <Process />

@@ -43,25 +43,25 @@ const highlights = [
 export default function ProductsPricingPage() {
   return (
     <>
-      <section className="px-5 pb-14 pt-10 text-center sm:px-8 sm:pb-20 sm:pt-14 lg:px-12 lg:pb-24 lg:pt-20">
+      <section className="px-5 pb-12 pt-10 sm:px-8 lg:px-12 lg:pb-16 lg:pt-14">
         <div className="mx-auto w-full max-w-container">
           <p
-            className="hero-enter label text-ink-2"
+            className="hud-label hero-enter"
             style={cssVars({ "--enter-delay": "0ms" })}
           >
             Products &amp; pricing
           </p>
 
           <h1
-            className="hero-enter display-xl mx-auto mt-6 max-w-[14ch] sm:mt-8"
+            className="hero-enter mt-5 max-w-3xl font-display text-[clamp(2.5rem,5.2vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.03em]"
             style={cssVars({ "--enter-delay": "80ms" })}
           >
             Three ways to{" "}
-            <em className="italic font-normal">work together.</em>
+            <span className="text-accent">work together.</span>
           </h1>
 
           <p
-            className="hero-enter lead mx-auto mt-6 max-w-2xl text-ink-2"
+            className="hero-enter lead mt-6 max-w-2xl text-text-2"
             style={cssVars({ "--enter-delay": "160ms" })}
           >
             Straightforward prices, listed up front. Pick what fits your
@@ -70,7 +70,7 @@ export default function ProductsPricingPage() {
           </p>
 
           <ul
-            className="hero-enter mt-6 flex flex-wrap justify-center gap-2"
+            className="hero-enter mt-6 flex flex-wrap gap-2"
             style={cssVars({ "--enter-delay": "240ms" })}
           >
             {highlights.map((item) => (
@@ -85,7 +85,7 @@ export default function ProductsPricingPage() {
       <section
         id="products"
         aria-label="Products"
-        className="border-t border-hairline px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:px-12 lg:pb-24 lg:pt-20"
+        className="border-t border-line px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
       >
         <div className="mx-auto w-full max-w-container">
           <PricingCards />

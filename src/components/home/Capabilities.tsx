@@ -24,28 +24,35 @@ export function Capabilities() {
       title="What I build"
       lead="Design and engineering under one roof — from the first wireframe to the deployed product."
     >
-      <div className="mx-auto mt-10 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {capabilities.map((capability, index) => {
           const Icon = icons[capability.id as keyof typeof icons];
           return (
             <Reveal
               key={capability.id}
               delay={index * 60}
-              className="card mx-auto flex min-h-[20rem] w-full max-w-[19rem] flex-col p-5 sm:p-6"
+              className="hud-panel flex min-h-[20rem] flex-col p-5"
             >
-              <div className="flex items-start justify-between">
-                <span className="label text-ink-3">
-                  {String(index + 1).padStart(2, "0")}
+              <div className="flex items-center justify-between border-b border-line pb-3">
+                <span className="hud-label">
+                  MOD-{String(index + 1).padStart(2, "0")}
                 </span>
-                <Icon className="h-6 w-6" aria-hidden="true" />
+                <Icon className="h-5 w-5 text-accent" aria-hidden="true" />
               </div>
-              <h3 className="display-sm mt-6">{capability.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-2">
+              <h3 className="mt-5 font-display text-xl font-semibold tracking-tight">
+                {capability.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-3">
                 {capability.description}
               </p>
-              <ul className="label mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-4 text-ink-3">
+              <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
                 {capability.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
+                  <li
+                    key={tag}
+                    className="border border-line px-2 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-text-3"
+                  >
+                    {tag}
+                  </li>
                 ))}
               </ul>
             </Reveal>

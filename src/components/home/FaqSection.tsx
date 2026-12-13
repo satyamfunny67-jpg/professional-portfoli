@@ -13,29 +13,34 @@ export function FaqSection() {
       title="Questions"
       lead="Short answers to what clients usually ask before getting started."
     >
-      <div className="mx-auto mt-10 max-w-3xl">
-        <Accordion items={homeFaqs} />
-        <div className="mt-10 text-center">
-          <p className="text-ink-2">
-            Still have a question? Send it across — a quick message on WhatsApp
-            or email is the fastest way to get a straight answer.
+      <div className="mt-10 grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h3 className="font-display text-xl font-semibold tracking-tight">
+            Still have a question?
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-text-3">
+            Send it across — a quick message on WhatsApp or email is the
+            fastest way to get a straight answer.
           </p>
-          <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:flex-col">
             <ActionLink
               href={site.contact.whatsapp}
-              variant="outline"
+              variant="secondary"
               size="sm"
             >
               Ask on WhatsApp
             </ActionLink>
             <ActionLink
               href={mailtoHref("Question about your services")}
-              variant="outline"
+              variant="secondary"
               size="sm"
             >
               Send an email
             </ActionLink>
           </div>
+        </div>
+        <div className="lg:col-span-8">
+          <Accordion items={homeFaqs} />
         </div>
       </div>
     </Section>

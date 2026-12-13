@@ -25,7 +25,7 @@ export function CopyButton({ text, label = "Copy email address" }: CopyButtonPro
       type="button"
       onClick={copy}
       aria-label={copied ? "Copied" : label}
-      className="label flex min-h-[44px] shrink-0 items-center rounded-full border border-ink px-4 text-ink hover:bg-ink hover:text-paper"
+      className="hud-label flex min-h-[44px] shrink-0 items-center border border-line-strong px-3 text-text transition-colors duration-150 hover:border-accent hover:text-accent"
     >
       {copied ? "Copied" : "Copy"}
       <span className="sr-only" aria-live="polite">

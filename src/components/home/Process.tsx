@@ -11,23 +11,23 @@ export function Process() {
       title="How a project runs"
       lead="A clear path from the first conversation to the handover — you always know what comes next."
     >
-      <ol className="mx-auto mt-10 max-w-5xl border-t border-ink">
+      <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {process.map((item, index) => (
-          <li key={item.step} className="border-b border-hairline">
-            <Reveal
-              delay={index * 60}
-              className="grid gap-2 py-5 lg:grid-cols-12 lg:items-baseline lg:gap-6"
-            >
-              <span aria-hidden="true" className="display-md lg:col-span-1">
-                {item.step}
-              </span>
-              <h3 className="display-sm lg:col-span-4">
-                {item.title}
-                <span className="label mt-1 block text-ink-3">
-                  {item.subtitle}
+          <li key={item.step}>
+            <Reveal delay={index * 60} className="hud-panel flex h-full flex-col p-5">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-accent font-mono text-xs font-semibold text-accent">
+                  {item.step}
                 </span>
+                <span className="h-px flex-1 bg-line" aria-hidden="true" />
+                <span className="hud-label">{item.subtitle}</span>
+              </div>
+              <h3 className="mt-5 font-display text-xl font-semibold tracking-tight">
+                {item.title}
               </h3>
-              <p className="text-ink-2 lg:col-span-7">{item.description}</p>
+              <p className="mt-2 text-sm leading-relaxed text-text-3">
+                {item.description}
+              </p>
             </Reveal>
           </li>
         ))}
