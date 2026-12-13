@@ -75,12 +75,9 @@ const nextConfig = {
       },
     ];
   },
+  // The home page is app/page.tsx (v2). The old portfolio.html rewrite is removed.
   async rewrites() {
-    return {
-      beforeFiles: [
-        { source: '/', destination: '/portfolio.html' }
-      ]
-    };
+    return [];
   }
 };
 export default nextConfig;
