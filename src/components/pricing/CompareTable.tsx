@@ -8,39 +8,45 @@ const columns = [
 
 export function CompareTable() {
   return (
-    <div className="brutal mt-10 overflow-hidden">
+    <div className="mx-auto mt-10 max-w-5xl border-t border-ink lg:mt-14">
       <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">
           Comparison of the Custom Website Build, Catalogue Website and 1-on-1
           Consultation
         </caption>
         <thead className="hidden md:table-header-group">
-          <tr className="border-b-[3px] border-ink bg-yellow">
-            <th scope="col" className="label w-[14rem] p-4 text-ink">
+          <tr className="border-b border-ink">
+            <th scope="col" className="label w-[14rem] py-4 pr-4 text-ink-3">
               Criterion
             </th>
             {columns.map((column) => (
               <th
                 key={column.key}
                 scope="col"
-                className="p-4 font-sans text-base font-extrabold tracking-tight"
+                className="py-4 pr-4 font-display text-lg font-medium"
               >
                 {column.label}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y-2 divide-ink">
+        <tbody>
           {comparison.map((row) => (
-            <tr key={row.criterion} className="block md:table-row">
+            <tr
+              key={row.criterion}
+              className="block border-b border-hairline md:table-row"
+            >
               <th
                 scope="row"
-                className="label block bg-ink px-4 py-3 text-white md:table-cell md:bg-paper-2 md:p-4 md:text-ink"
+                className="label block py-3 text-ink-3 md:table-cell md:py-5 md:pr-4"
               >
                 {row.criterion}
               </th>
               {columns.map((column) => (
-                <td key={column.key} className="block px-4 py-3 md:table-cell md:p-4">
+                <td
+                  key={column.key}
+                  className="block pb-3 md:table-cell md:py-5 md:pr-4"
+                >
                   <span className="label mb-1 block text-ink-3 md:hidden">
                     {column.label}
                   </span>

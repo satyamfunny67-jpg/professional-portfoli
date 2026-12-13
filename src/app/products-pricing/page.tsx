@@ -1,9 +1,4 @@
 import type { Metadata } from "next";
-import {
-  ArrowUUpLeft,
-  Check,
-  ShieldCheck,
-} from "@phosphor-icons/react/dist/ssr";
 import { PricingCards } from "@/components/pricing/PricingCards";
 import { CompareTable } from "@/components/pricing/CompareTable";
 import { ConsultationSteps } from "@/components/pricing/ConsultationSteps";
@@ -40,40 +35,33 @@ export const metadata: Metadata = {
 };
 
 const highlights = [
-  { icon: Check, label: "All prices in INR", color: "bg-white" },
-  { icon: ShieldCheck, label: "Secure Razorpay payment", color: "bg-yellow" },
-  {
-    icon: ArrowUUpLeft,
-    label: "Consultation fee credited toward your project",
-    color: "bg-pink",
-  },
+  "All prices in INR",
+  "Secure Razorpay payment",
+  "Consultation fee credited toward your project",
 ];
 
 export default function ProductsPricingPage() {
   return (
     <>
-      <section className="px-4 pb-4 pt-8 sm:px-6 sm:pt-12 lg:px-8 lg:pt-16">
+      <section className="px-5 pb-14 pt-10 text-center sm:px-8 sm:pb-20 sm:pt-14 lg:px-12 lg:pb-24 lg:pt-20">
         <div className="mx-auto w-full max-w-container">
-          <div
-            className="hero-enter flex flex-wrap items-center gap-3"
+          <p
+            className="hero-enter label text-ink-2"
             style={cssVars({ "--enter-delay": "0ms" })}
           >
-            <span className="sticker bg-yellow">Products &amp; pricing</span>
-            <span className="label text-ink-3">Transparent · Up front</span>
-          </div>
+            Products &amp; pricing
+          </p>
 
           <h1
-            className="hero-enter display mt-6 text-[clamp(2.5rem,9vw,8rem)]"
+            className="hero-enter display-xl mx-auto mt-6 max-w-[14ch] sm:mt-8"
             style={cssVars({ "--enter-delay": "80ms" })}
           >
-            <span className="block">Three ways to</span>
-            <span className="serif-accent block text-[0.86em] text-red-ink">
-              work together.
-            </span>
+            Three ways to{" "}
+            <em className="italic font-normal">work together.</em>
           </h1>
 
           <p
-            className="hero-enter glass-soft mt-6 max-w-2xl p-5 text-lg leading-relaxed text-ink-2 sm:p-6 sm:text-xl"
+            className="hero-enter lead mx-auto mt-6 max-w-2xl text-ink-2"
             style={cssVars({ "--enter-delay": "160ms" })}
           >
             Straightforward prices, listed up front. Pick what fits your
@@ -82,26 +70,25 @@ export default function ProductsPricingPage() {
           </p>
 
           <ul
-            className="hero-enter mt-6 flex flex-wrap gap-3"
+            className="hero-enter mt-6 flex flex-wrap justify-center gap-2"
             style={cssVars({ "--enter-delay": "240ms" })}
           >
-            {highlights.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li key={item.label} className={`sticker ${item.color}`}>
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                  {item.label}
-                </li>
-              );
-            })}
+            {highlights.map((item) => (
+              <li key={item} className="chip">
+                {item}
+              </li>
+            ))}
           </ul>
+        </div>
+      </section>
 
-          <div
-            className="hero-enter mt-12"
-            style={cssVars({ "--enter-delay": "320ms" })}
-          >
-            <PricingCards />
-          </div>
+      <section
+        id="products"
+        aria-label="Products"
+        className="border-t border-hairline px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:px-12 lg:pb-24 lg:pt-20"
+      >
+        <div className="mx-auto w-full max-w-container">
+          <PricingCards />
         </div>
       </section>
 
@@ -119,7 +106,7 @@ export default function ProductsPricingPage() {
         id="how-it-works"
         index="02"
         eyebrow="Consultation"
-        title="How the 1-on-1 session works"
+        title="How the session works"
         lead="Thirty focused minutes with the engineer who would build your project."
       >
         <ConsultationSteps />

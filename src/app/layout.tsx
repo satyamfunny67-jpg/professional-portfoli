@@ -1,27 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 import { revealScript } from "@/lib/reveal-script";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { RevealObserver } from "@/components/layout/RevealObserver";
-import { CommandPalette } from "@/components/layout/CommandPalette";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 
-const sans = Inter_Tight({
+const display = Playfair_Display({
+  subsets: ["latin"],
+  weight: "variable",
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-display",
+});
+
+const sans = Inter({
   subsets: ["latin"],
   weight: "variable",
   display: "swap",
   variable: "--font-sans",
-});
-
-const serif = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  style: ["italic"],
-  display: "swap",
-  variable: "--font-serif",
 });
 
 const mono = JetBrains_Mono({
@@ -90,7 +88,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#E9EBF0",
+  themeColor: "#FFFFFF",
 };
 
 export default function RootLayout({
@@ -103,20 +101,18 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: revealScript }} />
       </head>
-      <body className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
-        <div className="bg-mesh" aria-hidden="true" />
-        <div className="bg-grid" aria-hidden="true" />
+      <body
+        className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      >
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:border-[3px] focus:border-ink focus:bg-yellow focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:tracking-[0.08em] focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:border-2 focus:border-ink focus:bg-paper focus:px-5 focus:py-3 focus:font-mono focus:text-xs focus:font-medium focus:uppercase focus:tracking-[0.12em] focus:text-ink"
         >
           Skip to content
         </a>
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <WhatsAppButton />
-        <CommandPalette />
         <RevealObserver />
       </body>
     </html>

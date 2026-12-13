@@ -10,14 +10,14 @@ export function Accordion({ items }: { items: Faq[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="space-y-4">
+    <div className="border-t border-ink">
       {items.map((item, index) => {
         const isOpen = open === index;
         const buttonId = `${baseId}-button-${index}`;
         const panelId = `${baseId}-panel-${index}`;
 
         return (
-          <div key={item.question} className="brutal overflow-hidden">
+          <div key={item.question} className="border-b border-hairline">
             <h3>
               <button
                 id={buttonId}
@@ -25,25 +25,13 @@ export function Accordion({ items }: { items: Faq[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : index)}
-                className="flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6"
+                className="flex w-full items-start justify-between gap-6 py-6 text-left"
               >
-                <span className="font-sans text-lg font-extrabold leading-snug tracking-tight sm:text-xl">
-                  {item.question}
-                </span>
-                <span
-                  className={cn(
-                    "neu flex h-11 w-11 shrink-0 items-center justify-center rounded-full",
-                    isOpen && "is-pressed",
-                  )}
+                <span className="display-sm">{item.question}</span>
+                <Plus
+                  className={cn("mt-1 h-5 w-5 shrink-0", isOpen && "rotate-45")}
                   aria-hidden="true"
-                >
-                  <Plus
-                    className={cn(
-                      "h-5 w-5 transition-transform duration-200 ease-out",
-                      isOpen && "rotate-45",
-                    )}
-                  />
-                </span>
+                />
               </button>
             </h3>
             <div
@@ -51,12 +39,12 @@ export function Accordion({ items }: { items: Faq[] }) {
               role="region"
               aria-labelledby={buttonId}
               className={cn(
-                "grid transition-[grid-template-rows,visibility] duration-300 ease-out",
+                "grid",
                 isOpen ? "grid-rows-[1fr] visible" : "grid-rows-[0fr] invisible",
               )}
             >
               <div className="overflow-hidden">
-                <p className="border-t-[3px] border-ink px-5 py-5 text-base leading-relaxed text-ink-2 sm:px-6">
+                <p className="max-w-[42rem] pb-6 leading-relaxed text-ink-2">
                   {item.answer}
                 </p>
               </div>

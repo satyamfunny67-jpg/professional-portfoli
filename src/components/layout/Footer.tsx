@@ -1,101 +1,89 @@
 import Link from "next/link";
-import { Monogram } from "@/components/ui/Monogram";
-import { SocialLinks } from "@/components/ui/SocialLinks";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { site } from "@/data/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="px-4 pb-28 pt-6 sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-container">
-        <div className="glass grid gap-8 p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Link href="/" className="inline-flex min-h-[44px] items-center gap-3">
-              <Monogram className="h-10 w-10 shrink-0" />
-              <span className="font-sans text-lg font-extrabold tracking-tight">
-                {site.name}
-              </span>
-            </Link>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-2">
-              {site.description}
-            </p>
-          </div>
+    <footer className="tone-invert bg-paper text-ink">
+      <div className="mx-auto w-full max-w-container px-5 py-14 text-center sm:px-8 sm:py-16 lg:px-12">
+        <p className="label text-ink-3">{site.roles.join(" · ")}</p>
 
-          <nav aria-label="Footer" className="lg:col-span-2">
-            <h2 className="label text-ink-3">Pages</h2>
-            <ul className="mt-2">
-              <li>
-                <Link
-                  href="/"
-                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-ink-2 transition-colors duration-150 hover:text-ink"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/products-pricing"
-                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-ink-2 transition-colors duration-150 hover:text-ink"
-                >
-                  Products &amp; Pricing
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          <div className="lg:col-span-3">
-            <h2 className="label text-ink-3">Contact</h2>
-            <ul className="mt-2">
-              <li>
-                <a
-                  href={`mailto:${site.contact.email}`}
-                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-ink-2 transition-colors duration-150 hover:text-ink [overflow-wrap:anywhere]"
-                >
-                  {site.contact.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.contact.phoneHref}
-                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-ink-2 transition-colors duration-150 hover:text-ink"
-                >
-                  {site.contact.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.contact.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center text-sm font-semibold text-ink-2 transition-colors duration-150 hover:text-ink"
-                >
-                  WhatsApp
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h2 className="label text-ink-3">Follow</h2>
-            <SocialLinks className="mt-3" />
-          </div>
-        </div>
-
-        <p
-          aria-hidden="true"
-          className="display mt-8 text-center text-[clamp(2.4rem,11.2vw,10.2rem)] leading-[0.85]"
-        >
+        <p aria-hidden="true" className="display-lg mt-6">
           Uttam Bhartiya
         </p>
 
-        <div className="label mt-4 flex flex-col gap-2 text-center text-ink-3 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Uttam Bhartiya</p>
-          <p>
-            {site.location.city}, {site.location.region} {site.location.postalCode},{" "}
-            {site.location.country}
-          </p>
-        </div>
+        <nav
+          aria-label="Footer"
+          className="mt-8 flex flex-wrap justify-center gap-x-8"
+        >
+          <Link
+            href="/"
+            className="inline-flex min-h-[44px] items-center text-sm text-ink-2 transition-colors duration-150 hover:text-ink"
+          >
+            Home
+          </Link>
+          <Link
+            href="/products-pricing"
+            className="inline-flex min-h-[44px] items-center text-sm text-ink-2 transition-colors duration-150 hover:text-ink"
+          >
+            Products &amp; Pricing
+          </Link>
+        </nav>
+
+        <ul className="flex flex-wrap justify-center gap-x-8">
+          <li>
+            <a
+              href={`mailto:${site.contact.email}`}
+              className="inline-flex min-h-[44px] items-center text-sm text-ink-2 transition-colors duration-150 hover:text-ink [overflow-wrap:anywhere]"
+            >
+              {site.contact.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={site.contact.phoneHref}
+              className="inline-flex min-h-[44px] items-center text-sm text-ink-2 transition-colors duration-150 hover:text-ink"
+            >
+              {site.contact.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a
+              href={site.contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm text-ink-2 transition-colors duration-150 hover:text-ink"
+            >
+              WhatsApp
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+
+        <ul className="flex flex-wrap justify-center gap-x-8">
+          {site.socials.map((social) => (
+            <li key={social.label}>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 text-sm text-ink-2 transition-colors duration-150 hover:text-ink"
+              >
+                {social.label}
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p className="label mt-10 border-t border-hairline pt-6 text-ink-3">
+          © {year} Uttam Bhartiya · {site.location.city}, {site.location.region}{" "}
+          {site.location.postalCode}, {site.location.country}
+        </p>
       </div>
     </footer>
   );

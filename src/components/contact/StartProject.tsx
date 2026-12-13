@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Section } from "@/components/ui/Section";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { BriefComposer } from "@/components/contact/BriefComposer";
@@ -18,83 +17,55 @@ export function StartProject({ index }: StartProjectProps) {
       title="Start a project"
       lead="Tell me what you need — pick a service, add a short note, and send it on WhatsApp or by email."
     >
-      <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:gap-8">
-        <div className="glass p-6 sm:p-8 lg:col-span-7">
-          <BriefComposer />
-        </div>
+      <div className="mx-auto mt-10 max-w-2xl lg:mt-14">
+        <BriefComposer />
+      </div>
 
-        <aside className="lg:col-span-5">
-          <div className="glass p-6 sm:p-8">
-            <div className="flex items-center gap-4">
-              <Image
-                src="/images/avatar.webp"
-                alt=""
-                width={96}
-                height={120}
-                className="h-16 w-[51px] shrink-0 rounded-xl border-2 border-ink object-cover"
+      <div className="mx-auto mt-14 max-w-3xl border-t border-hairline pt-10">
+        <dl className="grid gap-8 text-center sm:grid-cols-3">
+          <div>
+            <dt className="label text-ink-3">Email</dt>
+            <dd className="mt-2 flex flex-col items-center gap-2">
+              <a
+                href={`mailto:${site.contact.email}`}
+                className="text-ink [overflow-wrap:anywhere]"
+              >
+                {site.contact.email}
+              </a>
+              <CopyButton
+                text={site.contact.email}
+                label="Copy email address"
               />
-              <div>
-                <p className="font-sans text-lg font-extrabold tracking-tight">
-                  {site.name}
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-ink-2">
-                  You talk directly to the person who builds it.
-                </p>
-              </div>
-            </div>
-
-            <dl className="mt-6 divide-y-2 divide-ink/15 border-t-2 border-ink text-sm">
-              <div className="py-4">
-                <dt className="label text-ink-3">Email</dt>
-                <dd className="mt-1 flex items-center justify-between gap-3">
-                  <a
-                    href={`mailto:${site.contact.email}`}
-                    className="font-semibold text-ink transition-colors duration-150 hover:text-blue [overflow-wrap:anywhere]"
-                  >
-                    {site.contact.email}
-                  </a>
-                  <CopyButton
-                    text={site.contact.email}
-                    label="Copy email address"
-                  />
-                </dd>
-              </div>
-              <div className="py-4">
-                <dt className="label text-ink-3">Phone</dt>
-                <dd className="mt-1">
-                  <a
-                    href={site.contact.phoneHref}
-                    className="font-semibold text-ink transition-colors duration-150 hover:text-blue"
-                  >
-                    {site.contact.phoneDisplay}
-                  </a>
-                </dd>
-              </div>
-              <div className="py-4">
-                <dt className="label text-ink-3">WhatsApp</dt>
-                <dd className="mt-1">
-                  <a
-                    href={site.contact.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-ink transition-colors duration-150 hover:text-blue"
-                  >
-                    wa.me/917992081882
-                  </a>
-                </dd>
-              </div>
-              <div className="py-4">
-                <dt className="label text-ink-3">Location</dt>
-                <dd className="mt-1 font-semibold text-ink">
-                  {site.location.city}, {site.location.region}{" "}
-                  {site.location.postalCode}, {site.location.country}
-                </dd>
-              </div>
-            </dl>
-
-            <SocialLinks className="mt-6" />
+            </dd>
           </div>
-        </aside>
+          <div>
+            <dt className="label text-ink-3">Phone</dt>
+            <dd className="mt-2">
+              <a href={site.contact.phoneHref} className="text-ink">
+                {site.contact.phoneDisplay}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="label text-ink-3">WhatsApp</dt>
+            <dd className="mt-2">
+              <a
+                href={site.contact.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ink"
+              >
+                wa.me/917992081882
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+
+        <div className="mt-8 text-center">
+          <p className="label text-ink-3">Follow</p>
+          <SocialLinks row className="mt-2" />
+        </div>
       </div>
     </Section>
   );

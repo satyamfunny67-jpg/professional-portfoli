@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Check, EnvelopeSimple, WhatsappLogo } from "@phosphor-icons/react";
+import { WarningCircle } from "@phosphor-icons/react";
 import { actionClasses } from "@/components/ui/ActionLink";
 import { cn, mailtoHref, whatsappHref } from "@/lib/utils";
 
@@ -79,10 +79,10 @@ export function BriefComposer() {
         send("whatsapp");
       }}
     >
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-8 sm:grid-cols-2">
         <div>
-          <label htmlFor={`${id}-name`} className="label block text-ink-2">
-            Your name <span className="text-red-ink">*</span>
+          <label htmlFor={`${id}-name`} className="label block text-ink-3">
+            Your name <span aria-hidden="true">*</span>
           </label>
           <input
             id={`${id}-name`}
@@ -95,24 +95,22 @@ export function BriefComposer() {
             aria-invalid={errors.name ? true : undefined}
             aria-describedby={errors.name ? `${id}-name-error` : undefined}
             placeholder="Aarav Sharma"
-            className={cn(
-              "neu-inset mt-2 h-12 w-full rounded-xl px-3.5 text-base font-medium text-ink placeholder:text-ink-3",
-              errors.name && "border-danger",
-            )}
+            className={cn("field mt-2", errors.name && "field-error")}
           />
           {errors.name ? (
             <p
               id={`${id}-name-error`}
               role="alert"
-              className="mt-2 text-sm font-semibold text-danger"
+              className="mt-3 flex items-center gap-2 text-sm font-medium text-ink"
             >
+              <WarningCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               {errors.name}
             </p>
           ) : null}
         </div>
 
         <div>
-          <label htmlFor={`${id}-business`} className="label block text-ink-2">
+          <label htmlFor={`${id}-business`} className="label block text-ink-3">
             Business or organisation{" "}
             <span className="text-ink-3">(optional)</span>
           </label>
@@ -124,79 +122,72 @@ export function BriefComposer() {
             value={business}
             onChange={(event) => setBusiness(event.target.value)}
             placeholder="Sharma Foods Pvt Ltd"
-            className="neu-inset mt-2 h-12 w-full rounded-xl px-3.5 text-base font-medium text-ink placeholder:text-ink-3"
+            className="field mt-2"
           />
         </div>
       </div>
 
       <fieldset
-        className="mt-6"
+        className="mt-8"
         aria-describedby={errors.services ? `${id}-services-error` : undefined}
       >
-        <legend className="label text-ink-2">
-          What do you need? <span className="text-red-ink">*</span>
+        <legend className="label w-full text-center text-ink-3">
+          What do you need? <span aria-hidden="true">*</span>
         </legend>
-        <div className="mt-3 flex flex-wrap gap-3">
-          {services.map((service) => {
-            const active = selected.includes(service);
-            return (
-              <button
-                key={service}
-                type="button"
-                aria-pressed={active}
-                onClick={() => toggle(service)}
-                className="neu flex min-h-[44px] items-center gap-2 rounded-full px-4 font-mono text-xs font-bold uppercase tracking-[0.08em] text-ink"
-              >
-                {active ? (
-                  <Check className="h-3.5 w-3.5" weight="bold" aria-hidden="true" />
-                ) : null}
-                {service}
-              </button>
-            );
-          })}
+        <div className="mt-3 flex flex-wrap justify-center gap-2">
+          {services.map((service) => (
+            <button
+              key={service}
+              type="button"
+              aria-pressed={selected.includes(service)}
+              onClick={() => toggle(service)}
+              className="chip"
+            >
+              {service}
+            </button>
+          ))}
         </div>
         {errors.services ? (
           <p
             id={`${id}-services-error`}
             role="alert"
-            className="mt-2 text-sm font-semibold text-danger"
+            className="mt-3 flex items-center justify-center gap-2 text-sm font-medium text-ink"
           >
+            <WarningCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             {errors.services}
           </p>
         ) : null}
       </fieldset>
 
-      <div className="mt-6">
-        <label htmlFor={`${id}-note`} className="label block text-ink-2">
+      <div className="mt-8">
+        <label htmlFor={`${id}-note`} className="label block text-ink-3">
           Short note <span className="text-ink-3">(optional)</span>
         </label>
         <textarea
           id={`${id}-note`}
           name="note"
-          rows={4}
+          rows={3}
           value={note}
           onChange={(event) => setNote(event.target.value)}
           aria-describedby={`${id}-note-hint`}
           placeholder="A sentence or two about your project, timeline or budget."
-          className="neu-inset mt-2 w-full rounded-xl p-3.5 text-base font-medium leading-relaxed text-ink placeholder:text-ink-3"
+          className="field mt-2 resize-y"
         />
-        <p id={`${id}-note-hint`} className="mt-2 text-xs font-medium text-ink-3">
+        <p id={`${id}-note-hint`} className="mt-3 text-center text-xs text-ink-3">
           Your message opens in WhatsApp or your email app — nothing is stored
           on this site.
         </p>
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <button type="submit" className={actionClasses("primary", "md")}>
-          <WhatsappLogo className="h-4 w-4" aria-hidden="true" />
+      <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <button type="submit" className={actionClasses("solid", "md")}>
           Send on WhatsApp
         </button>
         <button
           type="button"
           onClick={() => send("email")}
-          className={actionClasses("secondary", "md")}
+          className={actionClasses("outline", "md")}
         >
-          <EnvelopeSimple className="h-4 w-4" aria-hidden="true" />
           Send by email
         </button>
       </div>
@@ -204,7 +195,7 @@ export function BriefComposer() {
       <p
         role="status"
         aria-live="polite"
-        className="mt-4 min-h-[1.5rem] text-sm font-medium text-ink-2"
+        className="mt-4 min-h-[1.5rem] text-center text-sm text-ink-2"
       >
         {status}
       </p>

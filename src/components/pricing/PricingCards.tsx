@@ -11,16 +11,10 @@ const standardRate = products.catalogue.terms[0].price;
 
 function Features({ items }: { items: string[] }) {
   return (
-    <ul className="mt-6 space-y-3 text-sm leading-relaxed text-ink-2">
+    <ul className="mt-5 space-y-2.5 text-sm leading-snug text-ink-2">
       {items.map((item) => (
         <li key={item} className="flex items-start gap-3">
-          <span className="neu mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full">
-            <Check
-              className="h-3.5 w-3.5 text-ink"
-              weight="bold"
-              aria-hidden="true"
-            />
-          </span>
+          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{item}</span>
         </li>
       ))}
@@ -39,29 +33,29 @@ export function PricingCards() {
     products.website.originalPrice - products.website.price;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
+    <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-3">
       <article
         id={products.website.id}
-        className="glass relative flex scroll-mt-28 flex-col p-6 sm:p-8"
+        className="card tone-invert mx-auto flex w-full max-w-[21rem] scroll-mt-24 flex-col p-6 sm:p-7 lg:max-w-none"
       >
-        <span className="sticker absolute -right-3 -top-4 rotate-3 bg-red">
-          Save {formatINR(savingsOnWebsite)}
-        </span>
-        <p className="label text-ink-3">{products.website.label}</p>
-        <h2 className="mt-3 font-sans text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
-          {products.website.name}
-        </h2>
+        <div className="flex items-center justify-between gap-3">
+          <p className="label text-ink-3">{products.website.label}</p>
+          <span className="label rounded-full border border-ink px-3 py-1">
+            Save {formatINR(savingsOnWebsite)}
+          </span>
+        </div>
+        <h2 className="display-sm mt-5">{products.website.name}</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-2">
           {products.website.summary}
         </p>
-        <div className="mt-6 border-y-2 border-ink py-5">
+        <div className="mt-5 border-y border-hairline py-4">
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="display text-5xl sm:text-6xl">
+            <span className="display-md">
               {formatINR(products.website.price)}
             </span>
             <span className="label text-ink-3">one-time</span>
           </p>
-          <p className="mt-2 text-xs font-semibold text-ink-3">
+          <p className="label mt-2 text-ink-3">
             <span className="line-through">
               {formatINR(products.website.originalPrice)}
             </span>
@@ -69,7 +63,7 @@ export function PricingCards() {
           </p>
         </div>
         <Features items={products.website.features} />
-        <div className="mt-8 pt-2 lg:mt-auto">
+        <div className="mt-6 pt-2 lg:mt-auto">
           <ActionLink href={websiteHref} className="w-full">
             {products.website.cta}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -79,15 +73,15 @@ export function PricingCards() {
 
       <article
         id={products.catalogue.id}
-        className="glass flex scroll-mt-28 flex-col p-6 sm:p-8"
+        className="card mx-auto flex w-full max-w-[21rem] scroll-mt-24 flex-col p-6 sm:p-7 lg:max-w-none"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-3">
           <p className="label text-ink-3">{products.catalogue.label}</p>
-          <span className="sticker bg-yellow">{term.note}</span>
+          <span className="label rounded-full border border-ink px-3 py-1">
+            {term.note}
+          </span>
         </div>
-        <h2 className="mt-3 font-sans text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
-          {products.catalogue.name}
-        </h2>
+        <h2 className="display-sm mt-5">{products.catalogue.name}</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-2">
           {products.catalogue.summary}
         </p>
@@ -95,7 +89,7 @@ export function PricingCards() {
         <div
           role="group"
           aria-label="Choose a billing term"
-          className="mt-6 grid grid-cols-3 gap-2.5"
+          className="mt-5 border-t border-hairline"
         >
           {products.catalogue.terms.map((item) => {
             const selected = item.id === term.id;
@@ -106,29 +100,23 @@ export function PricingCards() {
                 aria-pressed={selected}
                 onClick={() => setTermId(item.id)}
                 className={cn(
-                  "neu flex min-h-[64px] flex-col items-center justify-center rounded-2xl px-2 py-2 text-center text-ink",
-                  selected && "is-pressed",
+                  "flex min-h-[44px] w-full items-center justify-between gap-4 border-b border-hairline px-3 text-left font-mono text-xs font-medium uppercase tracking-[0.1em]",
+                  selected ? "bg-ink text-paper" : "text-ink hover:bg-muted",
                 )}
               >
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em]">
-                  {item.label}
-                </span>
-                <span className="mt-0.5 font-sans text-sm font-extrabold tabular-nums">
-                  {formatINR(item.price)}
-                </span>
+                <span>{item.label}</span>
+                <span className="tabular-nums">{formatINR(item.price)}</span>
               </button>
             );
           })}
         </div>
 
-        <div key={term.id} className="price-in mt-5 border-y-2 border-ink py-5">
+        <div className="mt-5">
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="display text-5xl sm:text-6xl">
-              {formatINR(term.price)}
-            </span>
+            <span className="display-md">{formatINR(term.price)}</span>
             <span className="label text-ink-3">per month</span>
           </p>
-          <p className="mt-2 text-xs font-semibold text-ink-3">
+          <p className="label mt-2 text-ink-3">
             {term.months === 1
               ? "Billed monthly · standard rate"
               : `${formatINR(total)} for ${term.months} months${
@@ -138,7 +126,7 @@ export function PricingCards() {
         </div>
 
         <Features items={products.catalogue.features} />
-        <div className="mt-8 pt-2 lg:mt-auto">
+        <div className="mt-6 pt-2 lg:mt-auto">
           <ActionLink href={catalogueHref(term)} className="w-full">
             {products.catalogue.cta}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -148,31 +136,31 @@ export function PricingCards() {
 
       <article
         id={products.consultation.id}
-        className="glass flex scroll-mt-28 flex-col p-6 sm:p-8"
+        className="card mx-auto flex w-full max-w-[21rem] scroll-mt-24 flex-col p-6 sm:p-7 lg:max-w-none"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-3">
           <p className="label text-ink-3">{products.consultation.label}</p>
-          <span className="sticker bg-white">30 min</span>
+          <span className="label rounded-full border border-ink px-3 py-1">
+            30 min
+          </span>
         </div>
-        <h2 className="mt-3 font-sans text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
-          {products.consultation.name}
-        </h2>
+        <h2 className="display-sm mt-5">{products.consultation.name}</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-2">
           {products.consultation.summary}
         </p>
-        <div className="mt-6 border-y-2 border-ink py-5">
+        <div className="mt-5 border-y border-hairline py-4">
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="display text-5xl sm:text-6xl">
+            <span className="display-md">
               {formatINR(products.consultation.price)}
             </span>
             <span className="label text-ink-3">per session</span>
           </p>
-          <p className="mt-2 text-xs font-semibold text-ink-3">
+          <p className="label mt-2 text-ink-3">
             Credited toward your project if you hire me within 30 days
           </p>
         </div>
         <Features items={products.consultation.features} />
-        <div className="mt-8 pt-2 lg:mt-auto">
+        <div className="mt-6 pt-2 lg:mt-auto">
           <ActionLink href={consultationHref} className="w-full">
             {products.consultation.cta}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

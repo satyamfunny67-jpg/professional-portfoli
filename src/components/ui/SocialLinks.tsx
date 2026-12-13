@@ -1,38 +1,35 @@
-import {
-  FacebookLogo,
-  InstagramLogo,
-  LinkedinLogo,
-  YoutubeLogo,
-} from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-const icons = {
-  YouTube: YoutubeLogo,
-  Instagram: InstagramLogo,
-  Facebook: FacebookLogo,
-  LinkedIn: LinkedinLogo,
-} as const;
+interface SocialLinksProps {
+  className?: string;
+  row?: boolean;
+}
 
-export function SocialLinks({ className }: { className?: string }) {
+export function SocialLinks({ className, row = false }: SocialLinksProps) {
   return (
-    <ul className={cn("flex flex-wrap items-center gap-3", className)}>
-      {site.socials.map((social) => {
-        const Icon = icons[social.label as keyof typeof icons];
-        return (
-          <li key={social.label}>
-            <a
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${social.label} (opens in a new tab)`}
-              className="neu flex h-12 w-12 items-center justify-center rounded-2xl text-ink"
-            >
-              <Icon className="h-5 w-5" aria-hidden="true" />
-            </a>
-          </li>
-        );
-      })}
+    <ul
+      className={cn(
+        "flex",
+        row ? "flex-wrap justify-center gap-x-6" : "flex-col",
+        className,
+      )}
+    >
+      {site.socials.map((social) => (
+        <li key={social.label}>
+          <a
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center gap-2 text-sm text-ink-2 transition-colors duration-150 hover:text-ink"
+          >
+            {social.label}
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
     </ul>
   );
 }

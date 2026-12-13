@@ -25,24 +25,23 @@ export function Section({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={cn("scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8", className)}
+      className={cn(
+        "scroll-mt-16 border-t border-hairline px-5 py-12 sm:px-8 sm:py-14 lg:px-12 lg:py-16",
+        className,
+      )}
     >
       <div className="mx-auto w-full max-w-container">
-        <Reveal>
-          <p className="flex flex-wrap items-center gap-3">
-            <span className="sticker bg-yellow">{index}</span>
-            <span className="label text-ink-3">{eyebrow}</span>
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <p className="label text-ink-3">
+            <span className="text-ink">{index}</span>
+            <span aria-hidden="true"> — </span>
+            {eyebrow}
           </p>
-          <h2
-            id={`${id}-heading`}
-            className="display mt-5 text-[clamp(2.5rem,8vw,7rem)]"
-          >
+          <h2 id={`${id}-heading`} className="display-lg mt-4">
             {title}
           </h2>
           {lead ? (
-            <p className="glass-soft mt-6 max-w-xl p-5 text-base leading-relaxed text-ink-2 sm:text-lg lg:ml-auto">
-              {lead}
-            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-ink-2">{lead}</p>
           ) : null}
         </Reveal>
         {children}

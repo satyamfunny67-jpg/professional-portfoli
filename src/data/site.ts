@@ -49,6 +49,22 @@ export const stats = [
   { value: "30 min", label: "1-on-1 consultation" },
 ];
 
+export const stack = [
+  "Next.js 14",
+  "React",
+  "TypeScript",
+  "Node.js",
+  "React Native",
+  "Android systems",
+  "AI agents & LLMs",
+  "System design",
+  "PostgreSQL",
+  "MongoDB",
+  "REST APIs",
+  "Authentication",
+  "UI/UX design systems",
+];
+
 export const capabilities = [
   {
     id: "web",
@@ -80,174 +96,42 @@ export const capabilities = [
   },
 ];
 
-export const stack = [
-  "Next.js 14",
-  "React",
-  "TypeScript",
-  "Node.js",
-  "React Native",
-  "Android systems",
-  "AI agents & LLMs",
-  "System design",
-  "PostgreSQL",
-  "MongoDB",
-  "REST APIs",
-  "Authentication",
-  "UI/UX design systems",
-];
-
-export type ProjectCategory =
-  | "ngo-education"
-  | "ecommerce"
-  | "food"
-  | "business";
-
 export interface Project {
   name: string;
-  category: ProjectCategory;
-  categoryLabel: string;
+  category: string;
+  domain: string;
   description: string;
   url: string;
-  image: string;
+  initials: string;
 }
-
-export const projectCategories: {
-  id: "all" | ProjectCategory;
-  label: string;
-}[] = [
-  { id: "all", label: "All work" },
-  { id: "ngo-education", label: "NGO & education" },
-  { id: "ecommerce", label: "E-commerce" },
-  { id: "food", label: "Food & beverage" },
-  { id: "business", label: "Business & industry" },
-];
 
 export const projects: Project[] = [
   {
     name: "Red Brigade Lucknow",
-    category: "ngo-education",
-    categoryLabel: "NGO & social impact",
+    category: "NGO & social impact",
+    domain: "redbrigade-lucknow.org",
     description:
       "Impact storytelling and clear digital action paths for a women-led social movement.",
     url: "https://redbrigade-lucknow.org/",
-    image: "/projects/red-brigade-lucknow.webp",
+    initials: "RB",
   },
   {
     name: "Shishu Vidya Niketan",
-    category: "ngo-education",
-    categoryLabel: "School portal",
+    category: "School portal",
+    domain: "shishuvidyaniketan.in",
     description:
       "A warm, parent-friendly digital home for academic programmes and admissions.",
     url: "https://www.shishuvidyaniketan.in/",
-    image: "/projects/shishu-vidya-niketan.webp",
+    initials: "SVN",
   },
   {
     name: "Paramount Coaching",
-    category: "ngo-education",
-    categoryLabel: "Coaching institute",
+    category: "Coaching institute",
+    domain: "paramountcoaching.co.in",
     description:
       "Course discovery, faculty credibility and student-first enquiry paths for aspirants.",
     url: "https://www.paramountcoaching.co.in/",
-    image: "/projects/paramount-coaching.webp",
-  },
-  {
-    name: "Aster Grove School",
-    category: "ngo-education",
-    categoryLabel: "School landing page",
-    description:
-      "Inquiry-based learning showcase with campus tour booking and an admissions gateway.",
-    url: "https://uttamongithb.github.io/school-website-landing-page/",
-    image: "/projects/aster-grove-school.webp",
-  },
-  {
-    name: "Brightwood Public School",
-    category: "ngo-education",
-    categoryLabel: "CBSE school",
-    description:
-      "K–12 portal with mentor narratives, academic programmes and campus visit scheduling.",
-    url: "https://uttamongithb.github.io/school-website-landing-page-1/",
-    image: "/projects/brightwood-public-school.webp",
-  },
-  {
-    name: "Luma Market",
-    category: "ecommerce",
-    categoryLabel: "E-commerce platform",
-    description:
-      "Multi-category storefront with a product catalogue, quick view, collection filtering and cart.",
-    url: "https://demo-wholesale-ecommerce-nine.vercel.app/",
-    image: "/projects/luma-market.webp",
-  },
-  {
-    name: "Kuncha Studio",
-    category: "ecommerce",
-    categoryLabel: "Fashion e-commerce",
-    description:
-      "Indian ethnic fashion store with collection showcases, purchase feedback and cart.",
-    url: "https://kuncha-studio.vercel.app/",
-    image: "/projects/kuncha-studio.webp",
-  },
-  {
-    name: "Bean & Brew Cafe",
-    category: "food",
-    categoryLabel: "Café landing page",
-    description:
-      "Artisanal coffee showcase with an interactive brew quiz, ordering and a bakery menu.",
-    url: "https://uttamongithb.github.io/coffee-light-theme-landing-page/",
-    image: "/projects/bean-brew-cafe.webp",
-  },
-  {
-    name: "Bean & Brew Roastery",
-    category: "food",
-    categoryLabel: "Roastery landing page",
-    description:
-      "Single-origin tasting profiles, table booking and the craft coffee story in a dark theme.",
-    url: "https://uttamongithb.github.io/coffee-dark-theme-landing-page-/",
-    image: "/projects/bean-brew-roastery.webp",
-  },
-  {
-    name: "AURUM Dining",
-    category: "food",
-    categoryLabel: "Restaurant",
-    description:
-      "Cinematic fine-dining experience with curated seasonal menus and reservations.",
-    url: "https://restaurant-demo-kappa-ten.vercel.app/",
-    image: "/projects/aurum-dining.webp",
-  },
-  {
-    name: "SamMegh Technologies",
-    category: "business",
-    categoryLabel: "IT agency",
-    description:
-      "Corporate redesign with technology badges, a client marquee and service suites.",
-    url: "https://sammegh-redesign.vercel.app/",
-    image: "/projects/sammegh-technologies.webp",
-  },
-  {
-    name: "Harit Organics",
-    category: "business",
-    categoryLabel: "Herbal brand",
-    description:
-      "Farm-to-jar herbal range with batch certification and a wholesale inquiry gateway.",
-    url: "https://uttamongithb.github.io/harit-organic-landing-page/",
-    image: "/projects/harit-organics.webp",
-  },
-  {
-    name: "Vriksha Plywood Industries",
-    category: "business",
-    categoryLabel: "Manufacturing & B2B",
-    description:
-      "Plywood engineering showcase with exploded layer views, certification metrics and a price list.",
-    url: "https://uttamongithb.github.io/VRIKSHA-plywood-landingpage/",
-    image: "/projects/vriksha-plywood.webp",
-  },
-  {
-    name: "Aangan Real Estate",
-    category: "business",
-    categoryLabel: "Real estate",
-    description:
-      "Luxury residences portfolio with property pricing and private viewing booking.",
-    url: "https://uttamongithb.github.io/aangan-real-estate-landingpage/",
-    image: "/projects/aangan-real-estate.webp",
+    initials: "PC",
   },
 ];
 

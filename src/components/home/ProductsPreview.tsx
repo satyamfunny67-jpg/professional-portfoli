@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { products } from "@/data/site";
-import { formatINR } from "@/lib/utils";
+import { cn, formatINR } from "@/lib/utils";
 
 const preview = [
   {
@@ -57,20 +57,18 @@ export function ProductsPreview() {
       title="Three ways to work together"
       lead="Straightforward prices, listed up front. The pricing page has the full breakdown."
     >
-      <div className="mt-10 grid gap-6 lg:grid-cols-3">
+      <div className="mx-auto mt-10 grid max-w-5xl gap-6 lg:grid-cols-3">
         {preview.map((item, index) => (
           <Reveal
             key={item.id}
             delay={index * 60}
-            className="glass relative flex h-full flex-col p-6 transition-transform duration-150 ease-out hover:-translate-y-1 sm:p-7"
+            className={cn(
+              "card relative mx-auto flex min-h-[26rem] w-full max-w-[21rem] flex-col p-6 lg:max-w-none",
+              index === 0 && "tone-invert",
+            )}
           >
-            {index === 0 ? (
-              <span className="sticker absolute -right-3 -top-4 rotate-3 bg-red">
-                Save ₹10,000
-              </span>
-            ) : null}
             <p className="label text-ink-3">{item.label}</p>
-            <h3 className="mt-3 font-sans text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+            <h3 className="display-sm mt-3">
               <Link
                 href={`/products-pricing/#${item.id}`}
                 className="after:absolute after:inset-0 focus-visible:outline-none"
@@ -78,28 +76,25 @@ export function ProductsPreview() {
                 {item.name}
               </Link>
             </h3>
-            <p className="mt-5 flex flex-wrap items-baseline gap-2 border-y-2 border-ink py-4">
-              <span className="display text-4xl sm:text-5xl">{item.price}</span>
+            <p className="mt-4 flex flex-wrap items-baseline gap-2 border-y border-hairline py-4">
+              <span className="display-md">{item.price}</span>
               <span className="label text-ink-3">{item.suffix}</span>
             </p>
-            <p className="mt-2 text-xs font-semibold text-ink-3">{item.note}</p>
-            <ul className="mb-6 mt-5 space-y-3 text-sm text-ink-2">
+            <p className="label mt-2 text-ink-3">{item.note}</p>
+            <ul className="mb-6 mt-4 space-y-2 text-sm text-ink-2">
               {item.points.map((point) => (
                 <li key={point} className="flex items-start gap-3">
-                  <span className="neu mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full">
-                    <Check
-                      className="h-3.5 w-3.5 text-ink"
-                      weight="bold"
-                      aria-hidden="true"
-                    />
-                  </span>
+                  <Check
+                    className="mt-1 h-3.5 w-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
                   {point}
                 </li>
               ))}
             </ul>
             <span
               aria-hidden="true"
-              className="mt-auto inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.08em] text-ink"
+              className="label mt-auto inline-flex items-center gap-2"
             >
               View details
               <ArrowRight className="h-3.5 w-3.5" />
@@ -108,8 +103,8 @@ export function ProductsPreview() {
         ))}
       </div>
 
-      <div className="mt-8">
-        <ActionLink href="/products-pricing" variant="secondary">
+      <div className="mt-8 text-center">
+        <ActionLink href="/products-pricing" variant="outline">
           Compare all products
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </ActionLink>

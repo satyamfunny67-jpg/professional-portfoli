@@ -2,27 +2,26 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn, isHttpHref } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "solid" | "outline";
 type Size = "sm" | "md" | "lg";
 
-const variants: Record<Variant, string> = {
-  primary: "btn-brutal",
-  secondary: "btn-neu",
-  ghost: "btn-ghost",
-};
-
 const sizes: Record<Size, string> = {
-  sm: "min-h-[44px] px-4",
-  md: "min-h-[48px] px-6",
-  lg: "min-h-[56px] px-7",
+  sm: "min-h-[44px] px-5",
+  md: "min-h-[48px] px-7",
+  lg: "min-h-[56px] px-8",
 };
 
 export function actionClasses(
-  variant: Variant = "primary",
+  variant: Variant = "solid",
   size: Size = "md",
   className?: string,
 ): string {
-  return cn("btn", variants[variant], sizes[size], className);
+  return cn(
+    "btn",
+    variant === "solid" ? "btn-solid" : "btn-outline",
+    sizes[size],
+    className,
+  );
 }
 
 interface ActionLinkProps {
@@ -37,7 +36,7 @@ interface ActionLinkProps {
 export function ActionLink({
   href,
   children,
-  variant = "primary",
+  variant = "solid",
   size = "md",
   className,
   ariaLabel,
