@@ -1,91 +1,39 @@
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
-import { ActionLink } from "@/components/ui/ActionLink";
-import { HeroArt } from "@/components/ui/HeroArt";
-import { site, stack, stats } from "@/data/site";
-import { cssVars } from "@/lib/css-vars";
-import { cn, whatsappHref } from "@/lib/utils";
+import "./hero-original.css";
 
-const whatsappIntro = whatsappHref(
-  "Hi Uttam, I found your website and would like to discuss a project.",
-);
-
+/**
+ * Hero: the original hero section (first light hero, commit 2754c5d).
+ * Markup and styles are kept as they were; styles are scoped under .hx-hero.
+ */
 export function Hero() {
   return (
-    <section className="mx-auto w-full max-w-container px-4 sm:px-6">
-      <div className="block bg-paper">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
-            <p
-              className="hero-enter label"
-              style={cssVars({ "--enter-delay": "0ms" })}
-            >
-              {site.roles.join(" · ")}
-            </p>
-            <h1
-              className="hero-enter display-xl mt-4"
-              style={cssVars({ "--enter-delay": "80ms" })}
-            >
-              Websites, apps and AI products,{" "}
-              <span className="rounded-2xl bg-yellow px-2">engineered</span> to
-              win customers.
-            </h1>
-            <p
-              className="hero-enter lead mt-4 max-w-xl text-ink-2"
-              style={cssVars({ "--enter-delay": "160ms" })}
-            >
-              I&rsquo;m {site.name}. I design and build custom websites,
-              production web apps, Android systems and AI automation for
-              businesses, schools, NGOs and founders — from the first wireframe
-              to the deployed product.
-            </p>
-            <div
-              className="hero-enter mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
-              style={cssVars({ "--enter-delay": "240ms" })}
-            >
-              <ActionLink href="/products-pricing" size="lg">
-                See products &amp; pricing
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </ActionLink>
-              <ActionLink href={whatsappIntro} variant="outline" size="lg">
-                Chat on WhatsApp
-              </ActionLink>
+    <section className="hx-hero" id="home" aria-label="Hero">
+        <div className="hx-shell">
+          <div className="hx-copy">
+            <p className="hx-eyebrow"><span className="hx-dot" aria-hidden="true"></span>Websites · Apps · AI Agents</p>
+            <h1 className="hx-title">Build something <span className="hx-accent">worth building.</span></h1>
+            <p className="hx-lede">You bring the vision. We design the architecture, engineer the solution, and build high-performance web applications, Android systems, and AI automation.</p>
+            <div className="hx-actions">
+              <a className="hx-btn hx-btn-primary" href="#work">Explore my work <span aria-hidden="true">→</span></a>
+              <a className="hx-btn hx-btn-ghost" href="#contact">Book consultation <span aria-hidden="true">→</span></a>
             </div>
+            <ol className="hx-steps" aria-label="How we work">
+              <li className="hx-step is-active"><span>01</span>Consult</li>
+              <li className="hx-step"><span>02</span>Plan</li>
+              <li className="hx-step"><span>03</span>Build</li>
+              <li className="hx-step"><span>04</span>Deliver</li>
+            </ol>
           </div>
-
-          <div
-            className="hero-enter lg:col-span-5"
-            style={cssVars({ "--enter-delay": "200ms" })}
-          >
-            <div className="rounded-[1.75rem] bg-blue p-4 sm:p-6">
-              <HeroArt className="h-auto w-full" />
+          <figure className="hx-figure">
+            <div className="hx-photo">
+              <img src="/uttam-kumar-bhartiya.webp" width="703" height="945" fetchPriority="high"
+                alt="Uttam Bhartiya, web developer and software engineer" />
             </div>
-          </div>
+            <figcaption className="hx-chip">Chitrakoot, Uttar Pradesh · India</figcaption>
+          </figure>
         </div>
-
-        <dl
-          className="hero-enter mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4"
-          style={cssVars({ "--enter-delay": "320ms" })}
-        >
-          {stats.map((stat) => (
-            <div key={stat.label} className={cn("rounded-2xl p-5", stat.tone)}>
-              <dd className="display-md">{stat.value}</dd>
-              <dt className="label mt-1">{stat.label}</dt>
-            </div>
-          ))}
-        </dl>
-
-        <ul
-          className="hero-enter mt-6 flex flex-wrap gap-2"
-          style={cssVars({ "--enter-delay": "400ms" })}
-          aria-label="Technologies I work with"
-        >
-          {stack.map((item) => (
-            <li key={item} className="chip">
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+        <div className="hx-ticker" aria-hidden="true">
+          <div className="hx-ticker-track"><div className="hx-group"><span>NEXT.JS 14</span><i>✦</i><span>REACT NATIVE</span><i>✦</i><span>FULL-STACK ARCHITECTURE</span><i>✦</i><span>NODE.JS & TYPESCRIPT</span><i>✦</i><span>AI AGENTS & LLMS</span><i>✦</i><span>SYSTEM DESIGN</span><i>✦</i><span>POSTGRESQL & MONGODB</span><i>✦</i><span>FAST & SCALABLE BACKENDS</span><i>✦</i><span>ANDROID DEVELOPMENT</span><i>✦</i><span>REST APIS & GRAPHQL</span><i>✦</i><span>NEXT.JS 14</span><i>✦</i><span>REACT NATIVE</span><i>✦</i><span>FULL-STACK ARCHITECTURE</span><i>✦</i><span>NODE.JS & TYPESCRIPT</span><i>✦</i><span>AI AGENTS & LLMS</span><i>✦</i><span>SYSTEM DESIGN</span><i>✦</i><span>POSTGRESQL & MONGODB</span><i>✦</i><span>FAST & SCALABLE BACKENDS</span><i>✦</i><span>ANDROID DEVELOPMENT</span><i>✦</i><span>REST APIS & GRAPHQL</span><i>✦</i></div><div className="hx-group" aria-hidden="true"><span>NEXT.JS 14</span><i>✦</i><span>REACT NATIVE</span><i>✦</i><span>FULL-STACK ARCHITECTURE</span><i>✦</i><span>NODE.JS & TYPESCRIPT</span><i>✦</i><span>AI AGENTS & LLMS</span><i>✦</i><span>SYSTEM DESIGN</span><i>✦</i><span>POSTGRESQL & MONGODB</span><i>✦</i><span>FAST & SCALABLE BACKENDS</span><i>✦</i><span>ANDROID DEVELOPMENT</span><i>✦</i><span>REST APIS & GRAPHQL</span><i>✦</i><span>NEXT.JS 14</span><i>✦</i><span>REACT NATIVE</span><i>✦</i><span>FULL-STACK ARCHITECTURE</span><i>✦</i><span>NODE.JS & TYPESCRIPT</span><i>✦</i><span>AI AGENTS & LLMS</span><i>✦</i><span>SYSTEM DESIGN</span><i>✦</i><span>POSTGRESQL & MONGODB</span><i>✦</i><span>FAST & SCALABLE BACKENDS</span><i>✦</i><span>ANDROID DEVELOPMENT</span><i>✦</i><span>REST APIS & GRAPHQL</span><i>✦</i></div></div>
+        </div>
+      </section>
   );
 }
