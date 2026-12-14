@@ -1,0 +1,81 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(10, 10, 14, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 42, 85, 0.35);
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #ff2a55;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.link {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.link[aria-current='page'] {
+  background: rgba(255, 42, 85, 0.18);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 42, 85, 0.5);
+}
+
+.link:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid #ff2a55;
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .inner { padding: 12px 14px; }
+  .link { font-size: 13px; padding: 7px 10px; }
+  .brand { font-size: 15px; }
+}
