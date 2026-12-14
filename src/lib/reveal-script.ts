@@ -1,1 +1,0 @@
-export const revealScript = `(function(){try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){var r=document.documentElement;r.classList.add('js-reveal');window.__ubReveal=setTimeout(function(){r.classList.remove('js-reveal')},3500)}}catch(e){}})();`;
