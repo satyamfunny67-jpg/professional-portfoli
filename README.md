@@ -1,13 +1,22 @@
-# Uttam Bhartiya — Website v2
+# Resume Portfolio (React + Vite)
 
-Next.js 14 (App Router). Design rationale: DESIGN_BRIEF.md.
+A modern, single-source resume app using React + TypeScript and Tailwind CSS. Web-first, no PDF generation.
 
-- `app/page.tsx` — home: hero (asymmetric bento), about, work (3 + See all), capabilities, process, consultation, FAQ, contact
-- `app/products-pricing/` — Products & Pricing page (carried over unchanged)
-- `components/SiteNav.tsx` — shared navbar: Home + Products & Pricing, no menu button
-- `components/ProjectsGrid.tsx` — project list with See all / Show less
-- `lib/projects.ts` — the 14 real projects, links and contact details
-- `app/globals.css` — design tokens and all styles
+## Features
 
-Run: `npm install && npm run dev` (port 3100 by default in this sandbox: 3101).
-Not yet ported from the current site: the live booking calendar and Razorpay payment flow (the consultation CTA goes to WhatsApp for now).
+- One source of truth: `data/resume.json` (validated with zod)
+- Interactive web resume (`/`)
+- ATS-friendly print layout (`/print`) for browser printing if you ever need it
+
+## Scripts
+
+- Dev: `npm run dev`
+- Build: `npm run build`
+- Preview: `npm run preview`
+  
+Optional: Use your browser's Print dialog on the `/print` route if you want a hard copy later.
+
+## Customize
+
+- Edit `data/resume.json`
+- Tweak styles in `src/styles/globals.css` and `src/styles/print.css`
