@@ -1,0 +1,25 @@
+{
+  "name": "Uttam Bhartiya | Web Developer & Software Engineer in Chitrakoot",
+  "short_name": "Uttam Bhartiya",
+  "description": "Portfolio of Uttam Bhartiya, leading software engineer and website developer in Chitrakoot, Uttar Pradesh specializing in React, Next.js, MERN stack, and custom websites.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffdfa",
+  "theme_color": "#18213b",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
