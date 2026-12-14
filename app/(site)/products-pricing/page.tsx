@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Check, Globe, ShoppingCart, Video } from 'lucide-react';
-import SiteNav from '../../components/SiteNav';
 import styles from './products-pricing.module.css';
 import CatalogueTerms, { type CatalogueTier } from './CatalogueTerms';
 
@@ -87,7 +86,6 @@ export default function ProductsPricingPage() {
   return (
     <div className={styles.page}>
 
-      <SiteNav current="pricing" />
 
 
       <main>

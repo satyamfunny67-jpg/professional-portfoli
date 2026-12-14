@@ -1,15 +1,19 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import styles from './SiteNav.module.css';
 
-type Current = 'home' | 'pricing';
-
 /**
- * Shared navbar: Home and Products & Pricing, shown directly on every screen
- * size with no menu button. Same position on every page.
+ * Shared navbar for the public pages: Home and Products & Pricing, shown
+ * directly on every screen size with no menu button. Rendered once by the
+ * (site) layout, so it is in the same place on every page. The active item
+ * follows the current URL.
  */
-export default function SiteNav({ current }: { current: Current }) {
+export default function SiteNav() {
+  const pathname = usePathname() || '/';
+  const onPricing = pathname === '/products-pricing' || pathname.startsWith('/products-pricing/');
+
   return (
     <header className={styles.bar}>
       <nav className={styles.inner} aria-label="Main">
@@ -18,13 +22,13 @@ export default function SiteNav({ current }: { current: Current }) {
           <span>Uttam</span>
         </Link>
         <div className={styles.links}>
-          <Link className={styles.link} href="/" aria-current={current === 'home' ? 'page' : undefined}>
+          <Link className={styles.link} href="/" aria-current={onPricing ? undefined : 'page'}>
             Home
           </Link>
           <Link
             className={styles.link}
             href="/products-pricing"
-            aria-current={current === 'pricing' ? 'page' : undefined}
+            aria-current={onPricing ? 'page' : undefined}
           >
             Products &amp; Pricing
           </Link>
