@@ -48,14 +48,17 @@
   display: flex;
   align-items: center;
   gap: 23px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: normal;
+  word-spacing: -0.06em;
+  text-transform: none;
 }
 
 .link {
   position: relative;
+  white-space: nowrap;
   color: #e2e8f0;
   text-decoration: none;
   white-space: nowrap;
@@ -220,7 +223,7 @@
     justify-content: space-between;
     padding: 14px 12px;
     color: #e2e8f0;
-    font-size: 13px;
+    font-size: 15px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
