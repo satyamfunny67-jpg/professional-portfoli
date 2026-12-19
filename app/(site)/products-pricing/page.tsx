@@ -178,21 +178,6 @@ export default function ProductsPricingPage() {
         </section>
       </main>
 
-      <footer className={styles.footer}>
-        <div className={`${styles.wrap} ${styles.footerInner}`}>
-          <div>
-            <strong>Uttam Bhartiya Portfolio</strong> · Full-Stack Web Developer &amp; Software Engineer
-            <div style={{ marginTop: 6, opacity: 0.85 }}>
-              Chitrakoot Dham (Karwi), Uttar Pradesh 210205, India · <a href="tel:+917992081882">+91 79920 81882</a>
-            </div>
-          </div>
-          <div className={styles.footerLinks}>
-            <Link href="/privacy-policy">Privacy Policy</Link>
-            <Link href="/terms">Terms of Service</Link>
-            <Link href="/">Home ↑</Link>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

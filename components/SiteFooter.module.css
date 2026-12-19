@@ -1,0 +1,228 @@
+/* Shared footer: dark ink like the navbar, high contrast, larger text, clear columns. */
+
+.footer {
+  background: #0a0a0e;
+  color: #e2e8f0;
+  border-top: 3px solid #ff1e42;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+  display: grid;
+  grid-template-columns: 1.6fr 0.9fr 1.5fr 1fr 0.9fr;
+  gap: 40px 36px;
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  font: 800 24px/1 'Baloo 2', system-ui, sans-serif;
+  width: fit-content;
+}
+
+.mark {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #ff1e42;
+  color: #ffffff;
+  font: 800 19px 'Baloo 2', system-ui, sans-serif;
+}
+
+.role {
+  margin: 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.note {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 15px;
+  max-width: 34ch;
+}
+
+.col {
+  min-width: 0;
+}
+
+.heading {
+  margin: 0 0 16px;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff6d61;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 0 10px;
+  color: #e2e8f0;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #f8fafc;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 30, 66, 0.6);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.link:hover {
+  color: #ff6d61;
+  text-decoration-color: #ff6d61;
+}
+
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.social a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #ffffff;
+}
+
+.social :global(.nav-soc-yt) .icon { background: #ff0000; }
+.social :global(.nav-soc-ig) .icon { background: linear-gradient(135deg, #f09433 0%, #dc2743 50%, #bc1888 100%); }
+.social :global(.nav-soc-fb) .icon { background: #1877f2; }
+.social :global(.nav-soc-in) .icon { background: #0077b5; }
+
+.social a:hover span:last-child {
+  color: #ff6d61;
+  text-decoration: underline;
+}
+
+.bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 24px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #cbd5e1;
+  font-size: 15px;
+}
+
+.bottom p {
+  margin: 0;
+}
+
+.top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #f8fafc;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 30, 66, 0.6);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  font-weight: 600;
+}
+
+.top:hover {
+  color: #ff6d61;
+}
+
+.footer a:focus-visible {
+  outline: 2px solid #ff6d61;
+  outline-offset: 3px;
+}
+
+/* tablets: brand full width, the rest in two columns */
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 32px;
+  }
+
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+}
+
+/* phones: single column, generous spacing */
+@media (max-width: 560px) {
+  .footer {
+    font-size: 16px;
+  }
+
+  .inner {
+    grid-template-columns: 1fr;
+    padding: 44px 20px 32px;
+    gap: 32px;
+  }
+
+  .heading {
+    margin-bottom: 8px;
+  }
+
+  .bottom {
+    padding: 18px 20px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
